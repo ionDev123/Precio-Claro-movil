@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/fondo_tarjetas"
+    app:cardCornerRadius="14dp"
+    app:strokeColor="@color/borde"
+    app:strokeWidth="1dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <View
+            android:id="@+id/viewAlerta"
+            android:layout_width="5dp"
+            android:layout_height="0dp"
+            android:layout_alignTop="@id/cardFotoContainer"
+            android:layout_alignBottom="@id/cardFotoContainer"
+            android:layout_alignParentStart="true"
+            android:background="@color/verde_alerta" />
+
+        <!-- Rounded Image Container -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardFotoContainer"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="10dp"
+            app:cardBackgroundColor="@color/fondo_superficie"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/borde"
+            app:strokeWidth="1dp">
+
+            <ImageView
+                android:id="@+id/ivFotoProducto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Foto del producto"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_logo_vector" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvMargenChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:background="@color/fondo_superficie"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:text="+25% Margen"
+            android:textColor="@color/morado_claro"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvNombreProducto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_toStartOf="@id/tvMargenChip"
+            android:layout_toEndOf="@id/cardFotoContainer"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Arroz Gran Grano 1kg"
+            android:textColor="@color/texto_principal"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvRetornableBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvNombreProducto"
+            android:layout_alignStart="@id/tvNombreProducto"
+            android:layout_marginTop="2dp"
+            android:background="@color/fondo_superficie"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="2dp"
+            android:text="Envase Retornable"
+            android:textColor="@color/amarillo_alerta"
+            android:textSize="10sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvPrecio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvRetornableBadge"
+            android:layout_alignStart="@id/tvNombreProducto"
+            android:layout_marginTop="4dp"
+            android:text="Bs. 12.50"
+            android:textColor="@color/morado_principal"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCosto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@id/tvPrecio"
+            android:layout_marginStart="12dp"
+            android:layout_toEndOf="@id/tvPrecio"
+            android:text="Costo: Bs. 10.00"
+            android:textColor="@color/texto_secundario"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvVencimiento"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvPrecio"
+            android:layout_alignStart="@id/tvNombreProducto"
+            android:layout_marginTop="4dp"
+            android:text="Vence: 2026-11-20"
+            android:textColor="@color/texto_secundario"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvVencimiento"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEtiqueta"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:paddingHorizontal="8dp"
+                android:text="Etiqueta"
+                android:textColor="@color/texto_principal"
+                android:textSize="11sp"
+                app:strokeColor="@color/borde" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOferta"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:paddingHorizontal="8dp"
+                android:text="Oferta"
+                android:textColor="@color/morado_claro"
+                android:textSize="11sp"
+                app:strokeColor="@color/morado_principal" />
+        </LinearLayout>
+
+    </RelativeLayout>
+</com.google.android.material.card.MaterialCardView>

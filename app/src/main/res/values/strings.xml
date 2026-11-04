@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Precio Claro</string>
+    <string name="app_subtitle">Gestión de Tienda de Barrio</string>
+    <string name="title_inventario">Inventario</string>
+    <string name="title_escaner">Escáner</string>
+    <string name="title_fiados">Cuaderno de Fiados</string>
+    <string name="title_compras">Compras</string>
+    <string name="title_ofertas">Ofertas WhatsApp</string>
+    <string name="title_etiquetas">Etiquetas PDF</string>
+    <string name="title_proveedores">Proveedores</string>
+    <string name="title_categorias">Categorías</string>
+    <string name="title_respaldo">Respaldo CSV / BD</string>
+    <string name="title_configuracion">Configuración</string>
+    <string name="title_asistente_voz">Asistente de Voz IA</string>
+    <string name="btn_escanear">Escanear</string>
+    <string name="btn_guardar">Guardar Producto</string>
+    <string name="btn_tomar_foto">Tomar / Elegir Foto</string>
+    <string name="btn_cobrar_deuda">Cobrar Deuda</string>
+    <string name="btn_anotar_fiado">Anotar Nuevo Fiado</string>
+    <string name="hint_buscar">Buscar por nombre o código…</string>
+    <string name="hint_costo">Costo (Bs.)</string>
+    <string name="hint_margen">Margen Deseado (%)</string>
+    <string name="hint_precio_final">Precio Final de Venta (Bs.)</string>
+</resources>

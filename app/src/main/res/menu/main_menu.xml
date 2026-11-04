@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_categorias"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Categorías de Productos" />
+
+    <item
+        android:id="@+id/action_faltantes"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="Faltantes para Preventistas" />
+
+    <item
+        android:id="@+id/action_proveedores"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="Proveedores" />
+
+    <item
+        android:id="@+id/action_respaldo"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Respaldo (CSV / BD)" />
+
+    <item
+        android:id="@+id/action_configuracion"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="Configuración de Tienda" />
+
+</menu>

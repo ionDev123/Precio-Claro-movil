@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_login.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_main.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_purchase.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/layout/activity_purchase.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_product_editor.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/layout/activity_product_editor.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/drawable_ic_launcher.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/drawable/ic_launcher.xml"
+    }
+]

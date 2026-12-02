@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Producto" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/purple" />
+        <EditText android:id="@+id/name" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:hint="Nombre" />
+        <EditText android:id="@+id/barcode" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Código de barras" android:inputType="text" />
+        <EditText android:id="@+id/category" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Categoría" />
+        <EditText android:id="@+id/supplier" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Proveedor" />
+        <EditText android:id="@+id/cost" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Costo" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/price" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Precio de venta fijo" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/margin" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Margen %" android:inputType="numberDecimal" />
+        <EditText android:id="@+id/stock" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Stock inicial" android:inputType="number" />
+        <EditText android:id="@+id/minimum" android:layout_width="match_parent" android:layout_height="52dp" android:hint="Stock mínimo" android:inputType="number" />
+
+        <Button android:id="@+id/save" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:text="Guardar producto" />
+        <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="52dp" android:text="Cancelar" />
+    </LinearLayout>
+</ScrollView>

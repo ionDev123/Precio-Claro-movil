@@ -1,0 +1,833 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:2:1-33:12
+MERGED from [androidx.databinding:viewbinding:9.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/06742741ad34460ba280e0fc6dfc2116/transformed/viewbinding-9.3.3/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.material:material:1.14.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/d7d1443612a0b786371a9bacfeb4ab9c/transformed/constraintlayout-2.2.2/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.camera:camera-video:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/9365e06f122235f13fc061883f10b3ff/transformed/camera-video-1.3.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-lifecycle:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/fbd088ad153f1191ee3083704d6b5cd4/transformed/camera-lifecycle-1.3.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-view:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/6184e70d68c4af48c7244a9a4c53acd3/transformed/camera-view-1.3.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2077cd3df86fd0eb64885c64b555e3a6/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1aea6d208907a7ff373da5ed91c775c2/transformed/barcode-scanning-17.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d8b4f8e81142a3f9ca35208d3fdd2f80/transformed/barcode-scanning-common-17.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:2:1-18:12
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:2:1-26:12
+MERGED from [androidx.appcompat:appcompat:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/47646370e035aa85f6b4200d8dcdef6f/transformed/recyclerview-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] /home/ionjpg/.gradle/caches/9.5.0/transforms/0403bfb687a5239783733dac334b1973/transformed/viewpager2-1.1.0-beta02/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/270b09cf2f0dce6d21e753b965837393/transformed/vision-interfaces-16.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7587b17f7b722a1f04259488cadcdc07/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment:1.5.4] /home/ionjpg/.gradle/caches/9.5.0/transforms/80d6b947e0886f063c93ac90067917ba/transformed/fragment-1.5.4/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.13.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6eda95ba9136a5e80a4e24899c89282/transformed/activity-1.13.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:17:1-145:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7c750ff675bace5ee841af807647cb9f/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/ffa9f8c28e5bd286e8f39a718fce7288/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/90588503b74f56509b0b945b8e8293ff/transformed/drawerlayout-1.1.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/82d974da591e04ef5764ced1dff2d994/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/a8f1607ef022cd5835e87ca055998772/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/087b53097082548aede856adbf58bdc4/transformed/customview-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.transition:transition:1.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/bec2e251f1595d0b6bae97cfc1a04df5/transformed/transition-1.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/5e4e8421fee8d922c1c9ec92c9b48f6f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ac6f2919c056b14836316b00725401ee/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7bfa92ce78cf3a6a50207f35f7aeb698/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c05543220a7ff51b0f4bfdcd56a0817/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/371801ce4fd2743690620bce6c687e30/transformed/graphics-shapes-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-ktx:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/f59f9a18980f22e3cfcc7b558618c906/transformed/core-ktx-1.18.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.loader:loader:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d2cb39ee51f8c2f6cfb4108618fe37b8/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b4be58348e3cfa8e0d938630ac6bd717/transformed/lifecycle-runtime-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/88895d302862986f289664fa60c75a05/transformed/lifecycle-service-2.8.7/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/d805af9b07a38bff6eb82dbfeacbde1d/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b56ba9440c0e384fadac5e397a9f5493/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/9ff0b3ef5d08d2628f44227d09a079e9/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/a79158495ba975458a3655f535de5dd5/transformed/lifecycle-viewmodel-2.8.7/AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/efd718619aa009373edc4668244e19bc/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/cfa6bda77396ad8c64ba52a859b783ea/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0f128c10fafefadd3fc679f0a6232172/transformed/navigationevent/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/34da73dfe3db5141f63e2893522df1fd/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-ktx:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/19de200e2208c20511d660141a21b0c9/transformed/room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/59da5ce38177f35b48d93da1076b8d85/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/90e2e26ff32eb99f235c651b3d944538/transformed/sqlite-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/3352cfc3387d6b0bb1b25f162d0bd69f/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/68e4ebdf5f7acaece8ce8025394c64c8/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/c24b1d4ef2a805bd598b89fff46ec9cd/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.cardview:cardview:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7e89470fdee284a397f6cf982613bd19/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/e0460443431e57b0b28e991db0e71a0c/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/16075aaf5d220447e33457ffb9890ff0/transformed/exifinterface-1.3.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/abd8d7da95b47cb345827dfdb1ef97a9/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/2023e18c02a7950dbb4f341ca83c5a18/transformed/transport-api-2.2.1/AndroidManifest.xml:15:1-22:12
+MERGED from [com.google.firebase:firebase-components:16.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/229e116cdefc21a73273e5acf5cdd6ad/transformed/firebase-components-16.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c46681e429383332c105261c710a907/transformed/firebase-encoders-json-17.1.0/AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.tracing:tracing:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2ad8265254be24f67850f4d8a521f58a/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/76ec948a079ff256dd234335dc0b4116/transformed/runtime-annotation/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/ionjpg/.gradle/caches/9.5.0/transforms/25bfb7680220d74d814e1a9619052777/transformed/image-1.0.0-beta1/AndroidManifest.xml:2:1-9:12
+	package
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:3:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:26:5-67
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:26:5-67
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:3:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:4:5-79
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:24:5-79
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:24:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:25:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:22:5-79
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:4:22-76
+uses-permission#android.permission.CAMERA
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:5:5-65
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:5:22-62
+application
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:7:5-32:19
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:7:5-32:19
+MERGED from [com.google.android.material:material:1.14.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.14.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/d7d1443612a0b786371a9bacfeb4ab9c/transformed/constraintlayout-2.2.2/AndroidManifest.xml:7:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/d7d1443612a0b786371a9bacfeb4ab9c/transformed/constraintlayout-2.2.2/AndroidManifest.xml:7:5-20
+MERGED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:23:5-34:19
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:8:5-24:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7587b17f7b722a1f04259488cadcdc07/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7587b17f7b722a1f04259488cadcdc07/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:28:5-143:19
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:28:5-143:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/3352cfc3387d6b0bb1b25f162d0bd69f/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/3352cfc3387d6b0bb1b25f162d0bd69f/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/ionjpg/.gradle/caches/9.5.0/transforms/25bfb7680220d74d814e1a9619052777/transformed/image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/ionjpg/.gradle/caches/9.5.0/transforms/25bfb7680220d74d814e1a9619052777/transformed/image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:11:9-35
+	android:label
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:10:9-41
+	android:icon
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:9:9-43
+	android:allowBackup
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:8:9-36
+	android:theme
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:12:9-49
+	android:usesCleartextTraffic
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:13:9-45
+activity#com.movil.precioclaro.ui.LoginActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:14:9-19:20
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:14:52-75
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:14:19-51
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:15:13-18:29
+action#android.intent.action.MAIN
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:16:17-69
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:16:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:17:17-77
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:17:27-74
+activity#com.movil.precioclaro.ui.MainActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:20:9-78
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:20:51-75
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:20:19-50
+activity#com.movil.precioclaro.ui.ProductsActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:21:9-82
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:21:55-79
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:21:19-54
+activity#com.movil.precioclaro.ui.CatalogActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:22:9-81
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:22:54-78
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:22:19-53
+activity#com.movil.precioclaro.ui.PurchasesActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:23:9-83
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:23:56-80
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:23:19-55
+activity#com.movil.precioclaro.ui.ReportsActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:24:9-81
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:24:54-78
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:24:19-53
+activity#com.movil.precioclaro.ui.OffersActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:25:9-80
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:25:53-77
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:25:19-52
+activity#com.movil.precioclaro.ui.LabelsActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:26:9-80
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:26:53-77
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:26:19-52
+activity#com.movil.precioclaro.ui.UsersActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:27:9-79
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:27:52-76
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:27:19-51
+activity#com.movil.precioclaro.ui.AuditActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:28:9-79
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:28:52-76
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:28:19-51
+activity#com.movil.precioclaro.ui.BackupActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:29:9-80
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:29:53-77
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:29:19-52
+activity#com.movil.precioclaro.ui.ProductEditorActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:30:9-87
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:30:60-84
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:30:19-59
+activity#com.movil.precioclaro.ui.PurchaseFormActivity
+ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:31:9-86
+	android:exported
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:31:59-83
+	android:name
+		ADDED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml:31:19-58
+uses-sdk
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+MERGED from [androidx.databinding:viewbinding:9.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/06742741ad34460ba280e0fc6dfc2116/transformed/viewbinding-9.3.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:9.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/06742741ad34460ba280e0fc6dfc2116/transformed/viewbinding-9.3.3/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.material:material:1.14.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.14.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/d7d1443612a0b786371a9bacfeb4ab9c/transformed/constraintlayout-2.2.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.2.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/d7d1443612a0b786371a9bacfeb4ab9c/transformed/constraintlayout-2.2.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-video:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/9365e06f122235f13fc061883f10b3ff/transformed/camera-video-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-video:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/9365e06f122235f13fc061883f10b3ff/transformed/camera-video-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/fbd088ad153f1191ee3083704d6b5cd4/transformed/camera-lifecycle-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/fbd088ad153f1191ee3083704d6b5cd4/transformed/camera-lifecycle-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-view:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/6184e70d68c4af48c7244a9a4c53acd3/transformed/camera-view-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-view:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/6184e70d68c4af48c7244a9a4c53acd3/transformed/camera-view-1.3.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2077cd3df86fd0eb64885c64b555e3a6/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2077cd3df86fd0eb64885c64b555e3a6/transformed/appcompat-resources-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1aea6d208907a7ff373da5ed91c775c2/transformed/barcode-scanning-17.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1aea6d208907a7ff373da5ed91c775c2/transformed/barcode-scanning-17.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d8b4f8e81142a3f9ca35208d3fdd2f80/transformed/barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d8b4f8e81142a3f9ca35208d3fdd2f80/transformed/barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:6:5-44
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:6:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat:1.8.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/47646370e035aa85f6b4200d8dcdef6f/transformed/recyclerview-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/47646370e035aa85f6b4200d8dcdef6f/transformed/recyclerview-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] /home/ionjpg/.gradle/caches/9.5.0/transforms/0403bfb687a5239783733dac334b1973/transformed/viewpager2-1.1.0-beta02/AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] /home/ionjpg/.gradle/caches/9.5.0/transforms/0403bfb687a5239783733dac334b1973/transformed/viewpager2-1.1.0-beta02/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/270b09cf2f0dce6d21e753b965837393/transformed/vision-interfaces-16.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:vision-interfaces:16.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/270b09cf2f0dce6d21e753b965837393/transformed/vision-interfaces-16.3.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7587b17f7b722a1f04259488cadcdc07/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7587b17f7b722a1f04259488cadcdc07/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment:1.5.4] /home/ionjpg/.gradle/caches/9.5.0/transforms/80d6b947e0886f063c93ac90067917ba/transformed/fragment-1.5.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.4] /home/ionjpg/.gradle/caches/9.5.0/transforms/80d6b947e0886f063c93ac90067917ba/transformed/fragment-1.5.4/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.13.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6eda95ba9136a5e80a4e24899c89282/transformed/activity-1.13.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/b6eda95ba9136a5e80a4e24899c89282/transformed/activity-1.13.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7c750ff675bace5ee841af807647cb9f/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7c750ff675bace5ee841af807647cb9f/transformed/emoji2-views-helper-1.3.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/ffa9f8c28e5bd286e8f39a718fce7288/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/ffa9f8c28e5bd286e8f39a718fce7288/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/90588503b74f56509b0b945b8e8293ff/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/90588503b74f56509b0b945b8e8293ff/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/82d974da591e04ef5764ced1dff2d994/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/82d974da591e04ef5764ced1dff2d994/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/a8f1607ef022cd5835e87ca055998772/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/a8f1607ef022cd5835e87ca055998772/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/087b53097082548aede856adbf58bdc4/transformed/customview-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/087b53097082548aede856adbf58bdc4/transformed/customview-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/bec2e251f1595d0b6bae97cfc1a04df5/transformed/transition-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/bec2e251f1595d0b6bae97cfc1a04df5/transformed/transition-1.5.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/5e4e8421fee8d922c1c9ec92c9b48f6f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/5e4e8421fee8d922c1c9ec92c9b48f6f/transformed/dynamicanimation-1.1.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ac6f2919c056b14836316b00725401ee/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ac6f2919c056b14836316b00725401ee/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7bfa92ce78cf3a6a50207f35f7aeb698/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7bfa92ce78cf3a6a50207f35f7aeb698/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c05543220a7ff51b0f4bfdcd56a0817/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c05543220a7ff51b0f4bfdcd56a0817/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/371801ce4fd2743690620bce6c687e30/transformed/graphics-shapes-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.0.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/371801ce4fd2743690620bce6c687e30/transformed/graphics-shapes-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/f59f9a18980f22e3cfcc7b558618c906/transformed/core-ktx-1.18.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/f59f9a18980f22e3cfcc7b558618c906/transformed/core-ktx-1.18.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d2cb39ee51f8c2f6cfb4108618fe37b8/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d2cb39ee51f8c2f6cfb4108618fe37b8/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b4be58348e3cfa8e0d938630ac6bd717/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b4be58348e3cfa8e0d938630ac6bd717/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/88895d302862986f289664fa60c75a05/transformed/lifecycle-service-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/88895d302862986f289664fa60c75a05/transformed/lifecycle-service-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/d805af9b07a38bff6eb82dbfeacbde1d/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/d805af9b07a38bff6eb82dbfeacbde1d/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b56ba9440c0e384fadac5e397a9f5493/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/b56ba9440c0e384fadac5e397a9f5493/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/9ff0b3ef5d08d2628f44227d09a079e9/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/9ff0b3ef5d08d2628f44227d09a079e9/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/a79158495ba975458a3655f535de5dd5/transformed/lifecycle-viewmodel-2.8.7/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/a79158495ba975458a3655f535de5dd5/transformed/lifecycle-viewmodel-2.8.7/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/efd718619aa009373edc4668244e19bc/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/efd718619aa009373edc4668244e19bc/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/cfa6bda77396ad8c64ba52a859b783ea/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/cfa6bda77396ad8c64ba52a859b783ea/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0f128c10fafefadd3fc679f0a6232172/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0f128c10fafefadd3fc679f0a6232172/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/34da73dfe3db5141f63e2893522df1fd/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/34da73dfe3db5141f63e2893522df1fd/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/19de200e2208c20511d660141a21b0c9/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/19de200e2208c20511d660141a21b0c9/transformed/room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/59da5ce38177f35b48d93da1076b8d85/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/59da5ce38177f35b48d93da1076b8d85/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/90e2e26ff32eb99f235c651b3d944538/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/90e2e26ff32eb99f235c651b3d944538/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/3352cfc3387d6b0bb1b25f162d0bd69f/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/3352cfc3387d6b0bb1b25f162d0bd69f/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/68e4ebdf5f7acaece8ce8025394c64c8/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/68e4ebdf5f7acaece8ce8025394c64c8/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/c24b1d4ef2a805bd598b89fff46ec9cd/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/c24b1d4ef2a805bd598b89fff46ec9cd/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7e89470fdee284a397f6cf982613bd19/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/7e89470fdee284a397f6cf982613bd19/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/e0460443431e57b0b28e991db0e71a0c/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/e0460443431e57b0b28e991db0e71a0c/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/16075aaf5d220447e33457ffb9890ff0/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/ionjpg/.gradle/caches/9.5.0/transforms/16075aaf5d220447e33457ffb9890ff0/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/abd8d7da95b47cb345827dfdb1ef97a9/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/abd8d7da95b47cb345827dfdb1ef97a9/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/2023e18c02a7950dbb4f341ca83c5a18/transformed/transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/2023e18c02a7950dbb4f341ca83c5a18/transformed/transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/229e116cdefc21a73273e5acf5cdd6ad/transformed/firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-components:16.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/229e116cdefc21a73273e5acf5cdd6ad/transformed/firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c46681e429383332c105261c710a907/transformed/firebase-encoders-json-17.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/1c46681e429383332c105261c710a907/transformed/firebase-encoders-json-17.1.0/AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.tracing:tracing:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2ad8265254be24f67850f4d8a521f58a/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/2ad8265254be24f67850f4d8a521f58a/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/76ec948a079ff256dd234335dc0b4116/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/76ec948a079ff256dd234335dc0b4116/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/ionjpg/.gradle/caches/9.5.0/transforms/25bfb7680220d74d814e1a9619052777/transformed/image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/ionjpg/.gradle/caches/9.5.0/transforms/25bfb7680220d74d814e1a9619052777/transformed/image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/ionjpg/taw/Precio-Claro-movil/app/src/main/AndroidManifest.xml
+service#androidx.camera.core.impl.MetadataHolderService
+ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:24:9-33:19
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:29:9-33:78
+MERGED from [androidx.camera:camera-core:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/4816880e0e7424adb9be85ac1ed5aa38/transformed/camera-core-1.3.1/AndroidManifest.xml:29:9-33:78
+	tools:node
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:29:13-31
+	android:enabled
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:26:13-36
+	android:exported
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:28:13-75
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:25:13-75
+meta-data#androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
+ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:30:13-32:89
+	android:value
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:32:17-86
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/0310fedce447b83eb5b94772bb9b4d8f/transformed/camera-camera2-1.3.1/AndroidManifest.xml:31:17-103
+service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:9:9-15:19
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:15:9-23:19
+MERGED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:15:9-23:19
+	android:exported
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:11:13-37
+	tools:targetApi
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:19:13-32
+	android:directBootAware
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:17:13-43
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:10:13-91
+meta-data#com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/c3c5ccd738df3d6ed480d7bb53c12912/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:13:17-120
+meta-data#com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar
+ADDED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+	android:value
+		ADDED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:14:17-82
+	android:name
+		ADDED from [com.google.mlkit:vision-common:17.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/d30563001ca77a1e1b9e9b2a9597c088/transformed/vision-common-17.3.0/AndroidManifest.xml:13:17-124
+provider#com.google.mlkit.common.internal.MlKitInitProvider
+ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:9:9-13:38
+	android:authorities
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:11:13-69
+	android:exported
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:12:13-37
+	android:initOrder
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:13:13-35
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:10:13-78
+meta-data#com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar
+ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:20:13-22:85
+	android:value
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:22:17-82
+	android:name
+		ADDED from [com.google.mlkit:common:18.11.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/cd2a51735fc351e434be95a35a3224b5/transformed/common-18.11.0/AndroidManifest.xml:21:17-120
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/ecd9edf1b93db906dc88a5dab73fea5d/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/6d1502feece35f3bdd6b29c4435afc6f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:23:5-68
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:23:22-65
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:25:5-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:25:22-78
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:26:5-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:26:22-74
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:29:9-37:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/d054799067b18566b40ebf6b82536faf/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:33:13-31
+	android:authorities
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:31:13-68
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:32:13-37
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:30:13-67
+meta-data#androidx.work.WorkManagerInitializer
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:34:13-36:52
+	android:value
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:36:17-49
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:35:17-68
+service#androidx.work.impl.background.systemalarm.SystemAlarmService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:39:9-45:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:42:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:43:13-37
+	tools:ignore
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:44:13-60
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:45:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:41:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:40:13-88
+service#androidx.work.impl.background.systemjob.SystemJobService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:46:9-52:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:49:13-70
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:50:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:51:13-69
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:52:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:48:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:47:13-84
+service#androidx.work.impl.foreground.SystemForegroundService
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:53:9-59:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:56:13-77
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:57:13-37
+	tools:ignore
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:58:13-60
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:59:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:55:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:54:13-81
+receiver#androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:61:9-66:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:64:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:65:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:66:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:63:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:62:13-88
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:67:9-77:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:70:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:71:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:72:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:69:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:68:13-106
+intent-filter#action:name:android.intent.action.ACTION_POWER_CONNECTED+action:name:android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:73:13-76:29
+action#android.intent.action.ACTION_POWER_CONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:74:17-87
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:74:25-84
+action#android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:75:17-90
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:75:25-87
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:78:9-88:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:81:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:82:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:83:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:80:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:79:13-104
+intent-filter#action:name:android.intent.action.BATTERY_LOW+action:name:android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:84:13-87:29
+action#android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:85:17-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:85:25-74
+action#android.intent.action.BATTERY_LOW
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:86:17-76
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:86:25-73
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:89:9-99:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:92:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:93:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:94:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:91:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:90:13-104
+intent-filter#action:name:android.intent.action.DEVICE_STORAGE_LOW+action:name:android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:95:13-98:29
+action#android.intent.action.DEVICE_STORAGE_LOW
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:96:17-83
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:96:25-80
+action#android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:97:17-82
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:97:25-79
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:100:9-109:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:103:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:104:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:105:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:102:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:101:13-103
+intent-filter#action:name:android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:106:13-108:29
+action#android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:107:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:107:25-76
+receiver#androidx.work.impl.background.systemalarm.RescheduleReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:110:9-121:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:113:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:114:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:115:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:112:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:111:13-88
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:116:13-120:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:117:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:117:25-76
+action#android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:118:17-73
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:118:25-70
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:119:17-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:119:25-78
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:122:9-131:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:125:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:126:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:127:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:124:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:123:13-99
+intent-filter#action:name:androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:128:13-130:29
+action#androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:129:17-98
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:129:25-95
+receiver#androidx.work.impl.diagnostics.DiagnosticsReceiver
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:132:9-142:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:135:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:136:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:137:13-57
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:138:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:134:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:133:13-78
+intent-filter#action:name:androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:139:13-141:29
+action#androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:140:17-88
+	android:name
+		ADDED from [androidx.work:work-runtime:2.9.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/AndroidManifest.xml:140:25-85
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/447e10c1f92f88b0fa976a093aba1d7f/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+permission#com.movil.precioclaro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+uses-permission#com.movil.precioclaro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/0bd82a90f031ec9b1c1b54892d25782a/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /home/ionjpg/.gradle/caches/9.5.0/transforms/f13f275405a44420b1cb6a1a0ae18d80/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/ionjpg/.gradle/caches/9.5.0/transforms/12d2f9c97e41c16a6b20a8807a6138f7/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.0] /home/ionjpg/.gradle/caches/9.5.0/transforms/3611453828ba41222652b59426c746d2/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ionjpg/.gradle/caches/9.5.0/transforms/a34f5bd5dc5117777314fed056dd320e/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/ionjpg/.gradle/caches/9.5.0/transforms/9b021cf098fd1f10b67f53a1857e8d1e/transformed/transport-runtime-2.2.6/AndroidManifest.xml:33:13-132

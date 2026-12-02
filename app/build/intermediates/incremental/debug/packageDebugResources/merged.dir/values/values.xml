@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F7F5FA</color>
+    <color name="green">#16745E</color>
+    <color name="muted">#81758E</color>
+    <color name="purple">#7046A6</color>
+    <color name="purple_dark">#4E317A</color>
+    <color name="red">#B91C1C</color>
+    <color name="text">#2D2638</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">Precio Claro</string>
+    <style name="Theme.PrecioClaro" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/purple</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/purple_dark</item>
+    </style>
+</resources>

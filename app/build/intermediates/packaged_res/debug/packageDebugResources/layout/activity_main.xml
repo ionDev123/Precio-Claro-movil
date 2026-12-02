@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Precio Claro"
+            android:textColor="@color/purple"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sync_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Sin sincronizar"
+            android:textColor="@color/muted" />
+
+        <Button
+            android:id="@+id/sync"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Sincronizar" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:columnCount="2">
+
+            <Button android:id="@+id/products" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Productos" />
+            <Button android:id="@+id/catalog" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Catálogo" />
+            <Button android:id="@+id/purchases" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Compras" />
+            <Button android:id="@+id/reports" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Reportes" />
+            <Button android:id="@+id/offers" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Ofertas" />
+            <Button android:id="@+id/labels" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Etiquetas" />
+            <Button android:id="@+id/users" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Usuarios" />
+            <Button android:id="@+id/audit" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Bitácora" />
+            <Button android:id="@+id/backup" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Respaldo" />
+            <Button android:id="@+id/logout" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Salir" />
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>

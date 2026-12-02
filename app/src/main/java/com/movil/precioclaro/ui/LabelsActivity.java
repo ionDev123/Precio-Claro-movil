@@ -30,17 +30,11 @@ import com.movil.precioclaro.R;
 import com.movil.precioclaro.auth.SessionStore;
 import com.movil.precioclaro.data.entity.ProductEntity;
 import com.movil.precioclaro.data.repository.PriceClaroRepository;
-import com.google.zxing.BarcodeFormat;
-import com.google.zxing.EncodeHintType;
-import com.google.zxing.MultiFormatWriter;
-import com.google.zxing.WriterException;
-import com.google.zxing.common.BitMatrix;
+import com.movil.precioclaro.utils.BarcodeEncoder;
 
-import java.io.OutputStream;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 
 public class LabelsActivity extends AppCompatActivity {
     private PriceClaroRepository repository;
@@ -80,7 +74,7 @@ public class LabelsActivity extends AppCompatActivity {
         ImageView previewBarcode = findViewById(R.id.preview_barcode);
         Button btnPrint = findViewById(R.id.btn_print);
 
-        String[] sizes = new String[]{"Pequeña (16 x 22 mm)", "Mediana (30 x 40 mm)", "Grande (50 x 70 mm)"};
+        String[] sizes = new String[]{"Pequeña (16 x 22 mm - 4 por fila)", "Mediana (30 x 40 mm - 2 por fila)", "Grande (50 x 70 mm - 1 por fila)"};
         ArrayAdapter<String> sizeAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, sizes);
         sizeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         sizeSpinner.setAdapter(sizeAdapter);
@@ -91,15 +85,14 @@ public class LabelsActivity extends AppCompatActivity {
                 if (position >= 0 && position < productList.size()) {
                     selectedProduct = productList.get(position);
                     previewTitle.setText(selectedProduct.name != null ? selectedProduct.name : "Producto #" + selectedProduct.id);
-                    previewPrice.setText("Precio: Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", selectedProduct.price));
-                    String code = selectedProduct.barcode != null ? selectedProduct.barcode.trim() : "";
-                    previewCode.setText(code.isEmpty() ? "Sin código de barras" : "Código: " + code);
-                    Bitmap barcode = createBarcode(code, 900, 180);
-                    if (barcode == null) {
-                        previewBarcode.setImageDrawable(null);
-                        previewBarcode.setVisibility(View.GONE);
-                    } else {
-                        previewBarcode.setImageBitmap(barcode);
+                    previewPrice.setText("Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", selectedProduct.price));
+
+                    String code = selectedProduct.barcode != null && !selectedProduct.barcode.trim().isEmpty() ? selectedProduct.barcode.trim() : "0000" + selectedProduct.id;
+                    previewCode.setText("CÓD: " + code);
+
+                    if (previewBarcode != null) {
+                        Bitmap barcodeImg = BarcodeEncoder.createBarcode(code, 400, 100);
+                        previewBarcode.setImageBitmap(barcodeImg);
                         previewBarcode.setVisibility(View.VISIBLE);
                     }
                 }
@@ -115,13 +108,7 @@ public class LabelsActivity extends AppCompatActivity {
             }
 
             String qtyStr = quantityInput.getText().toString().trim();
-            int qty;
-            try {
-                qty = qtyStr.isEmpty() ? 1 : Integer.parseInt(qtyStr);
-            } catch (NumberFormatException error) {
-                Toast.makeText(this, "Ingresa una cantidad válida entre 1 y 50", Toast.LENGTH_SHORT).show();
-                return;
-            }
+            int qty = qtyStr.isEmpty() ? 1 : Integer.parseInt(qtyStr);
             if (qty < 1 || qty > 50) {
                 Toast.makeText(this, "Ingresa una cantidad de copias válida entre 1 y 50", Toast.LENGTH_SHORT).show();
                 return;
@@ -132,26 +119,36 @@ public class LabelsActivity extends AppCompatActivity {
         });
     }
 
-    private void printLabels(ProductEntity product, int copies, String sizeName) {
+    private void printLabels(ProductEntity product, int totalCopies, String sizeName) {
         PrintManager printManager = (PrintManager) getSystemService(Context.PRINT_SERVICE);
         if (printManager == null) {
             Toast.makeText(this, "Servicio de impresión no disponible en este dispositivo", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        String jobName = "Etiquetas_" + (product.name != null ? product.name.replaceAll("\\s+", "_") : "Producto");
+        final int labelsPerPage;
+        final int pageWidthPt;
+        final int pageHeightPt;
+
+        if (sizeName.startsWith("Pequeña")) { // 4 labels in 2x2 grid
+            labelsPerPage = 4;
+            pageWidthPt = 226;  // ~80mm horizontal roll
+            pageHeightPt = 99;  // ~35mm roll step
+        } else if (sizeName.startsWith("Mediana")) { // 2 labels side-by-side
+            labelsPerPage = 2;
+            pageWidthPt = 226;  // ~80mm horizontal roll
+            pageHeightPt = 85;  // ~30mm roll step
+        } else { // Grande: 1 full label per roll row
+            labelsPerPage = 1;
+            pageWidthPt = 198;  // ~70mm horizontal roll
+            pageHeightPt = 142; // ~50mm roll step
+        }
+
+        final int totalPages = (int) Math.ceil((double) totalCopies / labelsPerPage);
+        final String jobName = "Etiquetas_Termicas_" + (product.name != null ? product.name.replaceAll("\\s+", "_") : "Producto");
 
         printManager.print(jobName, new PrintDocumentAdapter() {
             private android.graphics.pdf.PdfDocument pdfDocument;
-            private int columns;
-            private int rows;
-            private int pageCount;
-            private float labelWidthMm;
-            private float labelHeightMm;
-            private final float pageWidthMm = 210f;
-            private final float pageHeightMm = 297f;
-            private final float pageMarginMm = 8f;
-            private final float labelGapMm = 2f;
 
             @Override
             public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes, CancellationSignal cancellationSignal, LayoutResultCallback callback, Bundle extras) {
@@ -161,23 +158,9 @@ public class LabelsActivity extends AppCompatActivity {
                     return;
                 }
 
-                if (sizeName.startsWith("Pequeña")) {
-                    labelWidthMm = 16f;
-                    labelHeightMm = 22f;
-                } else if (sizeName.startsWith("Mediana")) {
-                    labelWidthMm = 40f;
-                    labelHeightMm = 25f;
-                } else {
-                    labelWidthMm = 60f;
-                    labelHeightMm = 40f;
-                }
-                columns = Math.max(1, (int) Math.floor((pageWidthMm - 2 * pageMarginMm + labelGapMm) / (labelWidthMm + labelGapMm)));
-                rows = Math.max(1, (int) Math.floor((pageHeightMm - 2 * pageMarginMm + labelGapMm) / (labelHeightMm + labelGapMm)));
-                pageCount = (int) Math.ceil(copies / (double) (columns * rows));
-
                 PrintDocumentInfo info = new PrintDocumentInfo.Builder(jobName + ".pdf")
                         .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                        .setPageCount(pageCount)
+                        .setPageCount(totalPages)
                         .build();
 
                 callback.onLayoutFinished(info, true);
@@ -185,37 +168,55 @@ public class LabelsActivity extends AppCompatActivity {
 
             @Override
             public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancellationSignal, WriteResultCallback callback) {
-                try (FileOutputStream out = new FileOutputStream(destination.getFileDescriptor())) {
-                    float pointsPerMm = 72f / 25.4f;
-                    int labelsPerPage = columns * rows;
-                    for (int pageIndex = 0; pageIndex < pageCount; pageIndex++) {
-                        if (cancellationSignal.isCanceled()) {
-                            callback.onWriteCancelled();
-                            return;
-                        }
-                        if (!isPageRequested(pages, pageIndex)) continue;
+                String code = product.barcode != null && !product.barcode.trim().isEmpty() ? product.barcode.trim() : "0000" + product.id;
+                Bitmap barcodeBitmap = BarcodeEncoder.createBarcode(code, 300, 80);
 
-                        android.graphics.pdf.PdfDocument.PageInfo pageInfo = new android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 842, pageIndex + 1).create();
-                        android.graphics.pdf.PdfDocument.Page page = pdfDocument.startPage(pageInfo);
-                        Canvas canvas = page.getCanvas();
-                        canvas.save();
-                        canvas.scale(pointsPerMm, pointsPerMm);
-                        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                        paint.setColor(Color.BLACK);
-                        paint.setStyle(Paint.Style.STROKE);
-                        paint.setStrokeWidth(0.25f);
+                int remainingCopies = totalCopies;
 
-                        int firstLabel = pageIndex * labelsPerPage;
-                        int endLabel = Math.min(copies, firstLabel + labelsPerPage);
-                        for (int labelIndex = firstLabel; labelIndex < endLabel; labelIndex++) {
-                            int localIndex = labelIndex - firstLabel;
-                            float x = pageMarginMm + (localIndex % columns) * (labelWidthMm + labelGapMm);
-                            float y = pageMarginMm + (localIndex / columns) * (labelHeightMm + labelGapMm);
-                            drawLabel(canvas, paint, product, x, y, labelWidthMm, labelHeightMm, sizeName);
-                        }
-                        canvas.restore();
-                        pdfDocument.finishPage(page);
+                for (int p = 0; p < totalPages; p++) {
+                    if (cancellationSignal.isCanceled()) {
+                        callback.onWriteCancelled();
+                        return;
                     }
+
+                    android.graphics.pdf.PdfDocument.PageInfo pageInfo = new android.graphics.pdf.PdfDocument.PageInfo.Builder(pageWidthPt, pageHeightPt, p + 1).create();
+                    android.graphics.pdf.PdfDocument.Page page = pdfDocument.startPage(pageInfo);
+
+                    Canvas canvas = page.getCanvas();
+                    canvas.drawColor(Color.WHITE);
+
+                    Paint paint = new Paint();
+                    paint.setColor(Color.BLACK);
+                    paint.setAntiAlias(true);
+
+                    int labelsInThisPage = Math.min(remainingCopies, labelsPerPage);
+
+                    if (labelsPerPage == 1) { // Grande: 1 full width label
+                        drawSingleThermalLabel(canvas, paint, product, code, barcodeBitmap, 2, 2, pageWidthPt - 4, pageHeightPt - 4);
+                    } else if (labelsPerPage == 2) { // Mediana: 2 side-by-side
+                        float labelW = (pageWidthPt - 8) / 2f;
+                        float labelH = pageHeightPt - 4;
+                        for (int i = 0; i < labelsInThisPage; i++) {
+                            float x = 2 + i * (labelW + 4);
+                            drawSingleThermalLabel(canvas, paint, product, code, barcodeBitmap, x, 2, labelW, labelH);
+                        }
+                    } else if (labelsPerPage == 4) { // Pequeña: 2x2 grid
+                        float labelW = (pageWidthPt - 8) / 2f;
+                        float labelH = (pageHeightPt - 8) / 2f;
+                        for (int i = 0; i < labelsInThisPage; i++) {
+                            int col = i % 2;
+                            int row = i / 2;
+                            float x = 2 + col * (labelW + 4);
+                            float y = 2 + row * (labelH + 4);
+                            drawSingleThermalLabel(canvas, paint, product, code, barcodeBitmap, x, y, labelW, labelH);
+                        }
+                    }
+
+                    remainingCopies -= labelsInThisPage;
+                    pdfDocument.finishPage(page);
+                }
+
+                try (FileOutputStream out = new FileOutputStream(destination.getFileDescriptor())) {
                     pdfDocument.writeTo(out);
                     callback.onWriteFinished(new PageRange[]{PageRange.ALL_PAGES});
                 } catch (Exception e) {
@@ -224,128 +225,44 @@ public class LabelsActivity extends AppCompatActivity {
                     pdfDocument.close();
                 }
             }
-
-            private boolean isPageRequested(PageRange[] requested, int pageIndex) {
-                if (requested == null || requested.length == 0) return true;
-                for (PageRange range : requested) {
-                    if (pageIndex >= range.getStart() && pageIndex <= range.getEnd()) return true;
-                }
-                return false;
-            }
-
-            private void drawLabel(Canvas canvas, Paint paint, ProductEntity item, float x, float y, float width, float height, String format) {
-                paint.setColor(Color.BLACK);
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(0.25f);
-                canvas.drawRect(x, y, x + width, y + height, paint);
-                paint.setStyle(Paint.Style.FILL);
-                paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-                paint.setColor(Color.BLACK);
-
-                String name = item.name != null ? item.name.trim() : "Producto";
-                String barcode = item.barcode != null ? item.barcode.trim() : "";
-                float textSize;
-                float barcodeTop;
-                float barcodeHeight;
-                float codeBaseline;
-                float priceBaseline;
-
-                if (format.startsWith("Pequeña")) {
-                    textSize = 1.65f;
-                    barcodeTop = y + 7f;
-                    barcodeHeight = 8f;
-                    codeBaseline = y + 18.5f;
-                    priceBaseline = y + 6f;
-                } else if (format.startsWith("Mediana")) {
-                    textSize = 2.2f;
-                    barcodeTop = y + 6f;
-                    barcodeHeight = 9f;
-                    codeBaseline = y + 17f;
-                    priceBaseline = y + 23.5f;
-                } else {
-                    textSize = 2.8f;
-                    barcodeTop = y + 9f;
-                    barcodeHeight = 17f;
-                    codeBaseline = y + 29f;
-                    priceBaseline = y + 38f;
-                }
-
-                paint.setTextSize(textSize);
-                String shownName = fitText(name, paint, width - 2f);
-                canvas.drawText(shownName, x + width / 2f - paint.measureText(shownName) / 2f, y + (format.startsWith("Pequeña") ? 3f : 4.5f), paint);
-
-                Bitmap barcodeBitmap = createBarcode(barcode, Math.max(200, (int) (width * 40)), Math.max(60, (int) (barcodeHeight * 24)));
-                if (barcodeBitmap != null) {
-                    paint.setFilterBitmap(false);
-                    canvas.drawBitmap(barcodeBitmap, null, new android.graphics.RectF(x + 1f, barcodeTop, x + width - 1f, barcodeTop + barcodeHeight), paint);
-                }
-
-                paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.NORMAL));
-                paint.setTextSize(format.startsWith("Pequeña") ? 1.05f : format.startsWith("Mediana") ? 1.5f : 1.8f);
-                String shownCode = barcode.isEmpty() ? "Sin codigo" : barcode;
-                shownCode = fitText(shownCode, paint, width - 2f);
-                canvas.drawText(shownCode, x + width / 2f - paint.measureText(shownCode) / 2f, codeBaseline, paint);
-
-                if (format.startsWith("Grande")) {
-                    paint.setTextSize(1.7f);
-                    String lot = "Lote: " + (item.lot != null ? item.lot : "-");
-                    canvas.drawText(fitText(lot, paint, width - 2f), x + 1f, y + 33f, paint);
-                }
-
-                paint.setColor(Color.parseColor("#7046A6"));
-                paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-                paint.setTextSize(format.startsWith("Pequeña") ? 2f : format.startsWith("Mediana") ? 3.2f : 4.8f);
-                String price = "Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", item.price);
-                canvas.drawText(price, x + width / 2f - paint.measureText(price) / 2f, priceBaseline, paint);
-            }
         }, null);
     }
 
-    private String fitText(String value, Paint paint, float maxWidth) {
-        String text = value;
-        while (text.length() > 1 && paint.measureText(text) > maxWidth) text = text.substring(0, text.length() - 1);
-        if (!text.equals(value) && text.length() > 1) text = text.substring(0, text.length() - 1) + "…";
-        return text;
-    }
+    private void drawSingleThermalLabel(Canvas canvas, Paint paint, ProductEntity product, String code, Bitmap barcodeBitmap, float x, float y, float w, float h) {
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(0.5f);
+        paint.setColor(Color.BLACK);
+        canvas.drawRect(x, y, x + w, y + h, paint);
 
-    private Bitmap createBarcode(String value, int width, int height) {
-        if (value == null || value.trim().isEmpty()) return null;
-        String code = value.trim();
-        BarcodeFormat format = barcodeFormat(code);
-        Map<EncodeHintType, Object> hints = new EnumMap<>(EncodeHintType.class);
-        hints.put(EncodeHintType.MARGIN, 8);
-        hints.put(EncodeHintType.CHARACTER_SET, "UTF-8");
-        try {
-            BitMatrix matrix = new MultiFormatWriter().encode(code, format, width, height, hints);
-            Bitmap bitmap = Bitmap.createBitmap(matrix.getWidth(), matrix.getHeight(), Bitmap.Config.ARGB_8888);
-            for (int row = 0; row < matrix.getHeight(); row++) {
-                for (int col = 0; col < matrix.getWidth(); col++) {
-                    bitmap.setPixel(col, row, matrix.get(col, row) ? Color.BLACK : Color.WHITE);
-                }
-            }
-            return bitmap;
-        } catch (WriterException | IllegalArgumentException error) {
-            return null;
+        paint.setStyle(Paint.Style.FILL);
+
+        // Product Name
+        paint.setTextSize(Math.max(6f, h * 0.16f));
+        paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        String nameStr = product.name != null ? product.name.trim() : "Producto";
+        if (nameStr.length() > 16) nameStr = nameStr.substring(0, 14) + "..";
+        canvas.drawText(nameStr, x + 3, y + h * 0.22f, paint);
+
+        // Price
+        paint.setTextSize(Math.max(7.5f, h * 0.20f));
+        paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        canvas.drawText("Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", product.price), x + 3, y + h * 0.46f, paint);
+
+        // Barcode Image
+        if (barcodeBitmap != null) {
+            float bW = w - 6;
+            float bH = h * 0.35f;
+            float bX = x + 3;
+            float bY = y + h * 0.52f;
+
+            Bitmap scaledBarcode = Bitmap.createScaledBitmap(barcodeBitmap, (int) Math.max(20, bW), (int) Math.max(10, bH), false);
+            canvas.drawBitmap(scaledBarcode, bX, bY, paint);
         }
-    }
 
-    private BarcodeFormat barcodeFormat(String code) {
-        if (code.matches("\\d{13}") && validCheckDigit(code)) return BarcodeFormat.EAN_13;
-        if (code.matches("\\d{8}") && validCheckDigit(code)) return BarcodeFormat.EAN_8;
-        if (code.matches("\\d{12}") && validCheckDigit(code)) return BarcodeFormat.UPC_A;
-        return BarcodeFormat.CODE_128;
-    }
-
-    private boolean validCheckDigit(String code) {
-        int sum = 0;
-        int positionFromRight = 0;
-        for (int index = code.length() - 2; index >= 0; index--) {
-            int digit = code.charAt(index) - '0';
-            sum += digit * (positionFromRight % 2 == 0 ? 3 : 1);
-            positionFromRight++;
-        }
-        int expected = (10 - sum % 10) % 10;
-        return expected == code.charAt(code.length() - 1) - '0';
+        // Code String
+        paint.setTextSize(Math.max(5f, h * 0.11f));
+        paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.NORMAL));
+        canvas.drawText("CÓD: " + code, x + 3, y + h - 2, paint);
     }
 
     private void observeProducts() {

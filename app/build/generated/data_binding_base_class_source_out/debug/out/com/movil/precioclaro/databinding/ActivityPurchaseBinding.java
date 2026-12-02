@@ -38,7 +38,13 @@ public final class ActivityPurchaseBinding implements ViewBinding {
   public final EditText lot;
 
   @NonNull
+  public final EditText newPrice;
+
+  @NonNull
   public final EditText productId;
+
+  @NonNull
+  public final ScrollView purchaseScrollView;
 
   @NonNull
   public final EditText quantity;
@@ -58,25 +64,37 @@ public final class ActivityPurchaseBinding implements ViewBinding {
   @NonNull
   public final TextView totalCostSummary;
 
+  @NonNull
+  public final TextView totalProfitSummary;
+
+  @NonNull
+  public final TextView unitProfitSummary;
+
   private ActivityPurchaseBinding(@NonNull ScrollView rootView, @NonNull AppCompatButton back,
       @NonNull EditText cost, @NonNull EditText date, @NonNull EditText invoice,
-      @NonNull EditText lot, @NonNull EditText productId, @NonNull EditText quantity,
+      @NonNull EditText lot, @NonNull EditText newPrice, @NonNull EditText productId,
+      @NonNull ScrollView purchaseScrollView, @NonNull EditText quantity,
       @NonNull AppCompatButton save, @NonNull TextView selectedProductInfo,
       @NonNull TextView selectedProductName, @NonNull Spinner supplierSpinner,
-      @NonNull TextView totalCostSummary) {
+      @NonNull TextView totalCostSummary, @NonNull TextView totalProfitSummary,
+      @NonNull TextView unitProfitSummary) {
     this.rootView = rootView;
     this.back = back;
     this.cost = cost;
     this.date = date;
     this.invoice = invoice;
     this.lot = lot;
+    this.newPrice = newPrice;
     this.productId = productId;
+    this.purchaseScrollView = purchaseScrollView;
     this.quantity = quantity;
     this.save = save;
     this.selectedProductInfo = selectedProductInfo;
     this.selectedProductName = selectedProductName;
     this.supplierSpinner = supplierSpinner;
     this.totalCostSummary = totalCostSummary;
+    this.totalProfitSummary = totalProfitSummary;
+    this.unitProfitSummary = unitProfitSummary;
   }
 
   @Override
@@ -136,11 +154,19 @@ public final class ActivityPurchaseBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.new_price;
+      EditText newPrice = ViewBindings.findChildViewById(rootView, id);
+      if (newPrice == null) {
+        break missingId;
+      }
+
       id = R.id.product_id;
       EditText productId = ViewBindings.findChildViewById(rootView, id);
       if (productId == null) {
         break missingId;
       }
+
+      ScrollView purchaseScrollView = (ScrollView) rootView;
 
       id = R.id.quantity;
       EditText quantity = ViewBindings.findChildViewById(rootView, id);
@@ -178,9 +204,22 @@ public final class ActivityPurchaseBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.total_profit_summary;
+      TextView totalProfitSummary = ViewBindings.findChildViewById(rootView, id);
+      if (totalProfitSummary == null) {
+        break missingId;
+      }
+
+      id = R.id.unit_profit_summary;
+      TextView unitProfitSummary = ViewBindings.findChildViewById(rootView, id);
+      if (unitProfitSummary == null) {
+        break missingId;
+      }
+
       return new ActivityPurchaseBinding((ScrollView) rootView, back, cost, date, invoice, lot,
-          productId, quantity, save, selectedProductInfo, selectedProductName, supplierSpinner,
-          totalCostSummary);
+          newPrice, productId, purchaseScrollView, quantity, save, selectedProductInfo,
+          selectedProductName, supplierSpinner, totalCostSummary, totalProfitSummary,
+          unitProfitSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

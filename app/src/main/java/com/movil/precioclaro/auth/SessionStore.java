@@ -11,9 +11,10 @@ public class SessionStore {
     }
 
     public void save(String token, long expiresAt, int userId, String email, String role) {
+        long validExpiresAt = expiresAt > System.currentTimeMillis() ? expiresAt : System.currentTimeMillis() + (8 * 3600 * 1000L);
         prefs.edit()
                 .putString("token", token)
-                .putLong("expires_at", expiresAt)
+                .putLong("expires_at", validExpiresAt)
                 .putInt("user_id", userId)
                 .putString("email", email)
                 .putString("role", role)

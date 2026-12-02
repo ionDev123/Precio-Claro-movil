@@ -52,6 +52,8 @@ public final class AppDao_Impl implements AppDao {
 
   private final SharedSQLiteStatement __preparedStmtOfDeleteDuplicateCategories;
 
+  private final SharedSQLiteStatement __preparedStmtOfDeleteDuplicatePriceHistory;
+
   public AppDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfProductEntity = new EntityInsertionAdapter<ProductEntity>(__db) {
@@ -376,6 +378,14 @@ public final class AppDao_Impl implements AppDao {
         return _query;
       }
     };
+    this.__preparedStmtOfDeleteDuplicatePriceHistory = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM price_history WHERE id NOT IN (SELECT MIN(id) FROM price_history GROUP BY productRemoteId, COALESCE(date, ''), price)";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -536,6 +546,23 @@ public final class AppDao_Impl implements AppDao {
       }
     } finally {
       __preparedStmtOfDeleteDuplicateCategories.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteDuplicatePriceHistory() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteDuplicatePriceHistory.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteDuplicatePriceHistory.release(_stmt);
     }
   }
 
@@ -2008,6 +2035,64 @@ public final class AppDao_Impl implements AppDao {
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
     int _argIndex = 1;
     _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfProductRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "productRemoteId");
+      final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+      final int _cursorIndexOfPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "price");
+      final int _cursorIndexOfMargin = CursorUtil.getColumnIndexOrThrow(_cursor, "margin");
+      final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+      final PriceHistoryEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new PriceHistoryEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfProductRemoteId)) {
+          _result.productRemoteId = null;
+        } else {
+          _result.productRemoteId = _cursor.getInt(_cursorIndexOfProductRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfDate)) {
+          _result.date = null;
+        } else {
+          _result.date = _cursor.getString(_cursorIndexOfDate);
+        }
+        _result.price = _cursor.getDouble(_cursorIndexOfPrice);
+        _result.margin = _cursor.getDouble(_cursorIndexOfMargin);
+        if (_cursor.isNull(_cursorIndexOfSupplier)) {
+          _result.supplier = null;
+        } else {
+          _result.supplier = _cursor.getString(_cursorIndexOfSupplier);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public PriceHistoryEntity historyByDate(final int productRemoteId, final String date) {
+    final String _sql = "SELECT * FROM price_history WHERE productRemoteId = ? AND date = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, productRemoteId);
+    _argIndex = 2;
+    if (date == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, date);
+    }
     __db.assertNotSuspendingTransaction();
     final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
     try {

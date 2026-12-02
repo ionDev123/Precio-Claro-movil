@@ -3,6 +3,7 @@ package com.movil.precioclaro.ui;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.movil.precioclaro.R;
+import com.movil.precioclaro.api.ApiDtos;
 import com.movil.precioclaro.data.dao.AppDao;
 import com.movil.precioclaro.data.db.AppDatabase;
 import com.movil.precioclaro.data.entity.ProductEntity;
@@ -48,6 +50,30 @@ public class PurchaseFormActivity extends AppCompatActivity {
         loadSuppliersSpinner();
         loadProductData();
         setupFormCalculations();
+        setupFocusAutoScroll();
+    }
+
+    private void setupFocusAutoScroll() {
+        android.widget.ScrollView scrollView = findViewById(R.id.purchase_scroll_view);
+        if (scrollView == null) return;
+
+        View.OnFocusChangeListener focusListener = (v, hasFocus) -> {
+            if (hasFocus) {
+                scrollView.postDelayed(() -> {
+                    int[] location = new int[2];
+                    v.getLocationOnScreen(location);
+                    scrollView.smoothScrollBy(0, location[1] - 250);
+                }, 200);
+            }
+        };
+
+        int[] ids = new int[]{R.id.product_id, R.id.lot, R.id.date, R.id.quantity, R.id.cost, R.id.new_price, R.id.invoice};
+        for (int id : ids) {
+            View view = findViewById(id);
+            if (view != null) {
+                view.setOnFocusChangeListener(focusListener);
+            }
+        }
     }
 
     private void loadSuppliersSpinner() {
@@ -73,6 +99,7 @@ public class PurchaseFormActivity extends AppCompatActivity {
         int passedRemoteId = getIntent().getIntExtra("remote_id", 0);
         int passedLocalId = getIntent().getIntExtra("product_id", 0);
         EditText productIdInput = findViewById(R.id.product_id);
+        EditText newPriceInput = findViewById(R.id.new_price);
 
         if (passedRemoteId > 0) {
             productIdInput.setText(String.valueOf(passedRemoteId));
@@ -98,6 +125,9 @@ public class PurchaseFormActivity extends AppCompatActivity {
                     if (product.remoteId != null) {
                         productIdInput.setText(String.valueOf(product.remoteId));
                     }
+                    if (newPriceInput != null && product.price > 0) {
+                        newPriceInput.setText(String.format(Locale.US, "%.2f", product.price));
+                    }
                 }
             });
         });
@@ -106,12 +136,16 @@ public class PurchaseFormActivity extends AppCompatActivity {
     private void setupFormCalculations() {
         EditText quantity = findViewById(R.id.quantity);
         EditText cost = findViewById(R.id.cost);
+        EditText newPriceInput = findViewById(R.id.new_price);
         EditText lot = findViewById(R.id.lot);
         EditText date = findViewById(R.id.date);
         EditText invoice = findViewById(R.id.invoice);
         EditText productIdInput = findViewById(R.id.product_id);
         Spinner suppSpinner = findViewById(R.id.supplier_spinner);
-        TextView summaryText = findViewById(R.id.total_cost_summary);
+
+        TextView costSummaryText = findViewById(R.id.total_cost_summary);
+        TextView unitProfitSummaryText = findViewById(R.id.unit_profit_summary);
+        TextView totalProfitSummaryText = findViewById(R.id.total_profit_summary);
 
         lot.setText("LOTE-" + new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date()));
         date.setText(new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()));
@@ -122,10 +156,19 @@ public class PurchaseFormActivity extends AppCompatActivity {
                 try {
                     int qty = Integer.parseInt(quantity.getText().toString().trim());
                     double unitCost = Double.parseDouble(cost.getText().toString().trim());
-                    double total = qty * unitCost;
-                    summaryText.setText("Costo Total Calculado: Bs. " + String.format(Locale.getDefault(), "%.2f", total));
+                    double newPrice = Double.parseDouble(newPriceInput.getText().toString().trim());
+
+                    double totalCost = qty * unitCost;
+                    double unitProfit = newPrice - unitCost;
+                    double totalProfit = qty * unitProfit;
+
+                    if (costSummaryText != null) costSummaryText.setText("Costo Total de Compra: Bs. " + String.format(Locale.getDefault(), "%.2f", totalCost));
+                    if (unitProfitSummaryText != null) unitProfitSummaryText.setText("Ganancia Directa por Unidad: Bs. " + String.format(Locale.getDefault(), "%.2f", unitProfit));
+                    if (totalProfitSummaryText != null) totalProfitSummaryText.setText("Ganancia Estimada del Lote: Bs. " + String.format(Locale.getDefault(), "%.2f", totalProfit));
                 } catch (Exception ignored) {
-                    summaryText.setText("Costo Total Calculado: Bs. 0.00");
+                    if (costSummaryText != null) costSummaryText.setText("Costo Total de Compra: Bs. 0.00");
+                    if (unitProfitSummaryText != null) unitProfitSummaryText.setText("Ganancia Directa por Unidad: Bs. 0.00");
+                    if (totalProfitSummaryText != null) totalProfitSummaryText.setText("Ganancia Estimada del Lote: Bs. 0.00");
                 }
             }
             @Override public void afterTextChanged(Editable s) {}
@@ -133,12 +176,14 @@ public class PurchaseFormActivity extends AppCompatActivity {
 
         quantity.addTextChangedListener(calcWatcher);
         cost.addTextChangedListener(calcWatcher);
+        newPriceInput.addTextChangedListener(calcWatcher);
 
         findViewById(R.id.save).setOnClickListener(v -> {
             try {
                 int remoteId = Integer.parseInt(productIdInput.getText().toString().trim());
                 int cantidad = Integer.parseInt(quantity.getText().toString().trim());
                 double costoVal = Double.parseDouble(cost.getText().toString().trim());
+                double nuevoPrecioVal = Double.parseDouble(newPriceInput.getText().toString().trim());
                 String lotVal = lot.getText().toString().trim();
                 String dateVal = date.getText().toString().trim();
                 String invoiceVal = invoice.getText().toString().trim();
@@ -148,8 +193,8 @@ public class PurchaseFormActivity extends AppCompatActivity {
                     supplierVal = suppSpinner.getSelectedItem().toString();
                 }
 
-                if (cantidad < 1 || costoVal <= 0) {
-                    Toast.makeText(this, "Ingresa una cantidad y costo válidos", Toast.LENGTH_SHORT).show();
+                if (cantidad < 1 || costoVal <= 0 || nuevoPrecioVal <= 0) {
+                    Toast.makeText(this, "Ingresa una cantidad, costo y nuevo precio válidos mayores a cero", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -166,23 +211,42 @@ public class PurchaseFormActivity extends AppCompatActivity {
                         costoVal,
                         invoiceVal,
                         finalSupplier,
-                        null,
-                        new Callback<Object>() {
+                        nuevoPrecioVal,
+                        new Callback<ApiDtos.PurchaseResult>() {
                             @Override
-                            public void onResponse(Call<Object> call, Response<Object> response) {
+                            public void onResponse(Call<ApiDtos.PurchaseResult> call, Response<ApiDtos.PurchaseResult> response) {
                                 save.setEnabled(true);
                                 if (!response.isSuccessful()) {
-                                    Toast.makeText(PurchaseFormActivity.this, "Compra rechazada (" + response.code() + ")", Toast.LENGTH_LONG).show();
+                                    String detail = "";
+                                    try {
+                                        if (response.errorBody() != null) detail = response.errorBody().string();
+                                    } catch (Exception ignored) { }
+                                    Toast.makeText(PurchaseFormActivity.this,
+                                            "Compra rechazada (" + response.code() + ")" + (detail.isEmpty() ? "" : ": " + detail),
+                                            Toast.LENGTH_LONG).show();
                                     return;
                                 }
-                                Toast.makeText(PurchaseFormActivity.this, "Compra confirmada por el servidor", Toast.LENGTH_SHORT).show();
+                                ApiDtos.PurchaseResult result = response.body();
+                                if (result == null) {
+                                    Toast.makeText(PurchaseFormActivity.this, "El servidor no devolvió el estado actualizado de la compra.", Toast.LENGTH_LONG).show();
+                                    return;
+                                }
+                                Toast.makeText(PurchaseFormActivity.this, "Compra y precio de venta actualizados", Toast.LENGTH_SHORT).show();
 
-                                // Update product stock in local Room DB
                                 Executors.newSingleThreadExecutor().execute(() -> {
-                                    ProductEntity p = dao.productByRemoteId(remoteId);
+                                    ProductEntity p = null;
+                                    if (remoteId > 0) p = dao.productByRemoteId(remoteId);
+                                    if (p == null && product != null && product.remoteId != null) {
+                                        p = dao.productByRemoteId(product.remoteId);
+                                    }
                                     if (p != null) {
-                                        p.stock += cantidad;
+                                        p.stock = result.stock;
                                         p.averageCost = costoVal;
+                                        p.price = result.precio;
+                                        p.margin = result.precio > 0
+                                                ? ((result.precio - costoVal) / result.precio) * 100.0
+                                                : 0.0;
+                                        p.supplier = finalSupplier;
                                         dao.upsertProduct(p);
                                     }
                                 });
@@ -191,7 +255,7 @@ public class PurchaseFormActivity extends AppCompatActivity {
                             }
 
                             @Override
-                            public void onFailure(Call<Object> call, Throwable error) {
+                            public void onFailure(Call<ApiDtos.PurchaseResult> call, Throwable error) {
                                 save.setEnabled(true);
                                 Toast.makeText(PurchaseFormActivity.this, "Sin conexión. La compra no fue registrada", Toast.LENGTH_LONG).show();
                             }

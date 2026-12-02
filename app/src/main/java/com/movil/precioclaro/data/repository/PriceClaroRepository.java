@@ -293,7 +293,11 @@ public class PriceClaroRepository {
             if (snapshot.historialPrecios != null) {
                 for (ApiDtos.PriceHistoryDto remote : snapshot.historialPrecios) {
                     if (remote == null) continue;
-                    PriceHistoryEntity entity = remote.id > 0 ? dao.historyByRemoteId(remote.id) : new PriceHistoryEntity();
+                    PriceHistoryEntity entity = remote.id > 0 ? dao.historyByRemoteId(remote.id) : null;
+                    if (entity == null && remote.fecha != null) {
+                        entity = dao.historyByDate(remote.productoId, remote.fecha);
+                    }
+                    if (entity == null) entity = new PriceHistoryEntity();
                     entity.remoteId = remote.id;
                     entity.productRemoteId = remote.productoId;
                     entity.date = remote.fecha;
@@ -324,12 +328,13 @@ public class PriceClaroRepository {
 
             dao.deleteDuplicateCategories();
             dao.deleteDuplicateSuppliers();
+            dao.deleteDuplicatePriceHistory();
         });
     }
 
     public void createPurchase(int productRemoteId, String lot, String date, String expiration,
                                int quantity, double cost, String invoice, String supplier,
-                               Double salePrice, Callback<Object> callback) {
+                               Double salePrice, Callback<ApiDtos.PurchaseResult> callback) {
         Map<String, Object> request = new HashMap<>();
         request.put("productoId", productRemoteId);
         request.put("numeroLote", lot);
@@ -339,7 +344,7 @@ public class PriceClaroRepository {
         request.put("costoUnitario", cost);
         if (invoice != null) request.put("numeroFactura", invoice);
         request.put("proveedor", supplier);
-        if (salePrice != null) request.put("nuevoPrecioVenta", salePrice);
+        if (salePrice != null && salePrice > 0) request.put("nuevoPrecioVenta", salePrice);
         ApiClient.get(application).service().purchase(request).enqueue(callback);
     }
 

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-50:/values-ldrtl-v17/values-ldrtl-v17.xml",
             "map": [
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/res/values-ldrtl-v17/values-ldrtl-v17.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/57fba7096cd595d38b97c4cb2d5ea49d/transformed/material-1.14.0/res/values-ldrtl-v17/values-ldrtl-v17.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",

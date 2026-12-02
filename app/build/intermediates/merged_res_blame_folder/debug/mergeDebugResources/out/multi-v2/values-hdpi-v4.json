@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-hdpi-v4/values-hdpi-v4.xml",
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-50:/values-hdpi-v4/values-hdpi-v4.xml",
             "map": [
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/res/values-hdpi-v4/values-hdpi-v4.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/90a75c07d1b29d6a7ee2de90b35e87e7/transformed/appcompat-1.8.0/res/values-hdpi-v4/values-hdpi-v4.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

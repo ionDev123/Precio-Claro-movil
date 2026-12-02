@@ -48,7 +48,9 @@ public interface AppDao {
 
     @Query("SELECT * FROM price_history WHERE productRemoteId = :remoteId ORDER BY date DESC") LiveData<List<PriceHistoryEntity>> history(int remoteId);
     @Query("SELECT * FROM price_history WHERE remoteId = :remoteId LIMIT 1") PriceHistoryEntity historyByRemoteId(int remoteId);
+    @Query("SELECT * FROM price_history WHERE productRemoteId = :productRemoteId AND date = :date LIMIT 1") PriceHistoryEntity historyByDate(int productRemoteId, String date);
     @Insert(onConflict = OnConflictStrategy.REPLACE) long upsertHistory(PriceHistoryEntity history);
+    @Query("DELETE FROM price_history WHERE id NOT IN (SELECT MIN(id) FROM price_history GROUP BY productRemoteId, COALESCE(date, ''), price)") void deleteDuplicatePriceHistory();
 
     @Query("SELECT * FROM audit_events ORDER BY date DESC LIMIT 500") LiveData<List<AuditEntity>> audit();
     @Insert(onConflict = OnConflictStrategy.REPLACE) long upsertAudit(AuditEntity event);

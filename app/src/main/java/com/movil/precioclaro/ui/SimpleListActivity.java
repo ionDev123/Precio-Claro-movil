@@ -25,6 +25,7 @@ public abstract class SimpleListActivity extends AppCompatActivity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
+        root.setFitsSystemWindows(true);
         root.setBackgroundColor(getResources().getColor(R.color.background, getTheme()));
 
         // Header Banner
@@ -32,7 +33,7 @@ public abstract class SimpleListActivity extends AppCompatActivity {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setBackgroundResource(R.drawable.bg_header_gradient);
-        header.setPadding(dpToPx(16), dpToPx(20), dpToPx(16), dpToPx(20));
+        header.setPadding(dpToPx(16), dpToPx(28), dpToPx(16), dpToPx(20));
 
         TextView backBtn = new TextView(this);
         backBtn.setText("← Volver");
@@ -55,10 +56,11 @@ public abstract class SimpleListActivity extends AppCompatActivity {
         // Content ScrollView
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
 
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(24));
+        list.setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(120));
 
         scroll.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

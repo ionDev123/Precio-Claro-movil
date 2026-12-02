@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
@@ -27,10 +28,16 @@ public final class ActivityOffersBinding implements ViewBinding {
   public final TextView back;
 
   @NonNull
+  public final LinearLayout bannerRenderArea;
+
+  @NonNull
   public final AppCompatButton btnApplyPromo;
 
   @NonNull
   public final AppCompatButton btnRemovePromo;
+
+  @NonNull
+  public final AppCompatButton btnSharePreview;
 
   @NonNull
   public final EditText endDate;
@@ -42,7 +49,25 @@ public final class ActivityOffersBinding implements ViewBinding {
   public final LinearLayout offerFormCard;
 
   @NonNull
+  public final LinearLayout offerPreviewCard;
+
+  @NonNull
   public final LinearLayout offersList;
+
+  @NonNull
+  public final TextView previewDateRange;
+
+  @NonNull
+  public final TextView previewOfferTitle;
+
+  @NonNull
+  public final ImageView previewProductImage;
+
+  @NonNull
+  public final TextView previewPromoPrice;
+
+  @NonNull
+  public final TextView previewRegularPrice;
 
   @NonNull
   public final Spinner productSpinner;
@@ -60,19 +85,31 @@ public final class ActivityOffersBinding implements ViewBinding {
   public final EditText startDate;
 
   private ActivityOffersBinding(@NonNull RelativeLayout rootView, @NonNull TextView back,
-      @NonNull AppCompatButton btnApplyPromo, @NonNull AppCompatButton btnRemovePromo,
+      @NonNull LinearLayout bannerRenderArea, @NonNull AppCompatButton btnApplyPromo,
+      @NonNull AppCompatButton btnRemovePromo, @NonNull AppCompatButton btnSharePreview,
       @NonNull EditText endDate, @NonNull TextView marginText, @NonNull LinearLayout offerFormCard,
-      @NonNull LinearLayout offersList, @NonNull Spinner productSpinner,
+      @NonNull LinearLayout offerPreviewCard, @NonNull LinearLayout offersList,
+      @NonNull TextView previewDateRange, @NonNull TextView previewOfferTitle,
+      @NonNull ImageView previewProductImage, @NonNull TextView previewPromoPrice,
+      @NonNull TextView previewRegularPrice, @NonNull Spinner productSpinner,
       @NonNull EditText promoPriceInput, @NonNull TextView regularPriceText,
       @NonNull TextView restrictedNotice, @NonNull EditText startDate) {
     this.rootView = rootView;
     this.back = back;
+    this.bannerRenderArea = bannerRenderArea;
     this.btnApplyPromo = btnApplyPromo;
     this.btnRemovePromo = btnRemovePromo;
+    this.btnSharePreview = btnSharePreview;
     this.endDate = endDate;
     this.marginText = marginText;
     this.offerFormCard = offerFormCard;
+    this.offerPreviewCard = offerPreviewCard;
     this.offersList = offersList;
+    this.previewDateRange = previewDateRange;
+    this.previewOfferTitle = previewOfferTitle;
+    this.previewProductImage = previewProductImage;
+    this.previewPromoPrice = previewPromoPrice;
+    this.previewRegularPrice = previewRegularPrice;
     this.productSpinner = productSpinner;
     this.promoPriceInput = promoPriceInput;
     this.regularPriceText = regularPriceText;
@@ -113,6 +150,12 @@ public final class ActivityOffersBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.banner_render_area;
+      LinearLayout bannerRenderArea = ViewBindings.findChildViewById(rootView, id);
+      if (bannerRenderArea == null) {
+        break missingId;
+      }
+
       id = R.id.btn_apply_promo;
       AppCompatButton btnApplyPromo = ViewBindings.findChildViewById(rootView, id);
       if (btnApplyPromo == null) {
@@ -122,6 +165,12 @@ public final class ActivityOffersBinding implements ViewBinding {
       id = R.id.btn_remove_promo;
       AppCompatButton btnRemovePromo = ViewBindings.findChildViewById(rootView, id);
       if (btnRemovePromo == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_share_preview;
+      AppCompatButton btnSharePreview = ViewBindings.findChildViewById(rootView, id);
+      if (btnSharePreview == null) {
         break missingId;
       }
 
@@ -143,9 +192,45 @@ public final class ActivityOffersBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.offer_preview_card;
+      LinearLayout offerPreviewCard = ViewBindings.findChildViewById(rootView, id);
+      if (offerPreviewCard == null) {
+        break missingId;
+      }
+
       id = R.id.offers_list;
       LinearLayout offersList = ViewBindings.findChildViewById(rootView, id);
       if (offersList == null) {
+        break missingId;
+      }
+
+      id = R.id.preview_date_range;
+      TextView previewDateRange = ViewBindings.findChildViewById(rootView, id);
+      if (previewDateRange == null) {
+        break missingId;
+      }
+
+      id = R.id.preview_offer_title;
+      TextView previewOfferTitle = ViewBindings.findChildViewById(rootView, id);
+      if (previewOfferTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.preview_product_image;
+      ImageView previewProductImage = ViewBindings.findChildViewById(rootView, id);
+      if (previewProductImage == null) {
+        break missingId;
+      }
+
+      id = R.id.preview_promo_price;
+      TextView previewPromoPrice = ViewBindings.findChildViewById(rootView, id);
+      if (previewPromoPrice == null) {
+        break missingId;
+      }
+
+      id = R.id.preview_regular_price;
+      TextView previewRegularPrice = ViewBindings.findChildViewById(rootView, id);
+      if (previewRegularPrice == null) {
         break missingId;
       }
 
@@ -179,9 +264,11 @@ public final class ActivityOffersBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityOffersBinding((RelativeLayout) rootView, back, btnApplyPromo,
-          btnRemovePromo, endDate, marginText, offerFormCard, offersList, productSpinner,
-          promoPriceInput, regularPriceText, restrictedNotice, startDate);
+      return new ActivityOffersBinding((RelativeLayout) rootView, back, bannerRenderArea,
+          btnApplyPromo, btnRemovePromo, btnSharePreview, endDate, marginText, offerFormCard,
+          offerPreviewCard, offersList, previewDateRange, previewOfferTitle, previewProductImage,
+          previewPromoPrice, previewRegularPrice, productSpinner, promoPriceInput, regularPriceText,
+          restrictedNotice, startDate);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

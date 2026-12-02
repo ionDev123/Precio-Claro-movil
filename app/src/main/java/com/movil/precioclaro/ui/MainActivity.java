@@ -393,7 +393,6 @@ public class MainActivity extends AppCompatActivity {
         List<String> options = new ArrayList<>();
         options.add("Ofertas");
         options.add("Etiquetas");
-        options.add("Guía de Uso");
 
         if ("owner".equals(role) || "manager".equals(role)) {
             options.add("Bitácora de Auditoría");
@@ -410,7 +409,6 @@ public class MainActivity extends AppCompatActivity {
             String selected = options.get(which);
             if ("Ofertas".equals(selected)) startActivity(new Intent(this, OffersActivity.class));
             else if ("Etiquetas".equals(selected)) startActivity(new Intent(this, LabelsActivity.class));
-            else if ("Guía de Uso".equals(selected)) startActivity(new Intent(this, UsageGuideActivity.class));
             else if ("Bitácora de Auditoría".equals(selected)) startActivity(new Intent(this, AuditActivity.class));
             else if ("Administración de Usuarios".equals(selected)) startActivity(new Intent(this, UsersActivity.class));
             else if ("Respaldo de Datos".equals(selected)) startActivity(new Intent(this, BackupActivity.class));

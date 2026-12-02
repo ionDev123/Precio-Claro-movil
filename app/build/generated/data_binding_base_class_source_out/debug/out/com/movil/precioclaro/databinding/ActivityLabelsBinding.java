@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.Spinner;
@@ -33,6 +34,9 @@ public final class ActivityLabelsBinding implements ViewBinding {
   public final LinearLayout labelConfigCard;
 
   @NonNull
+  public final ImageView previewBarcode;
+
+  @NonNull
   public final TextView previewCode;
 
   @NonNull
@@ -58,14 +62,16 @@ public final class ActivityLabelsBinding implements ViewBinding {
 
   private ActivityLabelsBinding(@NonNull RelativeLayout rootView, @NonNull TextView back,
       @NonNull AppCompatButton btnPrint, @NonNull LinearLayout labelConfigCard,
-      @NonNull TextView previewCode, @NonNull LinearLayout previewContainer,
-      @NonNull TextView previewPrice, @NonNull TextView previewTitle,
-      @NonNull Spinner productSpinner, @NonNull EditText quantityInput,
-      @NonNull TextView restrictedNotice, @NonNull Spinner sizeSpinner) {
+      @NonNull ImageView previewBarcode, @NonNull TextView previewCode,
+      @NonNull LinearLayout previewContainer, @NonNull TextView previewPrice,
+      @NonNull TextView previewTitle, @NonNull Spinner productSpinner,
+      @NonNull EditText quantityInput, @NonNull TextView restrictedNotice,
+      @NonNull Spinner sizeSpinner) {
     this.rootView = rootView;
     this.back = back;
     this.btnPrint = btnPrint;
     this.labelConfigCard = labelConfigCard;
+    this.previewBarcode = previewBarcode;
     this.previewCode = previewCode;
     this.previewContainer = previewContainer;
     this.previewPrice = previewPrice;
@@ -121,6 +127,12 @@ public final class ActivityLabelsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.preview_barcode;
+      ImageView previewBarcode = ViewBindings.findChildViewById(rootView, id);
+      if (previewBarcode == null) {
+        break missingId;
+      }
+
       id = R.id.preview_code;
       TextView previewCode = ViewBindings.findChildViewById(rootView, id);
       if (previewCode == null) {
@@ -170,8 +182,8 @@ public final class ActivityLabelsBinding implements ViewBinding {
       }
 
       return new ActivityLabelsBinding((RelativeLayout) rootView, back, btnPrint, labelConfigCard,
-          previewCode, previewContainer, previewPrice, previewTitle, productSpinner, quantityInput,
-          restrictedNotice, sizeSpinner);
+          previewBarcode, previewCode, previewContainer, previewPrice, previewTitle, productSpinner,
+          quantityInput, restrictedNotice, sizeSpinner);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

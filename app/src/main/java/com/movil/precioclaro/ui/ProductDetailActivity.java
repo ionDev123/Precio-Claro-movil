@@ -78,12 +78,15 @@ public class ProductDetailActivity extends AppCompatActivity {
             btnPriceHistory.setVisibility(View.GONE);
         } else {
             btnPriceHistory.setOnClickListener(v -> {
-                if (product != null && product.remoteId != null) {
+                if (product != null) {
                     Intent intent = new Intent(this, PriceHistoryActivity.class);
-                    intent.putExtra("remote_id", product.remoteId);
+                    if (product.remoteId != null && product.remoteId > 0) {
+                        intent.putExtra("remote_id", product.remoteId);
+                    }
+                    intent.putExtra("product_id", product.id);
                     startActivity(intent);
                 } else {
-                    Toast.makeText(this, "Sin historial registrado aún.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Abre la ficha del producto nuevamente.", Toast.LENGTH_SHORT).show();
                 }
             });
         }

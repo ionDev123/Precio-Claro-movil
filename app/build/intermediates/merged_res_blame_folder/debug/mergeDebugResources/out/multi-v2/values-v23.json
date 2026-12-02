@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-v23/values-v23.xml",
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-50:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/98aa9f280a8918f8bced2b0df6b8a6cd/transformed/work-runtime-2.9.0/res/values-v23/values-v23.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/28ed8b48415c3297f34dfb82f1ae802f/transformed/work-runtime-2.9.0/res/values-v23/values-v23.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,26 @@
                     }
                 },
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/res/values-v23/values-v23.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/f35568965b51ec93f4d50cc30fa78c94/transformed/cardview-1.0.0/res/values-v23/values-v23.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "4",
+                        "endColumns": "12",
+                        "endOffsets": "200"
+                    },
+                    "to": {
+                        "startLines": "52",
+                        "startColumns": "4",
+                        "startOffsets": "3361",
+                        "endLines": "54",
+                        "endColumns": "12",
+                        "endOffsets": "3506"
+                    }
+                },
+                {
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/90a75c07d1b29d6a7ee2de90b35e87e7/transformed/appcompat-1.8.0/res/values-v23/values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -33,7 +52,7 @@
                     }
                 },
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/res/values-v23/values-v23.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/57fba7096cd595d38b97c4cb2d5ea49d/transformed/material-1.14.0/res/values-v23/values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,26",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -49,25 +68,6 @@
                         "endLines": "57,61,65,68,71,74,78,82",
                         "endColumns": "10,10,10,10,10,10,10,10",
                         "endOffsets": "3722,3864,4025,4235,4438,4640,4905,5178"
-                    }
-                },
-                {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/7e89470fdee284a397f6cf982613bd19/transformed/cardview-1.0.0/res/values-v23/values-v23.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endLines": "4",
-                        "endColumns": "12",
-                        "endOffsets": "200"
-                    },
-                    "to": {
-                        "startLines": "52",
-                        "startColumns": "4",
-                        "startOffsets": "3361",
-                        "endLines": "54",
-                        "endColumns": "12",
-                        "endOffsets": "3506"
                     }
                 }
             ]

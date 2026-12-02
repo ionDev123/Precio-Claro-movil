@@ -6,6 +6,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -23,6 +25,12 @@ public final class ActivityLoginBinding implements ViewBinding {
   private final RelativeLayout rootView;
 
   @NonNull
+  public final AppCompatButton btnLogoutBiometric;
+
+  @NonNull
+  public final AppCompatButton btnRetryBiometric;
+
+  @NonNull
   public final ImageView btnTogglePassword;
 
   @NonNull
@@ -35,18 +43,39 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final AppCompatButton login;
 
   @NonNull
+  public final LinearLayout loginCard;
+
+  @NonNull
+  public final ProgressBar loginProgress;
+
+  @NonNull
+  public final LinearLayout loginProgressContainer;
+
+  @NonNull
   public final EditText password;
 
+  @NonNull
+  public final LinearLayout unlockFallbackContainer;
+
   private ActivityLoginBinding(@NonNull RelativeLayout rootView,
+      @NonNull AppCompatButton btnLogoutBiometric, @NonNull AppCompatButton btnRetryBiometric,
       @NonNull ImageView btnTogglePassword, @NonNull EditText email,
       @NonNull TextView forgotPassword, @NonNull AppCompatButton login,
-      @NonNull EditText password) {
+      @NonNull LinearLayout loginCard, @NonNull ProgressBar loginProgress,
+      @NonNull LinearLayout loginProgressContainer, @NonNull EditText password,
+      @NonNull LinearLayout unlockFallbackContainer) {
     this.rootView = rootView;
+    this.btnLogoutBiometric = btnLogoutBiometric;
+    this.btnRetryBiometric = btnRetryBiometric;
     this.btnTogglePassword = btnTogglePassword;
     this.email = email;
     this.forgotPassword = forgotPassword;
     this.login = login;
+    this.loginCard = loginCard;
+    this.loginProgress = loginProgress;
+    this.loginProgressContainer = loginProgressContainer;
     this.password = password;
+    this.unlockFallbackContainer = unlockFallbackContainer;
   }
 
   @Override
@@ -76,6 +105,18 @@ public final class ActivityLoginBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_logout_biometric;
+      AppCompatButton btnLogoutBiometric = ViewBindings.findChildViewById(rootView, id);
+      if (btnLogoutBiometric == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_retry_biometric;
+      AppCompatButton btnRetryBiometric = ViewBindings.findChildViewById(rootView, id);
+      if (btnRetryBiometric == null) {
+        break missingId;
+      }
+
       id = R.id.btn_toggle_password;
       ImageView btnTogglePassword = ViewBindings.findChildViewById(rootView, id);
       if (btnTogglePassword == null) {
@@ -100,14 +141,39 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.login_card;
+      LinearLayout loginCard = ViewBindings.findChildViewById(rootView, id);
+      if (loginCard == null) {
+        break missingId;
+      }
+
+      id = R.id.login_progress;
+      ProgressBar loginProgress = ViewBindings.findChildViewById(rootView, id);
+      if (loginProgress == null) {
+        break missingId;
+      }
+
+      id = R.id.login_progress_container;
+      LinearLayout loginProgressContainer = ViewBindings.findChildViewById(rootView, id);
+      if (loginProgressContainer == null) {
+        break missingId;
+      }
+
       id = R.id.password;
       EditText password = ViewBindings.findChildViewById(rootView, id);
       if (password == null) {
         break missingId;
       }
 
-      return new ActivityLoginBinding((RelativeLayout) rootView, btnTogglePassword, email,
-          forgotPassword, login, password);
+      id = R.id.unlock_fallback_container;
+      LinearLayout unlockFallbackContainer = ViewBindings.findChildViewById(rootView, id);
+      if (unlockFallbackContainer == null) {
+        break missingId;
+      }
+
+      return new ActivityLoginBinding((RelativeLayout) rootView, btnLogoutBiometric,
+          btnRetryBiometric, btnTogglePassword, email, forgotPassword, login, loginCard,
+          loginProgress, loginProgressContainer, password, unlockFallbackContainer);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

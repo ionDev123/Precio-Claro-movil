@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-v17/values-v17.xml",
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-50:/values-v17/values-v17.xml",
             "map": [
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/b6c66cee5ae8d94e463d840ffa6465c3/transformed/appcompat-1.8.0/res/values-v17/values-v17.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/90a75c07d1b29d6a7ee2de90b35e87e7/transformed/appcompat-1.8.0/res/values-v17/values-v17.xml",
                     "from": {
                         "startLines": "2,5,9,12,15,18,22,25,29,33,37,40,43,46,50,53,57",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

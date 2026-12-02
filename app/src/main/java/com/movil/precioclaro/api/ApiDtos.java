@@ -99,6 +99,11 @@ public final class ApiDtos {
         @SerializedName(value = "numeroFactura", alternate = {"numero_factura", "invoiceNumber"}) public String numeroFactura;
         @SerializedName(value = "proveedor", alternate = {"supplier"}) public String proveedor;
     }
+    public static class PurchaseResult {
+        public PurchaseDto purchase;
+        public int stock;
+        public double precio;
+    }
     public static class PriceHistoryDto {
         @SerializedName(value = "id", alternate = {"_id"}) public int id;
         @SerializedName(value = "productoId", alternate = {"producto_id", "productId"}) public Integer productoId;

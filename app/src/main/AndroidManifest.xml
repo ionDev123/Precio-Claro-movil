@@ -11,30 +11,35 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PrecioClaro"
         android:usesCleartextTraffic="false">
-        <activity android:name=".ui.LoginActivity" android:exported="true">
+
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize|stateHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.MainActivity" android:exported="false" />
-        <activity android:name=".ui.ProductsActivity" android:exported="false" />
-        <activity android:name=".ui.CatalogActivity" android:exported="false" />
-        <activity android:name=".ui.PurchasesActivity" android:exported="false" />
-        <activity android:name=".ui.ReportsActivity" android:exported="false" />
-        <activity android:name=".ui.OffersActivity" android:exported="false" />
-        <activity android:name=".ui.LabelsActivity" android:exported="false" />
-        <activity android:name=".ui.UsersActivity" android:exported="false" />
-        <activity android:name=".ui.AuditActivity" android:exported="false" />
-        <activity android:name=".ui.BackupActivity" android:exported="false" />
+
+        <activity android:name=".ui.MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.ProductsActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.CatalogActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.PurchasesActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.ReportsActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.OffersActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.LabelsActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.UsersActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.AuditActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.BackupActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.ProductEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.PurchaseFormActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.ForgotPasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.ResetPasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.ProductDetailActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
-        <activity android:name=".ui.PriceHistoryActivity" android:exported="false" />
-        <activity android:name=".ui.SuppliersActivity" android:exported="false" />
-        <activity android:name=".ui.CategoriesActivity" android:exported="false" />
+        <activity android:name=".ui.PriceHistoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.SuppliersActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.CategoriesActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.CategoryEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.SupplierEditorActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity android:name=".ui.UsageGuideActivity" android:exported="false" />

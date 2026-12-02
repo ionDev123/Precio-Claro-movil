@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-w360dp-port-v13/values-w360dp-port-v13.xml",
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-50:/values-w360dp-port-v13/values-w360dp-port-v13.xml",
             "map": [
                 {
-                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/6d48213657e6487a81bd7a5ac1e6aa39/transformed/material-1.14.0/res/values-w360dp-port-v13/values-w360dp-port-v13.xml",
+                    "source": "/home/ionjpg/.gradle/caches/9.5.0/transforms/57fba7096cd595d38b97c4cb2d5ea49d/transformed/material-1.14.0/res/values-w360dp-port-v13/values-w360dp-port-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",

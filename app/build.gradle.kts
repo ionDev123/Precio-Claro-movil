@@ -46,4 +46,5 @@ dependencies {
     implementation(libs.camerax.view)
     implementation(libs.barcode.scanning)
     implementation(libs.zxing.core)
+    implementation(libs.biometric)
 }

@@ -26,6 +26,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.movil.precioclaro.data.AppDatabase;
+import com.movil.precioclaro.data.api.ApiClient;
+import com.movil.precioclaro.data.api.InventoryDtos;
 import com.movil.precioclaro.data.entity.HistorialPrecio;
 import com.movil.precioclaro.data.entity.Producto;
 import com.movil.precioclaro.databinding.ActivityRegistroProductoBinding;
@@ -268,14 +271,64 @@ public class RegistroProductoActivity extends AppCompatActivity {
 
         String fechaCaducidad = !fechaVencimientoSeleccionada.isEmpty() ? fechaVencimientoSeleccionada : "Sin vencimiento";
 
-        Producto producto = new Producto(nombre, 1, codigo.isEmpty() ? "7770000000000" : codigo, margenPorcentaje, precio, costo, fechaCaducidad, 0, rutaImagenSeleccionada, esRetornable);
-        viewModel.insert(producto);
+        InventoryDtos.CreateProductRequest request = new InventoryDtos.CreateProductRequest(
+                nombre,
+                rutaImagenSeleccionada.isEmpty() ? null : rutaImagenSeleccionada,
+                "Sin categoría",
+                precio,
+                costo,
+                margenPorcentaje,
+                0,
+                0,
+                "",
+                "Sin proveedor",
+                codigo.isEmpty() ? "7770000000000" : codigo,
+                !fechaVencimientoSeleccionada.isEmpty(),
+                fechaVencimientoSeleccionada,
+                "verde"
+        );
 
-        // Registrar entrada inicial en historial de precios (con productoId = 1 por defecto o ID real)
-        String fechaHoy = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
-        viewModel.insertHistorial(new HistorialPrecio(1, precio, costo, ganancia, fechaHoy));
+        binding.btnGuardar.setEnabled(false);
+        ApiClient.getInstance(this).inventory().createProduct(request).enqueue(new retrofit2.Callback<InventoryDtos.ProductResponse>() {
+            @Override
+            public void onResponse(retrofit2.Call<InventoryDtos.ProductResponse> call,
+                                   retrofit2.Response<InventoryDtos.ProductResponse> response) {
+                binding.btnGuardar.setEnabled(true);
+                if (!response.isSuccessful() || response.body() == null) {
+                    Toast.makeText(RegistroProductoActivity.this, "No se pudo crear el producto (" + response.code() + ")", Toast.LENGTH_LONG).show();
+                    return;
+                }
 
-        Toast.makeText(this, "Producto registrado exitosamente con historial", Toast.LENGTH_SHORT).show();
-        finish();
+                InventoryDtos.ProductResponse remoto = response.body();
+                Producto producto = new Producto(nombre, 1, remoto.codigoBarras != null ? remoto.codigoBarras : codigo,
+                        (int) Math.round(remoto.margen), remoto.precio, remoto.costoPromedio,
+                        fechaCaducidad, 0, rutaImagenSeleccionada, esRetornable);
+                producto.setRemoteId(remoto.id);
+                producto.setStock(remoto.stock);
+                producto.setStockMinimo(remoto.stockMinimo);
+                producto.setPrecioPromocional(remoto.precioPromocional);
+                producto.setFechaInicioPromocion(remoto.fechaInicioPromocion);
+                producto.setFechaFinPromocion(remoto.fechaFinPromocion);
+
+                java.util.concurrent.Future<Long> futureId = viewModel.insert(producto);
+                String fechaHoy = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
+                AppDatabase.databaseWriteExecutor.execute(() -> {
+                    try {
+                        long productoId = futureId.get();
+                        viewModel.insertHistorial(new HistorialPrecio((int) productoId, remoto.precio, remoto.costoPromedio,
+                                remoto.precio - remoto.costoPromedio, fechaHoy));
+                    } catch (Exception ignored) {}
+                });
+
+                Toast.makeText(RegistroProductoActivity.this, "Producto registrado en el servidor", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<InventoryDtos.ProductResponse> call, Throwable t) {
+                binding.btnGuardar.setEnabled(true);
+                Toast.makeText(RegistroProductoActivity.this, "Sin conexión. No se guardó hasta confirmar con el servidor", Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

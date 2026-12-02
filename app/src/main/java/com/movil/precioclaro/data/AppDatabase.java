@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.movil.precioclaro.data.dao.ProductoDao;
@@ -20,7 +21,7 @@ import com.movil.precioclaro.data.entity.Proveedor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {Producto.class, Categoria.class, Compra.class, Proveedor.class, HistorialPrecio.class, Fiado.class, Faltante.class}, version = 5, exportSchema = false)
+@Database(entities = {Producto.class, Categoria.class, Compra.class, Proveedor.class, HistorialPrecio.class, Fiado.class, Faltante.class}, version = 6, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract ProductoDao productoDao();
@@ -36,7 +37,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "precio_claro_db")
-                            .fallbackToDestructiveMigration()
+                            .addMigrations(MIGRATION_5_6)
                             .addCallback(sRoomDatabaseCallback)
                             .build();
                 }
@@ -84,6 +85,18 @@ public abstract class AppDatabase extends RoomDatabase {
                 dao.insertProducto(new Producto("Yogur Bebible Pil 1kg", 2, "7779998887776", 20, 12.00, 9.80, "2026-11-05", 2, "", false)); // Alerta Roja
                 dao.insertProducto(new Producto("Café Copacabana 250g", 1, "7771112223334", 30, 22.00, 16.90, "2027-05-10", 0, "", false));
             });
+        }
+    };
+
+    static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE productos ADD COLUMN remoteId INTEGER");
+            database.execSQL("ALTER TABLE productos ADD COLUMN stock INTEGER");
+            database.execSQL("ALTER TABLE productos ADD COLUMN stockMinimo INTEGER");
+            database.execSQL("ALTER TABLE productos ADD COLUMN precioPromocional REAL");
+            database.execSQL("ALTER TABLE productos ADD COLUMN fechaInicioPromocion TEXT");
+            database.execSQL("ALTER TABLE productos ADD COLUMN fechaFinPromocion TEXT");
         }
     };
 }

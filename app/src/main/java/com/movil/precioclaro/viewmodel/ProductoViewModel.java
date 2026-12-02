@@ -63,8 +63,8 @@ public class ProductoViewModel extends AndroidViewModel {
         return repository.getHistorialByProducto(productoId);
     }
 
-    public void insert(Producto producto) {
-        repository.insert(producto);
+    public java.util.concurrent.Future<Long> insert(Producto producto) {
+        return repository.insert(producto);
     }
 
     public void insertCategoria(Categoria categoria) {
@@ -121,5 +121,9 @@ public class ProductoViewModel extends AndroidViewModel {
 
     public void deleteProducto(Producto producto) {
         repository.deleteProducto(producto);
+    }
+
+    public void upsertRemote(Producto producto, int remoteId) {
+        repository.upsertRemote(producto, remoteId);
     }
 }

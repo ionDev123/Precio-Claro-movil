@@ -15,6 +15,7 @@ import com.movil.precioclaro.data.entity.Producto;
 import com.movil.precioclaro.data.entity.Proveedor;
 
 import java.util.List;
+import java.util.concurrent.Future;
 
 public class ProductoRepository {
     private ProductoDao productoDao;
@@ -62,8 +63,8 @@ public class ProductoRepository {
         return productoDao.getHistorialByProducto(productoId);
     }
 
-    public void insert(Producto producto) {
-        AppDatabase.databaseWriteExecutor.execute(() -> productoDao.insertProducto(producto));
+    public Future<Long> insert(Producto producto) {
+        return AppDatabase.databaseWriteExecutor.submit(() -> productoDao.insertProducto(producto));
     }
 
     public void insertCategoria(Categoria categoria) {
@@ -120,5 +121,18 @@ public class ProductoRepository {
 
     public void deleteProducto(Producto producto) {
         AppDatabase.databaseWriteExecutor.execute(() -> productoDao.deleteProducto(producto));
+    }
+
+    public Producto findByRemoteId(int remoteId) {
+        return productoDao.findByRemoteId(remoteId);
+    }
+
+    public void upsertRemote(Producto producto, int remoteId) {
+        AppDatabase.databaseWriteExecutor.execute(() -> {
+            Producto existente = productoDao.findByRemoteId(remoteId);
+            if (existente != null) producto.setId(existente.getId());
+            producto.setRemoteId(remoteId);
+            productoDao.insertProducto(producto);
+        });
     }
 }

@@ -121,6 +121,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
             itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(context, DetalleActivity.class);
                 intent.putExtra("producto_id", producto.getId());
+                intent.putExtra("producto_remote_id", producto.getRemoteId() != null ? producto.getRemoteId() : 0);
                 intent.putExtra("producto_nombre", producto.getNombre());
                 intent.putExtra("producto_precio", producto.getPrecioActual());
                 intent.putExtra("producto_costo", producto.getCostoPromedio());

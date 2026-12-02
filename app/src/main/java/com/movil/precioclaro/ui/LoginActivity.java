@@ -5,21 +5,19 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.biometric.BiometricPrompt;
-import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.movil.precioclaro.MainActivity;
+import com.movil.precioclaro.data.api.ApiClient;
+import com.movil.precioclaro.data.api.AuthDtos;
+import com.movil.precioclaro.data.auth.SessionStore;
 import com.movil.precioclaro.databinding.ActivityLoginBinding;
 
-import java.util.concurrent.Executor;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
-
     private ActivityLoginBinding binding;
 
     @Override
@@ -29,46 +27,56 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        SessionStore sessionStore = new SessionStore(this);
+        if (sessionStore.isAuthenticated()) {
+            abrirMain();
+            return;
+        }
 
-        binding.btnDesbloquear.setOnClickListener(v -> autenticarBiometria());
-        autenticarBiometria();
+        binding.btnDesbloquear.setOnClickListener(v -> iniciarSesion(sessionStore));
     }
 
-    private void autenticarBiometria() {
-        Executor executor = ContextCompat.getMainExecutor(this);
-        BiometricPrompt biometricPrompt = new BiometricPrompt(LoginActivity.this, executor,
-                new BiometricPrompt.AuthenticationCallback() {
+    private void iniciarSesion(SessionStore sessionStore) {
+        String email = binding.etEmail.getText() != null ? binding.etEmail.getText().toString().trim() : "";
+        String password = binding.etPassword.getText() != null ? binding.etPassword.getText().toString() : "";
+        if (email.isEmpty() || password.length() < 12) {
+            Toast.makeText(this, "Ingresa un correo válido y una contraseña de al menos 12 caracteres", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        binding.btnDesbloquear.setEnabled(false);
+        ApiClient.getInstance(this).auth().mobileLogin(new AuthDtos.LoginRequest(email, password))
+                .enqueue(new Callback<AuthDtos.MobileLoginResponse>() {
                     @Override
-                    public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-                        super.onAuthenticationSucceeded(result);
-                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                        intent.putExtra("authenticated", true);
-                        startActivity(intent);
-                        finish();
+                    public void onResponse(Call<AuthDtos.MobileLoginResponse> call, Response<AuthDtos.MobileLoginResponse> response) {
+                        binding.btnDesbloquear.setEnabled(true);
+                        if (!response.isSuccessful() || response.body() == null) {
+                            Toast.makeText(LoginActivity.this, response.code() == 429
+                                    ? "Demasiados intentos. Espera unos minutos."
+                                    : "Correo o contraseña incorrectos.", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        AuthDtos.MobileLoginResponse body = response.body();
+                        if (body.accessToken == null || body.accessToken.isEmpty() || body.user == null) {
+                            Toast.makeText(LoginActivity.this, "Respuesta de sesión inválida", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        sessionStore.saveSession(body.accessToken, body.expiresAt, body.user.id, body.user.email, body.user.role);
+                        abrirMain();
                     }
 
                     @Override
-                    public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
-                        super.onAuthenticationError(errorCode, errString);
-                        Toast.makeText(LoginActivity.this, "Ingreso concedido por modo desarrollo", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                        intent.putExtra("authenticated", true);
-                        startActivity(intent);
-                        finish();
+                    public void onFailure(Call<AuthDtos.MobileLoginResponse> call, Throwable t) {
+                        binding.btnDesbloquear.setEnabled(true);
+                        Toast.makeText(LoginActivity.this, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show();
                     }
                 });
+    }
 
-        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-                .setTitle("Precio Claro - Seguridad")
-                .setSubtitle("Inicie sesión con su huella dactilar")
-                .setNegativeButtonText("Cancelar")
-                .build();
-
-        biometricPrompt.authenticate(promptInfo);
+    private void abrirMain() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("authenticated", true);
+        startActivity(intent);
+        finish();
     }
 }

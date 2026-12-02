@@ -10,7 +10,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.movil.precioclaro.data.entity.Compra;
+import com.movil.precioclaro.data.api.ApiClient;
+import com.movil.precioclaro.data.api.InventoryDtos;
 import com.movil.precioclaro.databinding.ActivityRegistroCompraBinding;
 import com.movil.precioclaro.viewmodel.ProductoViewModel;
 
@@ -40,26 +41,79 @@ public class RegistroCompraActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(ProductoViewModel.class);
 
-        binding.btnGuardar.setOnClickListener(v -> guardarCompra());
+        int productoId = getIntent().getIntExtra("producto_remote_id", 0);
+        binding.btnGuardar.setOnClickListener(v -> guardarCompra(productoId));
     }
 
-    private void guardarCompra() {
+    private void guardarCompra(int productoId) {
+        if (productoId <= 0) {
+            Toast.makeText(this, "Selecciona un producto antes de registrar la compra", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String lote = binding.etLote.getText() != null ? binding.etLote.getText().toString().trim() : "";
         String costoStr = binding.etCostoUnitario.getText() != null ? binding.etCostoUnitario.getText().toString().trim() : "";
         String vencimiento = binding.etVencimiento.getText() != null ? binding.etVencimiento.getText().toString().trim() : "";
+        String cantidadStr = binding.etCantidad.getText() != null ? binding.etCantidad.getText().toString().trim() : "";
 
-        if (lote.isEmpty() || costoStr.isEmpty()) {
-            Toast.makeText(this, "Por favor ingrese lote y costo unitario", Toast.LENGTH_SHORT).show();
+        if (lote.isEmpty() || costoStr.isEmpty() || cantidadStr.isEmpty()) {
+            Toast.makeText(this, "Por favor ingrese lote, costo unitario y cantidad", Toast.LENGTH_SHORT).show();
             return;
         }
 
         double costo = Double.parseDouble(costoStr);
         String hoy = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(new Date());
 
-        Compra compra = new Compra(1, lote, hoy, vencimiento.isEmpty() ? hoy : vencimiento, costo);
-        viewModel.insertCompra(compra);
+        int cantidad;
+        try {
+            cantidad = Integer.parseInt(cantidadStr);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "Cantidad inválida", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (cantidad < 1) {
+            Toast.makeText(this, "La cantidad debe ser al menos 1", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        Toast.makeText(this, "Compra registrada exitosamente", Toast.LENGTH_SHORT).show();
-        finish();
+        InventoryDtos.PurchaseRequest request = new InventoryDtos.PurchaseRequest(
+                productoId,
+                lote,
+                hoy,
+                vencimiento.isEmpty() ? null : vencimiento,
+                cantidad,
+                costo,
+                "",
+                "Sin proveedor",
+                null
+        );
+
+        binding.btnGuardar.setEnabled(false);
+        ApiClient.getInstance(this).inventory().purchase(request).enqueue(new retrofit2.Callback<InventoryDtos.PurchaseResponse>() {
+            @Override
+            public void onResponse(retrofit2.Call<InventoryDtos.PurchaseResponse> call,
+                                   retrofit2.Response<InventoryDtos.PurchaseResponse> response) {
+                binding.btnGuardar.setEnabled(true);
+                if (!response.isSuccessful() || response.body() == null) {
+                    Toast.makeText(RegistroCompraActivity.this,
+                            "No se pudo registrar la compra (" + response.code() + ")",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                Toast.makeText(RegistroCompraActivity.this,
+                        "Compra registrada; nuevo stock: " + response.body().stock,
+                        Toast.LENGTH_SHORT).show();
+                finish();
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<InventoryDtos.PurchaseResponse> call, Throwable t) {
+                binding.btnGuardar.setEnabled(true);
+                Toast.makeText(RegistroCompraActivity.this,
+                        "Sin conexión. La compra no fue registrada",
+                        Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

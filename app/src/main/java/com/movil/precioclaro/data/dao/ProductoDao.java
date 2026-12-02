@@ -89,4 +89,7 @@ public interface ProductoDao {
 
     @Delete
     void deleteFaltante(Faltante faltante);
+
+    @Query("SELECT * FROM productos WHERE remoteId = :remoteId LIMIT 1")
+    Producto findByRemoteId(int remoteId);
 }

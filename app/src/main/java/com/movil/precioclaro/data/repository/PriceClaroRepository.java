@@ -51,14 +51,14 @@ public class PriceClaroRepository {
             @Override
             public void onResponse(retrofit2.Call<com.google.gson.JsonElement> call, retrofit2.Response<com.google.gson.JsonElement> response) {
                 if (!response.isSuccessful()) {
-                    fetchProductsDirectly(callback, response.code());
+                    mainHandler.post(() -> callback.onHttpError(response.code()));
                     return;
                 }
                 com.google.gson.JsonElement json = response.body();
                 com.google.gson.Gson gson = new com.google.gson.Gson();
                 ApiDtos.SnapshotData data = parseSnapshot(json, gson);
-                if (data == null || data.productos == null || data.productos.isEmpty()) {
-                    fetchProductsDirectly(callback, 200, data);
+                if (data == null) {
+                    mainHandler.post(() -> callback.onFailure("La API devolvió una respuesta vacía."));
                     return;
                 }
                 Executors.newSingleThreadExecutor().execute(() -> {
@@ -72,62 +72,9 @@ public class PriceClaroRepository {
 
             @Override
             public void onFailure(retrofit2.Call<com.google.gson.JsonElement> call, Throwable error) {
-                fetchProductsDirectly(callback, 0);
-            }
-        });
-    }
-
-    private void fetchProductsDirectly(SyncCallback callback, int lastErrorCode) {
-        fetchProductsDirectly(callback, lastErrorCode, null);
-    }
-
-    private void fetchProductsDirectly(SyncCallback callback, int lastErrorCode, ApiDtos.SnapshotData partialData) {
-        ApiClient.get(application).service().getProducts().enqueue(new retrofit2.Callback<com.google.gson.JsonElement>() {
-            @Override
-            public void onResponse(retrofit2.Call<com.google.gson.JsonElement> call, retrofit2.Response<com.google.gson.JsonElement> response) {
-                if (!response.isSuccessful() || response.body() == null) {
-                    if (partialData != null && ((partialData.productos != null && !partialData.productos.isEmpty()) || (partialData.proveedores != null && !partialData.proveedores.isEmpty()))) {
-                        Executors.newSingleThreadExecutor().execute(() -> {
-                            reconcile(partialData);
-                            int prodCount = partialData.productos != null ? partialData.productos.size() : 0;
-                            int suppCount = partialData.proveedores != null ? partialData.proveedores.size() : 0;
-                            int catCount = partialData.categorias != null ? partialData.categorias.size() : 0;
-                            mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
-                        });
-                        return;
-                    }
-                    mainHandler.post(() -> callback.onHttpError(response.code() != 200 ? response.code() : lastErrorCode));
-                    return;
-                }
-                com.google.gson.JsonElement json = response.body();
-                com.google.gson.Gson gson = new com.google.gson.Gson();
-                ApiDtos.SnapshotData data = parseSnapshot(json, gson);
-                if (partialData != null) {
-                    if (data.proveedores == null || data.proveedores.isEmpty()) data.proveedores = partialData.proveedores;
-                    if (data.categorias == null || data.categorias.isEmpty()) data.categorias = partialData.categorias;
-                }
-                Executors.newSingleThreadExecutor().execute(() -> {
-                    reconcile(data);
-                    int prodCount = data.productos != null ? data.productos.size() : 0;
-                    int suppCount = data.proveedores != null ? data.proveedores.size() : 0;
-                    int catCount = data.categorias != null ? data.categorias.size() : 0;
-                    mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
-                });
-            }
-
-            @Override
-            public void onFailure(retrofit2.Call<com.google.gson.JsonElement> call, Throwable t) {
-                if (partialData != null) {
-                    Executors.newSingleThreadExecutor().execute(() -> {
-                        reconcile(partialData);
-                        int prodCount = partialData.productos != null ? partialData.productos.size() : 0;
-                        int suppCount = partialData.proveedores != null ? partialData.proveedores.size() : 0;
-                        int catCount = partialData.categorias != null ? partialData.categorias.size() : 0;
-                        mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
-                    });
-                    return;
-                }
-                mainHandler.post(() -> callback.onFailure(t.getMessage() != null ? t.getMessage() : "No se pudo conectar con la API."));
+                mainHandler.post(() -> callback.onFailure(error.getMessage() != null
+                        ? error.getMessage()
+                        : "No se pudo conectar con la API."));
             }
         });
     }
@@ -218,103 +165,166 @@ public class PriceClaroRepository {
     }
 
     private void reconcile(ApiDtos.SnapshotData snapshot) {
-        if (snapshot.categorias != null) {
-            for (ApiDtos.CategoryDto remote : snapshot.categorias) {
-                CategoryEntity entity = new CategoryEntity();
-                entity.remoteId = remote.id;
-                entity.name = remote.nombre;
-                entity.description = remote.descripcion;
-                dao.upsertCategory(entity);
-            }
-        }
+        if (snapshot == null) return;
+        AppDatabase db = AppDatabase.get(application);
 
-        if (snapshot.proveedores != null) {
-            for (ApiDtos.SupplierDto remote : snapshot.proveedores) {
-                SupplierEntity entity = new SupplierEntity();
-                entity.remoteId = remote.id;
-                entity.name = remote.nombre;
-                entity.phone = remote.telefono;
-                entity.address = remote.direccion;
-                entity.email = remote.email;
-                dao.upsertSupplier(entity);
-            }
-        }
-
-        if (snapshot.productos != null) {
-            for (ApiDtos.ProductDto remote : snapshot.productos) {
-                if (remote == null) continue;
-                ProductEntity entity = remote.id > 0 ? dao.productByRemoteId(remote.id) : null;
-                if (entity == null && remote.codigoBarras != null && !remote.codigoBarras.trim().isEmpty()) {
-                    entity = dao.productByBarcode(remote.codigoBarras);
+        db.runInTransaction(() -> {
+            // 1. Pre-fetch existing categories into memory HashMap
+            List<CategoryEntity> existingCategories = dao.categoriesList();
+            Map<Integer, CategoryEntity> catRemoteMap = new HashMap<>();
+            Map<String, CategoryEntity> catNameMap = new HashMap<>();
+            if (existingCategories != null) {
+                for (CategoryEntity c : existingCategories) {
+                    if (c.remoteId != null && c.remoteId > 0) catRemoteMap.put(c.remoteId, c);
+                    if (c.name != null) catNameMap.put(c.name.trim().toLowerCase(), c);
                 }
-                if (entity == null) entity = new ProductEntity();
-                entity.remoteId = remote.id;
-                entity.name = remote.nombre != null ? remote.nombre : "Producto #" + remote.id;
-                entity.image = remote.imagen;
-                entity.category = remote.categoria;
-                entity.supplier = remote.proveedor;
-                entity.barcode = remote.codigoBarras;
-                entity.price = remote.precio;
-                entity.promotionalPrice = remote.precioPromocional == null ? 0 : remote.precioPromocional;
-                entity.averageCost = remote.costoPromedio;
-                entity.margin = remote.margen;
-                entity.stock = remote.stock;
-                entity.minimumStock = remote.stockMinimo;
-                entity.lot = remote.lote;
-                entity.hasExpiration = remote.tieneVencimiento;
-                entity.expirationDate = remote.fechaVencimiento;
-                entity.daysToExpire = remote.diasParaVencer;
-                entity.status = remote.estado;
-                entity.archived = snapshot.productosArchivados != null && snapshot.productosArchivados.contains(remote.id);
-                dao.upsertProduct(entity);
             }
-        }
 
-        if (snapshot.compras != null) {
-            for (ApiDtos.PurchaseDto remote : snapshot.compras) {
-                PurchaseEntity entity = new PurchaseEntity();
-                entity.remoteId = remote.id;
-                entity.productRemoteId = remote.productoId;
-                entity.lot = remote.numeroLote;
-                entity.purchaseDate = remote.fechaCompra;
-                entity.expirationDate = remote.fechaVencimiento;
-                entity.quantity = remote.cantidad;
-                entity.unitCost = remote.costoUnitario;
-                entity.totalCost = remote.costoTotal;
-                entity.invoice = remote.numeroFactura;
-                entity.supplier = remote.proveedor;
-                dao.upsertPurchase(entity);
+            if (snapshot.categorias != null) {
+                List<CategoryEntity> toSave = new java.util.ArrayList<>();
+                for (ApiDtos.CategoryDto remote : snapshot.categorias) {
+                    if (remote == null) continue;
+                    CategoryEntity entity = catRemoteMap.get(remote.id);
+                    if (entity == null && remote.nombre != null) {
+                        entity = catNameMap.get(remote.nombre.trim().toLowerCase());
+                    }
+                    if (entity == null) entity = new CategoryEntity();
+                    entity.remoteId = remote.id;
+                    entity.name = remote.nombre;
+                    entity.description = remote.descripcion;
+                    toSave.add(entity);
+                }
+                if (!toSave.isEmpty()) dao.upsertCategoriesList(toSave);
             }
-        }
 
-        if (snapshot.historialPrecios != null) {
-            for (ApiDtos.PriceHistoryDto remote : snapshot.historialPrecios) {
-                PriceHistoryEntity entity = new PriceHistoryEntity();
-                entity.remoteId = remote.id;
-                entity.productRemoteId = remote.productoId;
-                entity.date = remote.fecha;
-                entity.price = remote.precio;
-                entity.margin = remote.margen;
-                entity.supplier = remote.proveedor;
-                dao.upsertHistory(entity);
+            // 2. Pre-fetch existing suppliers into memory HashMap
+            List<SupplierEntity> existingSuppliers = dao.suppliersList();
+            Map<Integer, SupplierEntity> suppRemoteMap = new HashMap<>();
+            Map<String, SupplierEntity> suppNameMap = new HashMap<>();
+            if (existingSuppliers != null) {
+                for (SupplierEntity s : existingSuppliers) {
+                    if (s.remoteId != null && s.remoteId > 0) suppRemoteMap.put(s.remoteId, s);
+                    if (s.name != null) suppNameMap.put(s.name.trim().toLowerCase(), s);
+                }
             }
-        }
 
-        if (snapshot.movimientosStock != null) {
-            for (ApiDtos.MovementDto remote : snapshot.movimientosStock) {
-                MovementEntity entity = new MovementEntity();
-                entity.remoteId = remote.id;
-                entity.productRemoteId = remote.productoId;
-                entity.type = remote.tipo;
-                entity.quantity = remote.cantidad;
-                entity.previousStock = remote.stockAnterior;
-                entity.newStock = remote.stockNuevo;
-                entity.reason = remote.motivo;
-                entity.user = remote.usuario;
-                entity.date = remote.fecha;
-                dao.upsertMovement(entity);
+            if (snapshot.proveedores != null) {
+                List<SupplierEntity> toSave = new java.util.ArrayList<>();
+                for (ApiDtos.SupplierDto remote : snapshot.proveedores) {
+                    if (remote == null) continue;
+                    SupplierEntity entity = suppRemoteMap.get(remote.id);
+                    if (entity == null && remote.nombre != null) {
+                        entity = suppNameMap.get(remote.nombre.trim().toLowerCase());
+                    }
+                    if (entity == null) entity = new SupplierEntity();
+                    entity.remoteId = remote.id;
+                    entity.name = remote.nombre;
+                    entity.phone = remote.telefono;
+                    entity.address = remote.direccion;
+                    entity.email = remote.email;
+                    toSave.add(entity);
+                }
+                if (!toSave.isEmpty()) dao.upsertSuppliersList(toSave);
             }
-        }
+
+            // 3. Pre-fetch existing products into memory HashMap
+            List<ProductEntity> existingProducts = dao.productsList();
+            Map<Integer, ProductEntity> prodRemoteMap = new HashMap<>();
+            Map<String, ProductEntity> prodBarcodeMap = new HashMap<>();
+            if (existingProducts != null) {
+                for (ProductEntity p : existingProducts) {
+                    if (p.remoteId != null && p.remoteId > 0) prodRemoteMap.put(p.remoteId, p);
+                    if (p.barcode != null && !p.barcode.trim().isEmpty()) prodBarcodeMap.put(p.barcode.trim(), p);
+                }
+            }
+
+            if (snapshot.productos != null) {
+                List<ProductEntity> toSave = new java.util.ArrayList<>();
+                for (ApiDtos.ProductDto remote : snapshot.productos) {
+                    if (remote == null) continue;
+                    ProductEntity entity = prodRemoteMap.get(remote.id);
+                    if (entity == null && remote.codigoBarras != null && !remote.codigoBarras.trim().isEmpty()) {
+                        entity = prodBarcodeMap.get(remote.codigoBarras.trim());
+                    }
+                    if (entity == null) entity = new ProductEntity();
+                    entity.remoteId = remote.id;
+                    entity.name = remote.nombre != null ? remote.nombre : "Producto #" + remote.id;
+                    entity.image = remote.imagen;
+                    entity.category = remote.categoria;
+                    entity.supplier = remote.proveedor;
+                    entity.barcode = remote.codigoBarras;
+                    entity.price = remote.precio;
+                    entity.promotionalPrice = remote.precioPromocional == null ? 0 : remote.precioPromocional;
+                    entity.averageCost = remote.costoPromedio;
+                    entity.margin = remote.margen;
+                    entity.stock = remote.stock;
+                    entity.minimumStock = remote.stockMinimo;
+                    entity.lot = remote.lote;
+                    entity.hasExpiration = remote.tieneVencimiento;
+                    entity.expirationDate = remote.fechaVencimiento;
+                    entity.daysToExpire = remote.diasParaVencer;
+                    entity.status = remote.estado;
+                    entity.archived = snapshot.productosArchivados != null && snapshot.productosArchivados.contains(remote.id);
+                    toSave.add(entity);
+                }
+                if (!toSave.isEmpty()) dao.upsertProductsList(toSave);
+            }
+
+            // 4. Reconcile Purchases
+            if (snapshot.compras != null) {
+                for (ApiDtos.PurchaseDto remote : snapshot.compras) {
+                    if (remote == null) continue;
+                    PurchaseEntity entity = remote.id > 0 ? dao.purchaseByRemoteId(remote.id) : new PurchaseEntity();
+                    entity.remoteId = remote.id;
+                    entity.productRemoteId = remote.productoId;
+                    entity.lot = remote.numeroLote;
+                    entity.purchaseDate = remote.fechaCompra;
+                    entity.expirationDate = remote.fechaVencimiento;
+                    entity.quantity = remote.cantidad;
+                    entity.unitCost = remote.costoUnitario;
+                    entity.totalCost = remote.costoTotal;
+                    entity.invoice = remote.numeroFactura;
+                    entity.supplier = remote.proveedor;
+                    dao.upsertPurchase(entity);
+                }
+            }
+
+            // 5. Reconcile Price History
+            if (snapshot.historialPrecios != null) {
+                for (ApiDtos.PriceHistoryDto remote : snapshot.historialPrecios) {
+                    if (remote == null) continue;
+                    PriceHistoryEntity entity = remote.id > 0 ? dao.historyByRemoteId(remote.id) : new PriceHistoryEntity();
+                    entity.remoteId = remote.id;
+                    entity.productRemoteId = remote.productoId;
+                    entity.date = remote.fecha;
+                    entity.price = remote.precio;
+                    entity.margin = remote.margen;
+                    entity.supplier = remote.proveedor;
+                    dao.upsertHistory(entity);
+                }
+            }
+
+            // 6. Reconcile Stock Movements
+            if (snapshot.movimientosStock != null) {
+                for (ApiDtos.MovementDto remote : snapshot.movimientosStock) {
+                    if (remote == null) continue;
+                    MovementEntity entity = remote.id > 0 ? dao.movementByRemoteId(remote.id) : new MovementEntity();
+                    entity.remoteId = remote.id;
+                    entity.productRemoteId = remote.productoId;
+                    entity.type = remote.tipo;
+                    entity.quantity = remote.cantidad;
+                    entity.previousStock = remote.stockAnterior;
+                    entity.newStock = remote.stockNuevo;
+                    entity.reason = remote.motivo;
+                    entity.user = remote.usuario;
+                    entity.date = remote.fecha;
+                    dao.upsertMovement(entity);
+                }
+            }
+
+            dao.deleteDuplicateCategories();
+            dao.deleteDuplicateSuppliers();
+        });
     }
 
     public void createPurchase(int productRemoteId, String lot, String date, String expiration,

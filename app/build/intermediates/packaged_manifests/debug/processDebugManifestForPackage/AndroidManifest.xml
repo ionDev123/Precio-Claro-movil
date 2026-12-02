@@ -73,10 +73,57 @@
             android:exported="false" />
         <activity
             android:name="com.movil.precioclaro.ui.ProductEditorActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name="com.movil.precioclaro.ui.PurchaseFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.ForgotPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.ResetPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.ProductDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.PriceHistoryActivity"
             android:exported="false" />
+        <activity
+            android:name="com.movil.precioclaro.ui.SuppliersActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.movil.precioclaro.ui.CategoriesActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.movil.precioclaro.ui.CategoryEditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.SupplierEditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.movil.precioclaro.ui.UsageGuideActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.movil.precioclaro.ui.BarcodeScanActivity"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.movil.precioclaro.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <service
             android:name="androidx.camera.core.impl.MetadataHolderService"

@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/nav_products"
-        android:icon="@drawable/ic_nav_products"
-        android:title="Productos" />
+        android:id="@+id/nav_categories"
+        android:icon="@drawable/ic_nav_categories"
+        android:title="Categorías" />
     <item
-        android:id="@+id/nav_catalog"
-        android:icon="@drawable/ic_nav_catalog"
-        android:title="Catálogo" />
-    <item
-        android:id="@+id/nav_purchases"
-        android:icon="@drawable/ic_nav_purchases"
-        android:title="Compras" />
+        android:id="@+id/nav_suppliers"
+        android:icon="@drawable/ic_nav_suppliers"
+        android:title="Proveedores" />
     <item
         android:id="@+id/nav_reports"
         android:icon="@drawable/ic_nav_reports"
         android:title="Reportes" />
+    <item
+        android:id="@+id/nav_guide"
+        android:icon="@drawable/ic_nav_guide"
+        android:title="Guía de Uso" />
     <item
         android:id="@+id/nav_more"
         android:icon="@drawable/ic_nav_more"

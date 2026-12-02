@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.movil.precioclaro.R;
+import com.movil.precioclaro.auth.SessionStore;
 import com.movil.precioclaro.data.dao.AppDao;
 import com.movil.precioclaro.data.db.AppDatabase;
 import com.movil.precioclaro.data.entity.MovementEntity;
@@ -21,6 +22,7 @@ import com.movil.precioclaro.data.entity.ProductEntity;
 import com.movil.precioclaro.data.repository.PriceClaroRepository;
 import com.movil.precioclaro.utils.ImageUtils;
 
+import java.util.List;
 import java.util.concurrent.Executors;
 
 import retrofit2.Call;
@@ -70,15 +72,21 @@ public class ProductDetailActivity extends AppCompatActivity {
             }
         });
 
-        findViewById(R.id.btn_price_history).setOnClickListener(v -> {
-            if (product != null && product.remoteId != null) {
-                Intent intent = new Intent(this, PriceHistoryActivity.class);
-                intent.putExtra("remote_id", product.remoteId);
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Sin historial registrado aún.", Toast.LENGTH_SHORT).show();
-            }
-        });
+        View btnPriceHistory = findViewById(R.id.btn_price_history);
+        String role = new SessionStore(this).role();
+        if ("staff".equals(role)) {
+            btnPriceHistory.setVisibility(View.GONE);
+        } else {
+            btnPriceHistory.setOnClickListener(v -> {
+                if (product != null && product.remoteId != null) {
+                    Intent intent = new Intent(this, PriceHistoryActivity.class);
+                    intent.putExtra("remote_id", product.remoteId);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(this, "Sin historial registrado aún.", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
 
         setupMovementForm();
     }
@@ -200,6 +208,8 @@ public class ProductDetailActivity extends AppCompatActivity {
         });
     }
 
+    private boolean showAllMovements = false;
+
     private void observeMovements(int remoteId) {
         LinearLayout list = findViewById(R.id.movements_list);
         repository.movements(remoteId).observe(this, movements -> {
@@ -214,7 +224,31 @@ public class ProductDetailActivity extends AppCompatActivity {
                 return;
             }
 
-            for (MovementEntity m : movements) {
+            int totalCount = movements.size();
+            List<MovementEntity> toDisplay = movements;
+            if (!showAllMovements && totalCount > 10) {
+                toDisplay = movements.subList(0, 10);
+            }
+
+            if (totalCount > 10) {
+                Button btnToggle = new Button(this);
+                btnToggle.setText(showAllMovements ? "Mostrar sólo los 10 últimos movimientos" : "Ver todos los movimientos (total: " + totalCount + ")");
+                btnToggle.setBackgroundResource(R.drawable.bg_button_secondary);
+                btnToggle.setTextColor(getResources().getColor(R.color.purple, getTheme()));
+                btnToggle.setTypeface(null, android.graphics.Typeface.BOLD);
+                LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(-1, dpToPx(40));
+                btnParams.setMargins(0, 0, 0, dpToPx(12));
+                btnToggle.setLayoutParams(btnParams);
+
+                btnToggle.setOnClickListener(v -> {
+                    showAllMovements = !showAllMovements;
+                    observeMovements(remoteId);
+                });
+
+                list.addView(btnToggle);
+            }
+
+            for (MovementEntity m : toDisplay) {
                 LinearLayout card = new LinearLayout(this);
                 card.setOrientation(LinearLayout.VERTICAL);
                 card.setBackgroundResource(R.drawable.bg_card);
@@ -225,7 +259,7 @@ public class ProductDetailActivity extends AppCompatActivity {
 
                 TextView title = new TextView(this);
                 title.setText(m.type.toUpperCase() + "  •  Cantidad: " + m.quantity);
-                title.setTextStyle(android.graphics.Typeface.BOLD);
+                title.setTypeface(null, android.graphics.Typeface.BOLD);
                 title.setTextColor(getResources().getColor("salida".equalsIgnoreCase(m.type) || "perdida".equalsIgnoreCase(m.type) ? R.color.red : R.color.purple, getTheme()));
                 card.addView(title);
 
@@ -237,5 +271,9 @@ public class ProductDetailActivity extends AppCompatActivity {
                 list.addView(card);
             }
         });
+    }
+
+    private int dpToPx(int dp) {
+        return (int) android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics());
     }
 }

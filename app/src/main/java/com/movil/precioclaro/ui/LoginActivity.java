@@ -2,8 +2,10 @@ package com.movil.precioclaro.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,11 +34,30 @@ public class LoginActivity extends AppCompatActivity {
         EditText email = findViewById(R.id.email);
         EditText password = findViewById(R.id.password);
         Button login = findViewById(R.id.login);
+        ImageView btnTogglePass = findViewById(R.id.btn_toggle_password);
+
+        if (btnTogglePass != null) {
+            final boolean[] isVisible = {false};
+            btnTogglePass.setOnClickListener(v -> {
+                isVisible[0] = !isVisible[0];
+                if (isVisible[0]) {
+                    password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                    btnTogglePass.setAlpha(1.0f);
+                } else {
+                    password.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                    btnTogglePass.setAlpha(0.5f);
+                }
+                password.setSelection(password.getText().length());
+            });
+        }
+
+        findViewById(R.id.forgot_password).setOnClickListener(v ->
+                startActivity(new Intent(this, ForgotPasswordActivity.class)));
 
         login.setOnClickListener(view -> {
             String correo = email.getText().toString().trim().toLowerCase();
             String clave = password.getText().toString();
-            if (!correo.contains("@") || clave.length() < 12) {
+            if (!correo.contains("@") || clave.length() < 6) {
                 Toast.makeText(this, "Correo y contraseña inválidos", Toast.LENGTH_LONG).show();
                 return;
             }

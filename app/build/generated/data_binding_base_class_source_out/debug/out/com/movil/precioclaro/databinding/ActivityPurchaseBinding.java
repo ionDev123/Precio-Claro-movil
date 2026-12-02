@@ -4,11 +4,13 @@ package com.movil.precioclaro.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.movil.precioclaro.R;
@@ -21,7 +23,7 @@ public final class ActivityPurchaseBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
-  public final Button back;
+  public final AppCompatButton back;
 
   @NonNull
   public final EditText cost;
@@ -42,15 +44,26 @@ public final class ActivityPurchaseBinding implements ViewBinding {
   public final EditText quantity;
 
   @NonNull
-  public final Button save;
+  public final AppCompatButton save;
 
   @NonNull
-  public final EditText supplier;
+  public final TextView selectedProductInfo;
 
-  private ActivityPurchaseBinding(@NonNull ScrollView rootView, @NonNull Button back,
+  @NonNull
+  public final TextView selectedProductName;
+
+  @NonNull
+  public final Spinner supplierSpinner;
+
+  @NonNull
+  public final TextView totalCostSummary;
+
+  private ActivityPurchaseBinding(@NonNull ScrollView rootView, @NonNull AppCompatButton back,
       @NonNull EditText cost, @NonNull EditText date, @NonNull EditText invoice,
       @NonNull EditText lot, @NonNull EditText productId, @NonNull EditText quantity,
-      @NonNull Button save, @NonNull EditText supplier) {
+      @NonNull AppCompatButton save, @NonNull TextView selectedProductInfo,
+      @NonNull TextView selectedProductName, @NonNull Spinner supplierSpinner,
+      @NonNull TextView totalCostSummary) {
     this.rootView = rootView;
     this.back = back;
     this.cost = cost;
@@ -60,7 +73,10 @@ public final class ActivityPurchaseBinding implements ViewBinding {
     this.productId = productId;
     this.quantity = quantity;
     this.save = save;
-    this.supplier = supplier;
+    this.selectedProductInfo = selectedProductInfo;
+    this.selectedProductName = selectedProductName;
+    this.supplierSpinner = supplierSpinner;
+    this.totalCostSummary = totalCostSummary;
   }
 
   @Override
@@ -91,7 +107,7 @@ public final class ActivityPurchaseBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.back;
-      Button back = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton back = ViewBindings.findChildViewById(rootView, id);
       if (back == null) {
         break missingId;
       }
@@ -133,19 +149,38 @@ public final class ActivityPurchaseBinding implements ViewBinding {
       }
 
       id = R.id.save;
-      Button save = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton save = ViewBindings.findChildViewById(rootView, id);
       if (save == null) {
         break missingId;
       }
 
-      id = R.id.supplier;
-      EditText supplier = ViewBindings.findChildViewById(rootView, id);
-      if (supplier == null) {
+      id = R.id.selected_product_info;
+      TextView selectedProductInfo = ViewBindings.findChildViewById(rootView, id);
+      if (selectedProductInfo == null) {
+        break missingId;
+      }
+
+      id = R.id.selected_product_name;
+      TextView selectedProductName = ViewBindings.findChildViewById(rootView, id);
+      if (selectedProductName == null) {
+        break missingId;
+      }
+
+      id = R.id.supplier_spinner;
+      Spinner supplierSpinner = ViewBindings.findChildViewById(rootView, id);
+      if (supplierSpinner == null) {
+        break missingId;
+      }
+
+      id = R.id.total_cost_summary;
+      TextView totalCostSummary = ViewBindings.findChildViewById(rootView, id);
+      if (totalCostSummary == null) {
         break missingId;
       }
 
       return new ActivityPurchaseBinding((ScrollView) rootView, back, cost, date, invoice, lot,
-          productId, quantity, save, supplier);
+          productId, quantity, save, selectedProductInfo, selectedProductName, supplierSpinner,
+          totalCostSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

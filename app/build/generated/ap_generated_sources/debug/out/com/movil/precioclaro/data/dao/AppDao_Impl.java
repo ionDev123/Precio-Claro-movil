@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
@@ -46,6 +47,10 @@ public final class AppDao_Impl implements AppDao {
   private final EntityInsertionAdapter<PriceHistoryEntity> __insertionAdapterOfPriceHistoryEntity;
 
   private final EntityInsertionAdapter<AuditEntity> __insertionAdapterOfAuditEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteDuplicateSuppliers;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteDuplicateCategories;
 
   public AppDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -355,6 +360,22 @@ public final class AppDao_Impl implements AppDao {
         }
       }
     };
+    this.__preparedStmtOfDeleteDuplicateSuppliers = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM suppliers WHERE id NOT IN (SELECT MIN(id) FROM suppliers GROUP BY LOWER(TRIM(name)))";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteDuplicateCategories = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM categories WHERE id NOT IN (SELECT MIN(id) FROM categories GROUP BY LOWER(TRIM(name)))";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -365,6 +386,18 @@ public final class AppDao_Impl implements AppDao {
       final long _result = __insertionAdapterOfProductEntity.insertAndReturnId(product);
       __db.setTransactionSuccessful();
       return _result;
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void upsertProductsList(final List<ProductEntity> products) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      __insertionAdapterOfProductEntity.insert(products);
+      __db.setTransactionSuccessful();
     } finally {
       __db.endTransaction();
     }
@@ -384,6 +417,18 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public void upsertSuppliersList(final List<SupplierEntity> suppliers) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      __insertionAdapterOfSupplierEntity.insert(suppliers);
+      __db.setTransactionSuccessful();
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
   public long upsertCategory(final CategoryEntity category) {
     __db.assertNotSuspendingTransaction();
     __db.beginTransaction();
@@ -391,6 +436,18 @@ public final class AppDao_Impl implements AppDao {
       final long _result = __insertionAdapterOfCategoryEntity.insertAndReturnId(category);
       __db.setTransactionSuccessful();
       return _result;
+    } finally {
+      __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void upsertCategoriesList(final List<CategoryEntity> categories) {
+    __db.assertNotSuspendingTransaction();
+    __db.beginTransaction();
+    try {
+      __insertionAdapterOfCategoryEntity.insert(categories);
+      __db.setTransactionSuccessful();
     } finally {
       __db.endTransaction();
     }
@@ -445,6 +502,40 @@ public final class AppDao_Impl implements AppDao {
       return _result;
     } finally {
       __db.endTransaction();
+    }
+  }
+
+  @Override
+  public void deleteDuplicateSuppliers() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteDuplicateSuppliers.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteDuplicateSuppliers.release(_stmt);
+    }
+  }
+
+  @Override
+  public void deleteDuplicateCategories() {
+    __db.assertNotSuspendingTransaction();
+    final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteDuplicateCategories.acquire();
+    try {
+      __db.beginTransaction();
+      try {
+        _stmt.executeUpdateDelete();
+        __db.setTransactionSuccessful();
+      } finally {
+        __db.endTransaction();
+      }
+    } finally {
+      __preparedStmtOfDeleteDuplicateCategories.release(_stmt);
     }
   }
 
@@ -557,6 +648,108 @@ public final class AppDao_Impl implements AppDao {
         _statement.release();
       }
     });
+  }
+
+  @Override
+  public List<ProductEntity> productsList() {
+    final String _sql = "SELECT * FROM products";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfImage = CursorUtil.getColumnIndexOrThrow(_cursor, "image");
+      final int _cursorIndexOfCategory = CursorUtil.getColumnIndexOrThrow(_cursor, "category");
+      final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+      final int _cursorIndexOfBarcode = CursorUtil.getColumnIndexOrThrow(_cursor, "barcode");
+      final int _cursorIndexOfPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "price");
+      final int _cursorIndexOfPromotionalPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "promotionalPrice");
+      final int _cursorIndexOfAverageCost = CursorUtil.getColumnIndexOrThrow(_cursor, "averageCost");
+      final int _cursorIndexOfMargin = CursorUtil.getColumnIndexOrThrow(_cursor, "margin");
+      final int _cursorIndexOfStock = CursorUtil.getColumnIndexOrThrow(_cursor, "stock");
+      final int _cursorIndexOfMinimumStock = CursorUtil.getColumnIndexOrThrow(_cursor, "minimumStock");
+      final int _cursorIndexOfLot = CursorUtil.getColumnIndexOrThrow(_cursor, "lot");
+      final int _cursorIndexOfHasExpiration = CursorUtil.getColumnIndexOrThrow(_cursor, "hasExpiration");
+      final int _cursorIndexOfExpirationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "expirationDate");
+      final int _cursorIndexOfDaysToExpire = CursorUtil.getColumnIndexOrThrow(_cursor, "daysToExpire");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+      final int _cursorIndexOfArchived = CursorUtil.getColumnIndexOrThrow(_cursor, "archived");
+      final List<ProductEntity> _result = new ArrayList<ProductEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final ProductEntity _item;
+        _item = new ProductEntity();
+        _item.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _item.remoteId = null;
+        } else {
+          _item.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _item.name = null;
+        } else {
+          _item.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfImage)) {
+          _item.image = null;
+        } else {
+          _item.image = _cursor.getString(_cursorIndexOfImage);
+        }
+        if (_cursor.isNull(_cursorIndexOfCategory)) {
+          _item.category = null;
+        } else {
+          _item.category = _cursor.getString(_cursorIndexOfCategory);
+        }
+        if (_cursor.isNull(_cursorIndexOfSupplier)) {
+          _item.supplier = null;
+        } else {
+          _item.supplier = _cursor.getString(_cursorIndexOfSupplier);
+        }
+        if (_cursor.isNull(_cursorIndexOfBarcode)) {
+          _item.barcode = null;
+        } else {
+          _item.barcode = _cursor.getString(_cursorIndexOfBarcode);
+        }
+        _item.price = _cursor.getDouble(_cursorIndexOfPrice);
+        _item.promotionalPrice = _cursor.getDouble(_cursorIndexOfPromotionalPrice);
+        _item.averageCost = _cursor.getDouble(_cursorIndexOfAverageCost);
+        _item.margin = _cursor.getDouble(_cursorIndexOfMargin);
+        _item.stock = _cursor.getInt(_cursorIndexOfStock);
+        _item.minimumStock = _cursor.getInt(_cursorIndexOfMinimumStock);
+        if (_cursor.isNull(_cursorIndexOfLot)) {
+          _item.lot = null;
+        } else {
+          _item.lot = _cursor.getString(_cursorIndexOfLot);
+        }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfHasExpiration);
+        _item.hasExpiration = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfExpirationDate)) {
+          _item.expirationDate = null;
+        } else {
+          _item.expirationDate = _cursor.getString(_cursorIndexOfExpirationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfDaysToExpire)) {
+          _item.daysToExpire = null;
+        } else {
+          _item.daysToExpire = _cursor.getInt(_cursorIndexOfDaysToExpire);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _item.status = null;
+        } else {
+          _item.status = _cursor.getString(_cursorIndexOfStatus);
+        }
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfArchived);
+        _item.archived = _tmp_1 != 0;
+        _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
   }
 
   @Override
@@ -1055,6 +1248,170 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public List<SupplierEntity> suppliersList() {
+    final String _sql = "SELECT * FROM suppliers";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
+      final int _cursorIndexOfAddress = CursorUtil.getColumnIndexOrThrow(_cursor, "address");
+      final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
+      final List<SupplierEntity> _result = new ArrayList<SupplierEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final SupplierEntity _item;
+        _item = new SupplierEntity();
+        _item.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _item.remoteId = null;
+        } else {
+          _item.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _item.name = null;
+        } else {
+          _item.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfPhone)) {
+          _item.phone = null;
+        } else {
+          _item.phone = _cursor.getString(_cursorIndexOfPhone);
+        }
+        if (_cursor.isNull(_cursorIndexOfAddress)) {
+          _item.address = null;
+        } else {
+          _item.address = _cursor.getString(_cursorIndexOfAddress);
+        }
+        if (_cursor.isNull(_cursorIndexOfEmail)) {
+          _item.email = null;
+        } else {
+          _item.email = _cursor.getString(_cursorIndexOfEmail);
+        }
+        _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public SupplierEntity supplierByRemoteId(final int remoteId) {
+    final String _sql = "SELECT * FROM suppliers WHERE remoteId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
+      final int _cursorIndexOfAddress = CursorUtil.getColumnIndexOrThrow(_cursor, "address");
+      final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
+      final SupplierEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new SupplierEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _result.name = null;
+        } else {
+          _result.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfPhone)) {
+          _result.phone = null;
+        } else {
+          _result.phone = _cursor.getString(_cursorIndexOfPhone);
+        }
+        if (_cursor.isNull(_cursorIndexOfAddress)) {
+          _result.address = null;
+        } else {
+          _result.address = _cursor.getString(_cursorIndexOfAddress);
+        }
+        if (_cursor.isNull(_cursorIndexOfEmail)) {
+          _result.email = null;
+        } else {
+          _result.email = _cursor.getString(_cursorIndexOfEmail);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public SupplierEntity supplierByName(final String name) {
+    final String _sql = "SELECT * FROM suppliers WHERE name = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (name == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, name);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfPhone = CursorUtil.getColumnIndexOrThrow(_cursor, "phone");
+      final int _cursorIndexOfAddress = CursorUtil.getColumnIndexOrThrow(_cursor, "address");
+      final int _cursorIndexOfEmail = CursorUtil.getColumnIndexOrThrow(_cursor, "email");
+      final SupplierEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new SupplierEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _result.name = null;
+        } else {
+          _result.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfPhone)) {
+          _result.phone = null;
+        } else {
+          _result.phone = _cursor.getString(_cursorIndexOfPhone);
+        }
+        if (_cursor.isNull(_cursorIndexOfAddress)) {
+          _result.address = null;
+        } else {
+          _result.address = _cursor.getString(_cursorIndexOfAddress);
+        }
+        if (_cursor.isNull(_cursorIndexOfEmail)) {
+          _result.email = null;
+        } else {
+          _result.email = _cursor.getString(_cursorIndexOfEmail);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
   public LiveData<List<CategoryEntity>> categories() {
     final String _sql = "SELECT * FROM categories ORDER BY name ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
@@ -1087,6 +1444,209 @@ public final class AppDao_Impl implements AppDao {
               _item.description = null;
             } else {
               _item.description = _cursor.getString(_cursorIndexOfDescription);
+            }
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
+  public List<CategoryEntity> categoriesList() {
+    final String _sql = "SELECT * FROM categories";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+      final List<CategoryEntity> _result = new ArrayList<CategoryEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final CategoryEntity _item;
+        _item = new CategoryEntity();
+        _item.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _item.remoteId = null;
+        } else {
+          _item.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _item.name = null;
+        } else {
+          _item.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfDescription)) {
+          _item.description = null;
+        } else {
+          _item.description = _cursor.getString(_cursorIndexOfDescription);
+        }
+        _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public CategoryEntity categoryByRemoteId(final int remoteId) {
+    final String _sql = "SELECT * FROM categories WHERE remoteId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+      final CategoryEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new CategoryEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _result.name = null;
+        } else {
+          _result.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfDescription)) {
+          _result.description = null;
+        } else {
+          _result.description = _cursor.getString(_cursorIndexOfDescription);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public CategoryEntity categoryByName(final String name) {
+    final String _sql = "SELECT * FROM categories WHERE name = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (name == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, name);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "description");
+      final CategoryEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new CategoryEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _result.name = null;
+        } else {
+          _result.name = _cursor.getString(_cursorIndexOfName);
+        }
+        if (_cursor.isNull(_cursorIndexOfDescription)) {
+          _result.description = null;
+        } else {
+          _result.description = _cursor.getString(_cursorIndexOfDescription);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public LiveData<List<PurchaseEntity>> allPurchases() {
+    final String _sql = "SELECT * FROM purchases ORDER BY id DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"purchases"}, false, new Callable<List<PurchaseEntity>>() {
+      @Override
+      @Nullable
+      public List<PurchaseEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+          final int _cursorIndexOfProductRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "productRemoteId");
+          final int _cursorIndexOfLot = CursorUtil.getColumnIndexOrThrow(_cursor, "lot");
+          final int _cursorIndexOfPurchaseDate = CursorUtil.getColumnIndexOrThrow(_cursor, "purchaseDate");
+          final int _cursorIndexOfExpirationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "expirationDate");
+          final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
+          final int _cursorIndexOfUnitCost = CursorUtil.getColumnIndexOrThrow(_cursor, "unitCost");
+          final int _cursorIndexOfTotalCost = CursorUtil.getColumnIndexOrThrow(_cursor, "totalCost");
+          final int _cursorIndexOfInvoice = CursorUtil.getColumnIndexOrThrow(_cursor, "invoice");
+          final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+          final List<PurchaseEntity> _result = new ArrayList<PurchaseEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final PurchaseEntity _item;
+            _item = new PurchaseEntity();
+            _item.id = _cursor.getInt(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+              _item.remoteId = null;
+            } else {
+              _item.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+            }
+            _item.productRemoteId = _cursor.getInt(_cursorIndexOfProductRemoteId);
+            if (_cursor.isNull(_cursorIndexOfLot)) {
+              _item.lot = null;
+            } else {
+              _item.lot = _cursor.getString(_cursorIndexOfLot);
+            }
+            if (_cursor.isNull(_cursorIndexOfPurchaseDate)) {
+              _item.purchaseDate = null;
+            } else {
+              _item.purchaseDate = _cursor.getString(_cursorIndexOfPurchaseDate);
+            }
+            if (_cursor.isNull(_cursorIndexOfExpirationDate)) {
+              _item.expirationDate = null;
+            } else {
+              _item.expirationDate = _cursor.getString(_cursorIndexOfExpirationDate);
+            }
+            _item.quantity = _cursor.getInt(_cursorIndexOfQuantity);
+            _item.unitCost = _cursor.getDouble(_cursorIndexOfUnitCost);
+            _item.totalCost = _cursor.getDouble(_cursorIndexOfTotalCost);
+            if (_cursor.isNull(_cursorIndexOfInvoice)) {
+              _item.invoice = null;
+            } else {
+              _item.invoice = _cursor.getString(_cursorIndexOfInvoice);
+            }
+            if (_cursor.isNull(_cursorIndexOfSupplier)) {
+              _item.supplier = null;
+            } else {
+              _item.supplier = _cursor.getString(_cursorIndexOfSupplier);
             }
             _result.add(_item);
           }
@@ -1181,6 +1741,74 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public PurchaseEntity purchaseByRemoteId(final int remoteId) {
+    final String _sql = "SELECT * FROM purchases WHERE remoteId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfProductRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "productRemoteId");
+      final int _cursorIndexOfLot = CursorUtil.getColumnIndexOrThrow(_cursor, "lot");
+      final int _cursorIndexOfPurchaseDate = CursorUtil.getColumnIndexOrThrow(_cursor, "purchaseDate");
+      final int _cursorIndexOfExpirationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "expirationDate");
+      final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
+      final int _cursorIndexOfUnitCost = CursorUtil.getColumnIndexOrThrow(_cursor, "unitCost");
+      final int _cursorIndexOfTotalCost = CursorUtil.getColumnIndexOrThrow(_cursor, "totalCost");
+      final int _cursorIndexOfInvoice = CursorUtil.getColumnIndexOrThrow(_cursor, "invoice");
+      final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+      final PurchaseEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new PurchaseEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        _result.productRemoteId = _cursor.getInt(_cursorIndexOfProductRemoteId);
+        if (_cursor.isNull(_cursorIndexOfLot)) {
+          _result.lot = null;
+        } else {
+          _result.lot = _cursor.getString(_cursorIndexOfLot);
+        }
+        if (_cursor.isNull(_cursorIndexOfPurchaseDate)) {
+          _result.purchaseDate = null;
+        } else {
+          _result.purchaseDate = _cursor.getString(_cursorIndexOfPurchaseDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfExpirationDate)) {
+          _result.expirationDate = null;
+        } else {
+          _result.expirationDate = _cursor.getString(_cursorIndexOfExpirationDate);
+        }
+        _result.quantity = _cursor.getInt(_cursorIndexOfQuantity);
+        _result.unitCost = _cursor.getDouble(_cursorIndexOfUnitCost);
+        _result.totalCost = _cursor.getDouble(_cursorIndexOfTotalCost);
+        if (_cursor.isNull(_cursorIndexOfInvoice)) {
+          _result.invoice = null;
+        } else {
+          _result.invoice = _cursor.getString(_cursorIndexOfInvoice);
+        }
+        if (_cursor.isNull(_cursorIndexOfSupplier)) {
+          _result.supplier = null;
+        } else {
+          _result.supplier = _cursor.getString(_cursorIndexOfSupplier);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
   public LiveData<List<MovementEntity>> movements(final int remoteId) {
     final String _sql = "SELECT * FROM movements WHERE productRemoteId = ? ORDER BY date DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
@@ -1252,6 +1880,68 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public MovementEntity movementByRemoteId(final int remoteId) {
+    final String _sql = "SELECT * FROM movements WHERE remoteId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfProductRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "productRemoteId");
+      final int _cursorIndexOfType = CursorUtil.getColumnIndexOrThrow(_cursor, "type");
+      final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
+      final int _cursorIndexOfPreviousStock = CursorUtil.getColumnIndexOrThrow(_cursor, "previousStock");
+      final int _cursorIndexOfNewStock = CursorUtil.getColumnIndexOrThrow(_cursor, "newStock");
+      final int _cursorIndexOfReason = CursorUtil.getColumnIndexOrThrow(_cursor, "reason");
+      final int _cursorIndexOfUser = CursorUtil.getColumnIndexOrThrow(_cursor, "user");
+      final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+      final MovementEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new MovementEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        _result.productRemoteId = _cursor.getInt(_cursorIndexOfProductRemoteId);
+        if (_cursor.isNull(_cursorIndexOfType)) {
+          _result.type = null;
+        } else {
+          _result.type = _cursor.getString(_cursorIndexOfType);
+        }
+        _result.quantity = _cursor.getInt(_cursorIndexOfQuantity);
+        _result.previousStock = _cursor.getInt(_cursorIndexOfPreviousStock);
+        _result.newStock = _cursor.getInt(_cursorIndexOfNewStock);
+        if (_cursor.isNull(_cursorIndexOfReason)) {
+          _result.reason = null;
+        } else {
+          _result.reason = _cursor.getString(_cursorIndexOfReason);
+        }
+        if (_cursor.isNull(_cursorIndexOfUser)) {
+          _result.user = null;
+        } else {
+          _result.user = _cursor.getString(_cursorIndexOfUser);
+        }
+        if (_cursor.isNull(_cursorIndexOfDate)) {
+          _result.date = null;
+        } else {
+          _result.date = _cursor.getString(_cursorIndexOfDate);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
   public LiveData<List<PriceHistoryEntity>> history(final int remoteId) {
     final String _sql = "SELECT * FROM price_history WHERE productRemoteId = ? ORDER BY date DESC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
@@ -1310,6 +2000,58 @@ public final class AppDao_Impl implements AppDao {
         _statement.release();
       }
     });
+  }
+
+  @Override
+  public PriceHistoryEntity historyByRemoteId(final int remoteId) {
+    final String _sql = "SELECT * FROM price_history WHERE remoteId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, remoteId);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+      final int _cursorIndexOfProductRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "productRemoteId");
+      final int _cursorIndexOfDate = CursorUtil.getColumnIndexOrThrow(_cursor, "date");
+      final int _cursorIndexOfPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "price");
+      final int _cursorIndexOfMargin = CursorUtil.getColumnIndexOrThrow(_cursor, "margin");
+      final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+      final PriceHistoryEntity _result;
+      if (_cursor.moveToFirst()) {
+        _result = new PriceHistoryEntity();
+        _result.id = _cursor.getInt(_cursorIndexOfId);
+        if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+          _result.remoteId = null;
+        } else {
+          _result.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfProductRemoteId)) {
+          _result.productRemoteId = null;
+        } else {
+          _result.productRemoteId = _cursor.getInt(_cursorIndexOfProductRemoteId);
+        }
+        if (_cursor.isNull(_cursorIndexOfDate)) {
+          _result.date = null;
+        } else {
+          _result.date = _cursor.getString(_cursorIndexOfDate);
+        }
+        _result.price = _cursor.getDouble(_cursorIndexOfPrice);
+        _result.margin = _cursor.getDouble(_cursorIndexOfMargin);
+        if (_cursor.isNull(_cursorIndexOfSupplier)) {
+          _result.supplier = null;
+        } else {
+          _result.supplier = _cursor.getString(_cursorIndexOfSupplier);
+        }
+      } else {
+        _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
   }
 
   @Override

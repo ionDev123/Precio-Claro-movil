@@ -1,58 +1,171 @@
 package com.movil.precioclaro.ui;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.movil.precioclaro.R;
+import com.movil.precioclaro.data.dao.AppDao;
+import com.movil.precioclaro.data.db.AppDatabase;
+import com.movil.precioclaro.data.entity.ProductEntity;
+import com.movil.precioclaro.data.entity.SupplierEntity;
 import com.movil.precioclaro.data.repository.PriceClaroRepository;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Executors;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class PurchaseFormActivity extends AppCompatActivity {
+    private AppDao dao;
+    private PriceClaroRepository repository;
+    private ProductEntity product = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_purchase);
 
-        EditText productId = findViewById(R.id.product_id);
-        EditText lot = findViewById(R.id.lot);
-        EditText date = findViewById(R.id.date);
+        dao = AppDatabase.get(getApplication()).dao();
+        repository = new PriceClaroRepository(getApplication());
+
+        findViewById(R.id.back).setOnClickListener(v -> finish());
+
+        loadSuppliersSpinner();
+        loadProductData();
+        setupFormCalculations();
+    }
+
+    private void loadSuppliersSpinner() {
+        Spinner suppSpinner = findViewById(R.id.supplier_spinner);
+        dao.suppliers().observe(this, suppliers -> {
+            List<String> names = new ArrayList<>();
+            if (suppliers != null && !suppliers.isEmpty()) {
+                for (SupplierEntity s : suppliers) {
+                    if (s != null && s.name != null && !s.name.trim().isEmpty()) {
+                        names.add(s.name.trim());
+                    }
+                }
+            }
+            if (names.isEmpty()) names.add("General");
+
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, names);
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            if (suppSpinner != null) suppSpinner.setAdapter(adapter);
+        });
+    }
+
+    private void loadProductData() {
+        int passedRemoteId = getIntent().getIntExtra("remote_id", 0);
+        int passedLocalId = getIntent().getIntExtra("product_id", 0);
+        EditText productIdInput = findViewById(R.id.product_id);
+
+        if (passedRemoteId > 0) {
+            productIdInput.setText(String.valueOf(passedRemoteId));
+        }
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            if (passedRemoteId > 0) {
+                product = dao.productByRemoteId(passedRemoteId);
+            }
+            if (product == null && passedLocalId > 0) {
+                for (ProductEntity p : dao.products().getValue() != null ? dao.products().getValue() : java.util.Collections.<ProductEntity>emptyList()) {
+                    if (p.id == passedLocalId) { product = p; break; }
+                }
+            }
+
+            runOnUiThread(() -> {
+                TextView productNameText = findViewById(R.id.selected_product_name);
+                TextView productInfoText = findViewById(R.id.selected_product_info);
+
+                if (product != null) {
+                    productNameText.setText(product.name != null ? product.name : "Producto #" + product.id);
+                    productInfoText.setText("ID Remoto: " + (product.remoteId != null ? product.remoteId : "Local") + "  •  Stock Actual: " + product.stock + " (Mín: " + product.minimumStock + ")");
+                    if (product.remoteId != null) {
+                        productIdInput.setText(String.valueOf(product.remoteId));
+                    }
+                }
+            });
+        });
+    }
+
+    private void setupFormCalculations() {
         EditText quantity = findViewById(R.id.quantity);
         EditText cost = findViewById(R.id.cost);
+        EditText lot = findViewById(R.id.lot);
+        EditText date = findViewById(R.id.date);
         EditText invoice = findViewById(R.id.invoice);
-        EditText supplier = findViewById(R.id.supplier);
+        EditText productIdInput = findViewById(R.id.product_id);
+        Spinner suppSpinner = findViewById(R.id.supplier_spinner);
+        TextView summaryText = findViewById(R.id.total_cost_summary);
 
+        lot.setText("LOTE-" + new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date()));
         date.setText(new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()));
-        findViewById(R.id.back).setOnClickListener(v -> finish());
+
+        TextWatcher calcWatcher = new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                try {
+                    int qty = Integer.parseInt(quantity.getText().toString().trim());
+                    double unitCost = Double.parseDouble(cost.getText().toString().trim());
+                    double total = qty * unitCost;
+                    summaryText.setText("Costo Total Calculado: Bs. " + String.format(Locale.getDefault(), "%.2f", total));
+                } catch (Exception ignored) {
+                    summaryText.setText("Costo Total Calculado: Bs. 0.00");
+                }
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        };
+
+        quantity.addTextChangedListener(calcWatcher);
+        cost.addTextChangedListener(calcWatcher);
 
         findViewById(R.id.save).setOnClickListener(v -> {
             try {
-                int remoteId = Integer.parseInt(productId.getText().toString());
-                int cantidad = Integer.parseInt(quantity.getText().toString());
-                double costo = Double.parseDouble(cost.getText().toString());
-                if (cantidad < 1) throw new IllegalArgumentException();
+                int remoteId = Integer.parseInt(productIdInput.getText().toString().trim());
+                int cantidad = Integer.parseInt(quantity.getText().toString().trim());
+                double costoVal = Double.parseDouble(cost.getText().toString().trim());
+                String lotVal = lot.getText().toString().trim();
+                String dateVal = date.getText().toString().trim();
+                String invoiceVal = invoice.getText().toString().trim();
+
+                String supplierVal = "General";
+                if (suppSpinner != null && suppSpinner.getSelectedItem() != null) {
+                    supplierVal = suppSpinner.getSelectedItem().toString();
+                }
+
+                if (cantidad < 1 || costoVal <= 0) {
+                    Toast.makeText(this, "Ingresa una cantidad y costo válidos", Toast.LENGTH_SHORT).show();
+                    return;
+                }
 
                 Button save = (Button) v;
                 save.setEnabled(false);
-                new PriceClaroRepository(getApplication()).createPurchase(
+
+                final String finalSupplier = supplierVal;
+                repository.createPurchase(
                         remoteId,
-                        lot.getText().toString().trim(),
-                        date.getText().toString().trim(),
+                        lotVal,
+                        dateVal,
                         null,
                         cantidad,
-                        costo,
-                        invoice.getText().toString().trim(),
-                        supplier.getText().toString().trim(),
+                        costoVal,
+                        invoiceVal,
+                        finalSupplier,
                         null,
                         new Callback<Object>() {
                             @Override
@@ -63,6 +176,17 @@ public class PurchaseFormActivity extends AppCompatActivity {
                                     return;
                                 }
                                 Toast.makeText(PurchaseFormActivity.this, "Compra confirmada por el servidor", Toast.LENGTH_SHORT).show();
+
+                                // Update product stock in local Room DB
+                                Executors.newSingleThreadExecutor().execute(() -> {
+                                    ProductEntity p = dao.productByRemoteId(remoteId);
+                                    if (p != null) {
+                                        p.stock += cantidad;
+                                        p.averageCost = costoVal;
+                                        dao.upsertProduct(p);
+                                    }
+                                });
+
                                 finish();
                             }
 
@@ -73,7 +197,7 @@ public class PurchaseFormActivity extends AppCompatActivity {
                             }
                         });
             } catch (Exception error) {
-                Toast.makeText(this, "Completa ID, lote, cantidad y costo", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Completa los campos obligatorios (*)", Toast.LENGTH_LONG).show();
             }
         });
     }

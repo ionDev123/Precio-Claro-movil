@@ -1,30 +1,182 @@
 [
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_login.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/layout/activity_login.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_badge_green.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_badge_green.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_backup.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_backup.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/drawable/ic_launcher_foreground.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_reports.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_reports.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_main.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/layout/activity_main.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_card_clickable.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_card_clickable.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_purchase.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/layout/activity_purchase.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_offers.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_offers.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/layout_activity_product_editor.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/layout/activity_product_editor.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_card.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_card.xml"
     },
     {
-        "merged": "com.movil.precioclaro.app-debug-51:/drawable_ic_launcher.xml.flat",
-        "source": "com.movil.precioclaro.app-main-53:/drawable/ic_launcher.xml"
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_users.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_users.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_main.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_login.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_login.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_header_gradient.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_header_gradient.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_launcher.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_forgot_password.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_forgot_password.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_catalog.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_catalog.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_purchases.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_purchases.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_supplier_editor.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_supplier_editor.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_categories.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_categories.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_more.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_more.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_badge_purple.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_badge_purple.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_audit.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_audit.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_reports.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_reports.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_reset_password.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_reset_password.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_input.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_suppliers.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_suppliers.xml"
+    },
+    {
+        "merged": "com.movil.precioclaro.app-debug-51:/xml_file_paths.xml.flat",
+        "source": "com.movil.precioclaro.app-main-53:/xml/file_paths.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_favicon.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_favicon.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_suppliers.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_suppliers.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_products.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_products.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_button_primary.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_button_primary.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_barcode_scan.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_barcode_scan.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_button_secondary.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_button_secondary.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_labels.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_labels.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_eye.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_eye.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_product_detail.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_product_detail.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_categories.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_categories.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_nav_guide.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_nav_guide.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_barcode_scan.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_barcode_scan.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_ic_search.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/ic_search.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_usage_guide.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_usage_guide.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_category_editor.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_category_editor.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_product_editor.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_product_editor.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/drawable_bg_badge_red.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/drawable/bg_badge_red.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/menu_bottom_nav_menu.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-debug-51:/layout_activity_purchase.xml.flat",
+        "source": "/home/ionjpg/.gradle/daemon/9.5.0/com.movil.precioclaro.app-main-53:/layout/activity_purchase.xml"
     }
 ]

@@ -58,15 +58,27 @@ public class ProductsActivity extends SimpleListActivity {
             }
 
             if (products == null || products.isEmpty()) {
-                addItem("Sin productos", "Presiona 'Sincronizar productos' para descargar los datos.");
+                addItem("Sin productos", "Presiona 'Sincronizar productos' para descargar los datos.", "Vacío", "purple");
                 return;
             }
             for (com.movil.precioclaro.data.entity.ProductEntity p : products) {
-                addItem((p.name != null && !p.name.trim().isEmpty()) ? p.name : "Producto #" + (p.remoteId != null ? p.remoteId : p.id),
-                        "Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", p.price)
-                        + " · Stock " + p.stock + " · Mínimo " + p.minimumStock
-                        + " · " + (p.archived ? "Archivado" : "Activo")
-                        + " · ID remoto " + (p.remoteId == null ? "pendiente" : p.remoteId));
+                String statusText = p.archived ? "Archivado" : (p.stock <= p.minimumStock ? "Stock Bajo" : "Activo");
+                String badgeType = p.archived ? "purple" : (p.stock <= p.minimumStock ? "red" : "green");
+
+                String sub = "Bs. " + String.format(java.util.Locale.getDefault(), "%.2f", p.price)
+                        + "  •  Stock: " + p.stock + " (Mín: " + p.minimumStock + ")"
+                        + (p.category != null ? "  •  " + p.category : "")
+                        + "  •  ID: " + (p.remoteId == null ? "Local" : p.remoteId);
+
+                android.view.View itemCard = addItem((p.name != null && !p.name.trim().isEmpty()) ? p.name : "Producto #" + (p.remoteId != null ? p.remoteId : p.id),
+                        sub, statusText, badgeType, p.image);
+
+                itemCard.setOnClickListener(v -> {
+                    Intent intent = new Intent(ProductsActivity.this, ProductDetailActivity.class);
+                    intent.putExtra("product_id", p.id);
+                    if (p.remoteId != null) intent.putExtra("remote_id", p.remoteId);
+                    startActivity(intent);
+                });
             }
         });
     }

@@ -1,0 +1,28 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.movil.precioclaro.app-mergeDebugResources-49:/values-v27/values-v27.xml",
+            "map": [
+                {
+                    "source": "/home/ionjpg/taw/Precio-Claro-movil/app/src/main/res/values-v27/themes.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "16",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "507"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "9",
+                        "endColumns": "12",
+                        "endOffsets": "546"
+                    }
+                }
+            ]
+        }
+    ]
+}

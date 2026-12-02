@@ -1,10 +1,12 @@
 <resources>
     <color name="purple">#7046A6</color>
     <color name="purple_dark">#4E317A</color>
+    <color name="purple_light">#F0EBF8</color>
     <color name="background">#F7F5FA</color>
     <color name="white">#FFFFFF</color>
     <color name="text">#2D2638</color>
     <color name="muted">#81758E</color>
     <color name="green">#16745E</color>
     <color name="red">#B91C1C</color>
+    <color name="card_border">#EAE5F2</color>
 </resources>

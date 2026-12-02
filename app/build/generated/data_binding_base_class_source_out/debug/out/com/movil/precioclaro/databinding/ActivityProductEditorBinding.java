@@ -4,11 +4,14 @@ package com.movil.precioclaro.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.movil.precioclaro.R;
@@ -21,16 +24,31 @@ public final class ActivityProductEditorBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
-  public final Button back;
+  public final AppCompatButton back;
 
   @NonNull
   public final EditText barcode;
 
   @NonNull
-  public final EditText category;
+  public final AppCompatButton btnPickImage;
+
+  @NonNull
+  public final AppCompatButton btnScanBarcode;
+
+  @NonNull
+  public final Spinner categorySpinner;
 
   @NonNull
   public final EditText cost;
+
+  @NonNull
+  public final ScrollView editorScrollView;
+
+  @NonNull
+  public final EditText expirationDate;
+
+  @NonNull
+  public final ImageView imagePreview;
 
   @NonNull
   public final EditText margin;
@@ -45,31 +63,43 @@ public final class ActivityProductEditorBinding implements ViewBinding {
   public final EditText price;
 
   @NonNull
-  public final Button save;
+  public final AppCompatButton save;
 
   @NonNull
   public final EditText stock;
 
   @NonNull
-  public final EditText supplier;
+  public final Spinner supplierSpinner;
 
-  private ActivityProductEditorBinding(@NonNull ScrollView rootView, @NonNull Button back,
-      @NonNull EditText barcode, @NonNull EditText category, @NonNull EditText cost,
-      @NonNull EditText margin, @NonNull EditText minimum, @NonNull EditText name,
-      @NonNull EditText price, @NonNull Button save, @NonNull EditText stock,
-      @NonNull EditText supplier) {
+  @NonNull
+  public final SwitchCompat switchExpiration;
+
+  private ActivityProductEditorBinding(@NonNull ScrollView rootView, @NonNull AppCompatButton back,
+      @NonNull EditText barcode, @NonNull AppCompatButton btnPickImage,
+      @NonNull AppCompatButton btnScanBarcode, @NonNull Spinner categorySpinner,
+      @NonNull EditText cost, @NonNull ScrollView editorScrollView,
+      @NonNull EditText expirationDate, @NonNull ImageView imagePreview, @NonNull EditText margin,
+      @NonNull EditText minimum, @NonNull EditText name, @NonNull EditText price,
+      @NonNull AppCompatButton save, @NonNull EditText stock, @NonNull Spinner supplierSpinner,
+      @NonNull SwitchCompat switchExpiration) {
     this.rootView = rootView;
     this.back = back;
     this.barcode = barcode;
-    this.category = category;
+    this.btnPickImage = btnPickImage;
+    this.btnScanBarcode = btnScanBarcode;
+    this.categorySpinner = categorySpinner;
     this.cost = cost;
+    this.editorScrollView = editorScrollView;
+    this.expirationDate = expirationDate;
+    this.imagePreview = imagePreview;
     this.margin = margin;
     this.minimum = minimum;
     this.name = name;
     this.price = price;
     this.save = save;
     this.stock = stock;
-    this.supplier = supplier;
+    this.supplierSpinner = supplierSpinner;
+    this.switchExpiration = switchExpiration;
   }
 
   @Override
@@ -100,7 +130,7 @@ public final class ActivityProductEditorBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.back;
-      Button back = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton back = ViewBindings.findChildViewById(rootView, id);
       if (back == null) {
         break missingId;
       }
@@ -111,15 +141,41 @@ public final class ActivityProductEditorBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.category;
-      EditText category = ViewBindings.findChildViewById(rootView, id);
-      if (category == null) {
+      id = R.id.btn_pick_image;
+      AppCompatButton btnPickImage = ViewBindings.findChildViewById(rootView, id);
+      if (btnPickImage == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_scan_barcode;
+      AppCompatButton btnScanBarcode = ViewBindings.findChildViewById(rootView, id);
+      if (btnScanBarcode == null) {
+        break missingId;
+      }
+
+      id = R.id.category_spinner;
+      Spinner categorySpinner = ViewBindings.findChildViewById(rootView, id);
+      if (categorySpinner == null) {
         break missingId;
       }
 
       id = R.id.cost;
       EditText cost = ViewBindings.findChildViewById(rootView, id);
       if (cost == null) {
+        break missingId;
+      }
+
+      ScrollView editorScrollView = (ScrollView) rootView;
+
+      id = R.id.expiration_date;
+      EditText expirationDate = ViewBindings.findChildViewById(rootView, id);
+      if (expirationDate == null) {
+        break missingId;
+      }
+
+      id = R.id.image_preview;
+      ImageView imagePreview = ViewBindings.findChildViewById(rootView, id);
+      if (imagePreview == null) {
         break missingId;
       }
 
@@ -148,7 +204,7 @@ public final class ActivityProductEditorBinding implements ViewBinding {
       }
 
       id = R.id.save;
-      Button save = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton save = ViewBindings.findChildViewById(rootView, id);
       if (save == null) {
         break missingId;
       }
@@ -159,14 +215,21 @@ public final class ActivityProductEditorBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.supplier;
-      EditText supplier = ViewBindings.findChildViewById(rootView, id);
-      if (supplier == null) {
+      id = R.id.supplier_spinner;
+      Spinner supplierSpinner = ViewBindings.findChildViewById(rootView, id);
+      if (supplierSpinner == null) {
         break missingId;
       }
 
-      return new ActivityProductEditorBinding((ScrollView) rootView, back, barcode, category, cost,
-          margin, minimum, name, price, save, stock, supplier);
+      id = R.id.switch_expiration;
+      SwitchCompat switchExpiration = ViewBindings.findChildViewById(rootView, id);
+      if (switchExpiration == null) {
+        break missingId;
+      }
+
+      return new ActivityProductEditorBinding((ScrollView) rootView, back, barcode, btnPickImage,
+          btnScanBarcode, categorySpinner, cost, editorScrollView, expirationDate, imagePreview,
+          margin, minimum, name, price, save, stock, supplierSpinner, switchExpiration);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

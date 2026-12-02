@@ -4,11 +4,13 @@ package com.movil.precioclaro.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.movil.precioclaro.R;
@@ -18,28 +20,38 @@ import java.lang.String;
 
 public final class ActivityLoginBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final RelativeLayout rootView;
+
+  @NonNull
+  public final ImageView btnTogglePassword;
 
   @NonNull
   public final EditText email;
 
   @NonNull
-  public final Button login;
+  public final TextView forgotPassword;
+
+  @NonNull
+  public final AppCompatButton login;
 
   @NonNull
   public final EditText password;
 
-  private ActivityLoginBinding(@NonNull LinearLayout rootView, @NonNull EditText email,
-      @NonNull Button login, @NonNull EditText password) {
+  private ActivityLoginBinding(@NonNull RelativeLayout rootView,
+      @NonNull ImageView btnTogglePassword, @NonNull EditText email,
+      @NonNull TextView forgotPassword, @NonNull AppCompatButton login,
+      @NonNull EditText password) {
     this.rootView = rootView;
+    this.btnTogglePassword = btnTogglePassword;
     this.email = email;
+    this.forgotPassword = forgotPassword;
     this.login = login;
     this.password = password;
   }
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public RelativeLayout getRoot() {
     return rootView;
   }
 
@@ -64,14 +76,26 @@ public final class ActivityLoginBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_toggle_password;
+      ImageView btnTogglePassword = ViewBindings.findChildViewById(rootView, id);
+      if (btnTogglePassword == null) {
+        break missingId;
+      }
+
       id = R.id.email;
       EditText email = ViewBindings.findChildViewById(rootView, id);
       if (email == null) {
         break missingId;
       }
 
+      id = R.id.forgot_password;
+      TextView forgotPassword = ViewBindings.findChildViewById(rootView, id);
+      if (forgotPassword == null) {
+        break missingId;
+      }
+
       id = R.id.login;
-      Button login = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton login = ViewBindings.findChildViewById(rootView, id);
       if (login == null) {
         break missingId;
       }
@@ -82,7 +106,8 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityLoginBinding((LinearLayout) rootView, email, login, password);
+      return new ActivityLoginBinding((RelativeLayout) rootView, btnTogglePassword, email,
+          forgotPassword, login, password);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

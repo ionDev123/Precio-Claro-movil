@@ -3,5 +3,12 @@
         <item name="colorPrimary">@color/purple</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor">@color/purple_dark</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <style name="BottomNavText">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

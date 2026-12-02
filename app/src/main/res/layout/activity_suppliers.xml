@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
@@ -9,7 +8,6 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/bottom_navigation"
         android:fitsSystemWindows="true"
         android:fillViewport="true"
         android:clipToPadding="false">
@@ -21,7 +19,7 @@
             android:clipToPadding="false"
             android:paddingBottom="120dp">
 
-            <!-- Header -->
+            <!-- Header Banner -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -65,9 +63,8 @@
                 android:textStyle="bold"
                 android:visibility="gone" />
 
-            <!-- Add/Edit Supplier Form Card -->
+            <!-- Search and Action Card -->
             <LinearLayout
-                android:id="@+id/supplier_form_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
@@ -75,131 +72,38 @@
                 android:background="@drawable/bg_card"
                 android:elevation="4dp"
                 android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:id="@+id/form_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Nuevo Proveedor"
-                    android:textColor="@color/purple"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:id="@+id/supplier_name_input"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Nombre del proveedor *"
-                    android:textColor="@color/text"
-                    android:textColorHint="@color/muted"
-                    android:paddingHorizontal="14dp"
-                    android:textSize="14sp" />
+                android:padding="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <EditText
-                        android:id="@+id/supplier_phone_input"
+                        android:id="@+id/search_input"
                         android:layout_width="0dp"
                         android:layout_height="48dp"
                         android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
                         android:background="@drawable/bg_input"
-                        android:hint="Teléfono *"
+                        android:hint="Buscar proveedor..."
                         android:textColor="@color/text"
                         android:textColorHint="@color/muted"
-                        android:paddingHorizontal="12dp"
-                        android:textSize="13sp"
-                        android:inputType="phone" />
-
-                    <EditText
-                        android:id="@+id/supplier_email_input"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_input"
-                        android:hint="Correo electrónico *"
-                        android:textColor="@color/text"
-                        android:textColorHint="@color/muted"
-                        android:paddingHorizontal="12dp"
-                        android:textSize="13sp"
-                        android:inputType="textEmailAddress" />
-                </LinearLayout>
-
-                <EditText
-                    android:id="@+id/supplier_address_input"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Dirección *"
-                    android:textColor="@color/text"
-                    android:textColorHint="@color/muted"
-                    android:paddingHorizontal="14dp"
-                    android:textSize="14sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="horizontal">
+                        android:paddingHorizontal="14dp"
+                        android:textSize="14sp" />
 
                     <androidx.appcompat.widget.AppCompatButton
                         android:id="@+id/btn_save_supplier"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_weight="1"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_button_primary"
-                        android:text="Guardar Proveedor"
-                        android:textColor="@color/white"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_cancel_edit"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_button_secondary"
-                        android:paddingHorizontal="16dp"
-                        android:text="Cancelar"
-                        android:textColor="@color/purple"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:visibility="gone" />
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_button_primary"
+                        android:paddingHorizontal="14dp"
+                        android:text="+ Añadir Proveedor"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Search Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card"
-                android:elevation="2dp"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <EditText
-                    android:id="@+id/search_input"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="Buscar proveedor..."
-                    android:textColor="@color/text"
-                    android:textColorHint="@color/muted"
-                    android:paddingHorizontal="14dp"
-                    android:textSize="14sp" />
             </LinearLayout>
 
             <!-- List Header -->
@@ -223,16 +127,5 @@
 
         </LinearLayout>
     </ScrollView>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_alignParentBottom="true"
-        android:background="@color/white"
-        app:elevation="8dp"
-        app:itemIconTint="@color/purple"
-        app:itemTextColor="@color/purple"
-        app:menu="@menu/bottom_nav_menu" />
 
 </RelativeLayout>

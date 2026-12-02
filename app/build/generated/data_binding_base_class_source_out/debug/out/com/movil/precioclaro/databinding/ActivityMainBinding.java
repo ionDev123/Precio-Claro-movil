@@ -4,13 +4,16 @@ package com.movil.precioclaro.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.ScrollView;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.movil.precioclaro.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -18,67 +21,73 @@ import java.lang.String;
 
 public final class ActivityMainBinding implements ViewBinding {
   @NonNull
-  private final ScrollView rootView;
+  private final RelativeLayout rootView;
 
   @NonNull
-  public final Button audit;
+  public final BottomNavigationView bottomNavigation;
 
   @NonNull
-  public final Button backup;
+  public final AppCompatButton btnCreateProduct;
 
   @NonNull
-  public final Button catalog;
+  public final AppCompatButton btnScan;
 
   @NonNull
-  public final Button labels;
+  public final AppCompatButton filterAll;
 
   @NonNull
-  public final Button logout;
+  public final AppCompatButton filterArchived;
 
   @NonNull
-  public final Button offers;
+  public final AppCompatButton filterLowStock;
 
   @NonNull
-  public final Button products;
+  public final AppCompatButton filterSufficient;
 
   @NonNull
-  public final Button purchases;
+  public final AppCompatButton logout;
 
   @NonNull
-  public final Button reports;
+  public final LinearLayout productsList;
 
   @NonNull
-  public final Button sync;
+  public final TextView roleBadge;
+
+  @NonNull
+  public final EditText searchInput;
+
+  @NonNull
+  public final AppCompatButton sync;
 
   @NonNull
   public final TextView syncStatus;
 
-  @NonNull
-  public final Button users;
-
-  private ActivityMainBinding(@NonNull ScrollView rootView, @NonNull Button audit,
-      @NonNull Button backup, @NonNull Button catalog, @NonNull Button labels,
-      @NonNull Button logout, @NonNull Button offers, @NonNull Button products,
-      @NonNull Button purchases, @NonNull Button reports, @NonNull Button sync,
-      @NonNull TextView syncStatus, @NonNull Button users) {
+  private ActivityMainBinding(@NonNull RelativeLayout rootView,
+      @NonNull BottomNavigationView bottomNavigation, @NonNull AppCompatButton btnCreateProduct,
+      @NonNull AppCompatButton btnScan, @NonNull AppCompatButton filterAll,
+      @NonNull AppCompatButton filterArchived, @NonNull AppCompatButton filterLowStock,
+      @NonNull AppCompatButton filterSufficient, @NonNull AppCompatButton logout,
+      @NonNull LinearLayout productsList, @NonNull TextView roleBadge,
+      @NonNull EditText searchInput, @NonNull AppCompatButton sync, @NonNull TextView syncStatus) {
     this.rootView = rootView;
-    this.audit = audit;
-    this.backup = backup;
-    this.catalog = catalog;
-    this.labels = labels;
+    this.bottomNavigation = bottomNavigation;
+    this.btnCreateProduct = btnCreateProduct;
+    this.btnScan = btnScan;
+    this.filterAll = filterAll;
+    this.filterArchived = filterArchived;
+    this.filterLowStock = filterLowStock;
+    this.filterSufficient = filterSufficient;
     this.logout = logout;
-    this.offers = offers;
-    this.products = products;
-    this.purchases = purchases;
-    this.reports = reports;
+    this.productsList = productsList;
+    this.roleBadge = roleBadge;
+    this.searchInput = searchInput;
     this.sync = sync;
     this.syncStatus = syncStatus;
-    this.users = users;
   }
 
   @Override
   @NonNull
-  public ScrollView getRoot() {
+  public RelativeLayout getRoot() {
     return rootView;
   }
 
@@ -103,62 +112,74 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.audit;
-      Button audit = ViewBindings.findChildViewById(rootView, id);
-      if (audit == null) {
+      id = R.id.bottom_navigation;
+      BottomNavigationView bottomNavigation = ViewBindings.findChildViewById(rootView, id);
+      if (bottomNavigation == null) {
         break missingId;
       }
 
-      id = R.id.backup;
-      Button backup = ViewBindings.findChildViewById(rootView, id);
-      if (backup == null) {
+      id = R.id.btn_create_product;
+      AppCompatButton btnCreateProduct = ViewBindings.findChildViewById(rootView, id);
+      if (btnCreateProduct == null) {
         break missingId;
       }
 
-      id = R.id.catalog;
-      Button catalog = ViewBindings.findChildViewById(rootView, id);
-      if (catalog == null) {
+      id = R.id.btn_scan;
+      AppCompatButton btnScan = ViewBindings.findChildViewById(rootView, id);
+      if (btnScan == null) {
         break missingId;
       }
 
-      id = R.id.labels;
-      Button labels = ViewBindings.findChildViewById(rootView, id);
-      if (labels == null) {
+      id = R.id.filter_all;
+      AppCompatButton filterAll = ViewBindings.findChildViewById(rootView, id);
+      if (filterAll == null) {
+        break missingId;
+      }
+
+      id = R.id.filter_archived;
+      AppCompatButton filterArchived = ViewBindings.findChildViewById(rootView, id);
+      if (filterArchived == null) {
+        break missingId;
+      }
+
+      id = R.id.filter_low_stock;
+      AppCompatButton filterLowStock = ViewBindings.findChildViewById(rootView, id);
+      if (filterLowStock == null) {
+        break missingId;
+      }
+
+      id = R.id.filter_sufficient;
+      AppCompatButton filterSufficient = ViewBindings.findChildViewById(rootView, id);
+      if (filterSufficient == null) {
         break missingId;
       }
 
       id = R.id.logout;
-      Button logout = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton logout = ViewBindings.findChildViewById(rootView, id);
       if (logout == null) {
         break missingId;
       }
 
-      id = R.id.offers;
-      Button offers = ViewBindings.findChildViewById(rootView, id);
-      if (offers == null) {
+      id = R.id.products_list;
+      LinearLayout productsList = ViewBindings.findChildViewById(rootView, id);
+      if (productsList == null) {
         break missingId;
       }
 
-      id = R.id.products;
-      Button products = ViewBindings.findChildViewById(rootView, id);
-      if (products == null) {
+      id = R.id.role_badge;
+      TextView roleBadge = ViewBindings.findChildViewById(rootView, id);
+      if (roleBadge == null) {
         break missingId;
       }
 
-      id = R.id.purchases;
-      Button purchases = ViewBindings.findChildViewById(rootView, id);
-      if (purchases == null) {
-        break missingId;
-      }
-
-      id = R.id.reports;
-      Button reports = ViewBindings.findChildViewById(rootView, id);
-      if (reports == null) {
+      id = R.id.search_input;
+      EditText searchInput = ViewBindings.findChildViewById(rootView, id);
+      if (searchInput == null) {
         break missingId;
       }
 
       id = R.id.sync;
-      Button sync = ViewBindings.findChildViewById(rootView, id);
+      AppCompatButton sync = ViewBindings.findChildViewById(rootView, id);
       if (sync == null) {
         break missingId;
       }
@@ -169,14 +190,9 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.users;
-      Button users = ViewBindings.findChildViewById(rootView, id);
-      if (users == null) {
-        break missingId;
-      }
-
-      return new ActivityMainBinding((ScrollView) rootView, audit, backup, catalog, labels, logout,
-          offers, products, purchases, reports, sync, syncStatus, users);
+      return new ActivityMainBinding((RelativeLayout) rootView, bottomNavigation, btnCreateProduct,
+          btnScan, filterAll, filterArchived, filterLowStock, filterSufficient, logout,
+          productsList, roleBadge, searchInput, sync, syncStatus);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

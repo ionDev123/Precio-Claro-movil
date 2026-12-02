@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
+import android.util.LruCache;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -13,10 +14,22 @@ import com.movil.precioclaro.config.ApiConfig;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class ImageUtils {
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private static final ExecutorService executor = Executors.newFixedThreadPool(4);
+
+    // Memory Cache
+    private static final int maxMemory = (int) (Runtime.getRuntime().maxMemory() / 1024);
+    private static final int cacheSize = maxMemory / 8;
+    private static final LruCache<String, Bitmap> memoryCache = new LruCache<String, Bitmap>(cacheSize) {
+        @Override
+        protected int sizeOf(String key, Bitmap bitmap) {
+            return bitmap.getByteCount() / 1024;
+        }
+    };
 
     private ImageUtils() {}
 
@@ -30,21 +43,38 @@ public final class ImageUtils {
 
         String source = imageSource.trim();
 
+        // Check LruCache
+        Bitmap cached = memoryCache.get(source);
+        if (cached != null) {
+            imageView.setImageBitmap(cached);
+            imageView.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        imageView.setVisibility(View.VISIBLE);
+
         // 1. Base64 Image string
         if (source.startsWith("data:image/") || isBase64(source)) {
-            try {
-                String cleanBase64 = source;
-                if (source.contains(",")) {
-                    cleanBase64 = source.substring(source.indexOf(",") + 1);
-                }
-                byte[] decodedBytes = Base64.decode(cleanBase64, Base64.DEFAULT);
-                Bitmap bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);
-                if (bitmap != null) {
-                    imageView.setImageBitmap(bitmap);
-                    imageView.setVisibility(View.VISIBLE);
-                    return;
-                }
-            } catch (Exception ignored) { }
+            executor.execute(() -> {
+                try {
+                    String cleanBase64 = source;
+                    if (source.contains(",")) {
+                        cleanBase64 = source.substring(source.indexOf(",") + 1);
+                    }
+                    byte[] decodedBytes = Base64.decode(cleanBase64, Base64.DEFAULT);
+                    Bitmap bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);
+                    if (bitmap != null) {
+                        memoryCache.put(source, bitmap);
+                        mainHandler.post(() -> {
+                            imageView.setImageBitmap(bitmap);
+                            imageView.setVisibility(View.VISIBLE);
+                        });
+                        return;
+                    }
+                } catch (Exception ignored) { }
+                mainHandler.post(() -> imageView.setVisibility(View.GONE));
+            });
+            return;
         }
 
         // 2. HTTP / HTTPS URL or relative path
@@ -58,7 +88,7 @@ public final class ImageUtils {
         final String finalUrl = urlString;
         imageView.setTag(finalUrl);
 
-        Executors.newSingleThreadExecutor().execute(() -> {
+        executor.execute(() -> {
             try {
                 URL url = new URL(finalUrl);
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -69,6 +99,7 @@ public final class ImageUtils {
                 InputStream input = conn.getInputStream();
                 Bitmap bitmap = BitmapFactory.decodeStream(input);
                 if (bitmap != null) {
+                    memoryCache.put(source, bitmap);
                     mainHandler.post(() -> {
                         if (finalUrl.equals(imageView.getTag())) {
                             imageView.setImageBitmap(bitmap);

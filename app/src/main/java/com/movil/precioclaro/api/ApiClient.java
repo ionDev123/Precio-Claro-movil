@@ -5,6 +5,8 @@ import android.content.Context;
 import com.movil.precioclaro.auth.SessionStore;
 import com.movil.precioclaro.config.ApiConfig;
 
+import java.util.concurrent.TimeUnit;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.logging.HttpLoggingInterceptor;
@@ -18,9 +20,12 @@ public final class ApiClient {
     private ApiClient(Context context) {
         SessionStore session = new SessionStore(context);
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+        // Use HEADERS level to redact body payloads (passwords, tokens) from Logcat
+        logging.setLevel(HttpLoggingInterceptor.Level.HEADERS);
 
         OkHttpClient client = new OkHttpClient.Builder()
+                .connectTimeout(5, TimeUnit.SECONDS)
+                .readTimeout(8, TimeUnit.SECONDS)
                 .addInterceptor(logging)
                 .addInterceptor(chain -> {
                     Request.Builder builder = chain.request().newBuilder()

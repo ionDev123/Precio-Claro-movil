@@ -49,6 +49,9 @@ public class BarcodeScanActivity extends AppCompatActivity {
         }
     }
 
+    private androidx.camera.core.Camera camera;
+    private boolean isFlashOn = false;
+
     private void startCamera() {
         ListenableFuture<ProcessCameraProvider> cameraProviderFuture = ProcessCameraProvider.getInstance(this);
         cameraProviderFuture.addListener(() -> {
@@ -67,11 +70,28 @@ public class BarcodeScanActivity extends AppCompatActivity {
 
                 CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
                 cameraProvider.unbindAll();
-                cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
+                camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalysis);
+
+                setupFlashToggle();
             } catch (Exception e) {
                 Toast.makeText(this, "Error al iniciar cámara: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }, ContextCompat.getMainExecutor(this));
+    }
+
+    private void setupFlashToggle() {
+        android.widget.Button btnFlash = findViewById(R.id.btn_flash);
+        if (btnFlash == null) return;
+
+        btnFlash.setOnClickListener(v -> {
+            if (camera != null && camera.getCameraInfo().hasFlashUnit()) {
+                isFlashOn = !isFlashOn;
+                camera.getCameraControl().enableTorch(isFlashOn);
+                btnFlash.setText(isFlashOn ? "Apagar" : "Linterna");
+            } else {
+                Toast.makeText(this, "Linterna no disponible", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     @androidx.annotation.OptIn(markerClass = androidx.camera.core.ExperimentalGetImage.class)

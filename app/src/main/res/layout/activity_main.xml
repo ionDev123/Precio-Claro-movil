@@ -1,260 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_oscuro"
-    tools:context=".MainActivity">
+    android:background="@color/background">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/fondo_tarjetas">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="10dp">
-
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:contentDescription="Logo"
-                android:src="@drawable/ic_logo_vector" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="PRECIO CLARO"
-                android:textColor="@color/morado_principal"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <ImageButton
-                android:id="@+id/btnSync"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Sincronizar con Precio Claro"
-                android:src="@android:drawable/ic_popup_sync"
-                app:tint="@color/morado_claro" />
-
-            <ImageButton
-                android:id="@+id/btnAsistenteVoz"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Asistente de Voz"
-                android:src="@android:drawable/ic_btn_speak_now"
-                app:tint="@color/morado_claro" />
-
-            <ImageButton
-                android:id="@+id/btnMenuOpciones"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginStart="8dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Menú de Opciones"
-                android:src="@android:drawable/ic_menu_more"
-                app:tint="@color/morado_claro" />
-        </LinearLayout>
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
-            android:id="@+id/tvSyncStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="4dp"
-            android:accessibilityLiveRegion="polite"
-            android:text="Datos locales listos"
-            android:textColor="@color/texto_secundario"
-            android:textSize="12sp" />
+            android:text="Precio Claro"
+            android:textColor="@color/purple"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
-        <!-- Dashboard Summary Card -->
-        <com.google.android.material.card.MaterialCardView
+        <TextView
+            android:id="@+id/sync_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginVertical="6dp"
-            app:cardBackgroundColor="@color/fondo_superficie"
-            app:cardCornerRadius="14dp"
-            app:strokeColor="@color/borde"
-            app:strokeWidth="1dp">
+            android:layout_marginTop="8dp"
+            android:text="Sin sincronizar"
+            android:textColor="@color/muted" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+        <Button
+            android:id="@+id/sync"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Sincronizar" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Resumen del Negocio"
-                    android:textColor="@color/texto_secundario"
-                    android:textSize="14sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvValorTotal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Bs. 0.00"
-                            android:textColor="@color/texto_principal"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Valor de Inventario"
-                            android:textColor="@color/texto_secundario"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvTotalProductos"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="0 ítems"
-                            android:textColor="@color/morado_claro"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/tvAlertasRojas"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:background="@color/rojo_alerta"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="2dp"
-                                android:text="0 Vencidos"
-                                android:textColor="@color/white"
-                                android:textSize="11sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvAlertasAmarillas"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="6dp"
-                                android:background="@color/amarillo_alerta"
-                                android:paddingHorizontal="8dp"
-                                android:paddingVertical="2dp"
-                                android:text="0 Próximos"
-                                android:textColor="@color/white"
-                                android:textSize="11sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Search Bar + Barcode Scanner Action Button -->
-        <LinearLayout
+        <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="10dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginTop="12dp"
+            android:columnCount="2">
 
-            <EditText
-                android:id="@+id/etSearch"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:autofillHints="name"
-                android:background="@color/fondo_superficie"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="8dp"
-                android:hint="@string/hint_buscar"
-                android:inputType="text"
-                android:paddingHorizontal="12dp"
-                android:textColor="@color/texto_principal"
-                android:textColorHint="@color/texto_secundario"
-                android:textSize="15sp" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEscanearInicio"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="@color/morado_principal"
-                android:paddingHorizontal="12dp"
-                android:text="@string/btn_escanear"
-                android:textColor="@color/white"
-                android:textSize="13sp"
-                app:cornerRadius="10dp"
-                app:icon="@android:drawable/ic_menu_camera"
-                app:iconTint="@color/white" />
-
-        </LinearLayout>
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="56dp"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior"
-        tools:listitem="@layout/item_producto" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAdd"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_marginBottom="72dp"
-        android:layout_marginEnd="20dp"
-        android:backgroundTint="@color/morado_principal"
-        android:contentDescription="Agregar Producto"
-        android:src="@android:drawable/ic_input_add"
-        app:tint="@color/white" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottomNavigation"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_gravity="bottom"
-        android:background="@color/fondo_tarjetas"
-        app:itemIconTint="@color/morado_claro"
-        app:itemTextColor="@color/texto_principal"
-        app:menu="@menu/bottom_nav_menu" />
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <Button android:id="@+id/products" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Productos" />
+            <Button android:id="@+id/catalog" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Catálogo" />
+            <Button android:id="@+id/purchases" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Compras" />
+            <Button android:id="@+id/reports" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Reportes" />
+            <Button android:id="@+id/offers" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Ofertas" />
+            <Button android:id="@+id/labels" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Etiquetas" />
+            <Button android:id="@+id/users" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Usuarios" />
+            <Button android:id="@+id/audit" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Bitácora" />
+            <Button android:id="@+id/backup" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Respaldo" />
+            <Button android:id="@+id/logout" android:layout_width="0dp" android:layout_columnWeight="1" android:text="Salir" />
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>

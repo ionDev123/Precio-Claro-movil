@@ -1,110 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PrecioClaro">
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="com.movil.precioclaro.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+        android:theme="@style/Theme.PrecioClaro"
+        android:usesCleartextTraffic="false">
+        <activity android:name=".ui.LoginActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".ui.LoginActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.RegistroProductoActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.EscanerActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.RegistroCompraActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.EtiquetasActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.OfertasActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.AsistenteVozActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.CategoriaListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.ProveedorListActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.RegistroProveedorActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.RespaldoActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.ConfiguracionActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.DetalleActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.FiadosActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.FaltantesActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.HistorialProductoActivity"
-            android:exported="false" />
-
+        <activity android:name=".ui.MainActivity" android:exported="false" />
+        <activity android:name=".ui.ProductsActivity" android:exported="false" />
+        <activity android:name=".ui.CatalogActivity" android:exported="false" />
+        <activity android:name=".ui.PurchasesActivity" android:exported="false" />
+        <activity android:name=".ui.ReportsActivity" android:exported="false" />
+        <activity android:name=".ui.OffersActivity" android:exported="false" />
+        <activity android:name=".ui.LabelsActivity" android:exported="false" />
+        <activity android:name=".ui.UsersActivity" android:exported="false" />
+        <activity android:name=".ui.AuditActivity" android:exported="false" />
+        <activity android:name=".ui.BackupActivity" android:exported="false" />
+        <activity android:name=".ui.ProductEditorActivity" android:exported="false" />
+        <activity android:name=".ui.PurchaseFormActivity" android:exported="false" />
     </application>
-
 </manifest>

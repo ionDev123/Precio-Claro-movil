@@ -334,7 +334,7 @@ public class PriceClaroRepository {
 
     public void createPurchase(int productRemoteId, String lot, String date, String expiration,
                                int quantity, double cost, String invoice, String supplier,
-                               Double salePrice, Callback<ApiDtos.PurchaseResult> callback) {
+                               Double salePrice, Callback<Object> callback) {
         Map<String, Object> request = new HashMap<>();
         request.put("productoId", productRemoteId);
         request.put("numeroLote", lot);
@@ -344,7 +344,12 @@ public class PriceClaroRepository {
         request.put("costoUnitario", cost);
         if (invoice != null) request.put("numeroFactura", invoice);
         request.put("proveedor", supplier);
-        if (salePrice != null && salePrice > 0) request.put("nuevoPrecioVenta", salePrice);
+        if (salePrice != null && salePrice > 0) {
+            request.put("nuevoPrecioVenta", salePrice);
+            request.put("precio", salePrice);
+            request.put("precioVenta", salePrice);
+            request.put("actualizarPrecio", true);
+        }
         ApiClient.get(application).service().purchase(request).enqueue(callback);
     }
 

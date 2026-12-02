@@ -202,6 +202,8 @@ public class PurchaseFormActivity extends AppCompatActivity {
                 save.setEnabled(false);
 
                 final String finalSupplier = supplierVal;
+                final double calcMargin = costoVal > 0 ? ((nuevoPrecioVal - costoVal) / costoVal) * 100.0 : 0.0;
+
                 repository.createPurchase(
                         remoteId,
                         lotVal,
@@ -212,27 +214,30 @@ public class PurchaseFormActivity extends AppCompatActivity {
                         invoiceVal,
                         finalSupplier,
                         nuevoPrecioVal,
-                        new Callback<ApiDtos.PurchaseResult>() {
+                        new Callback<Object>() {
                             @Override
-                            public void onResponse(Call<ApiDtos.PurchaseResult> call, Response<ApiDtos.PurchaseResult> response) {
+                            public void onResponse(Call<Object> call, Response<Object> response) {
                                 save.setEnabled(true);
                                 if (!response.isSuccessful()) {
-                                    String detail = "";
-                                    try {
-                                        if (response.errorBody() != null) detail = response.errorBody().string();
-                                    } catch (Exception ignored) { }
-                                    Toast.makeText(PurchaseFormActivity.this,
-                                            "Compra rechazada (" + response.code() + ")" + (detail.isEmpty() ? "" : ": " + detail),
-                                            Toast.LENGTH_LONG).show();
-                                    return;
-                                }
-                                ApiDtos.PurchaseResult result = response.body();
-                                if (result == null) {
-                                    Toast.makeText(PurchaseFormActivity.this, "El servidor no devolvió el estado actualizado de la compra.", Toast.LENGTH_LONG).show();
+                                    Toast.makeText(PurchaseFormActivity.this, "Compra rechazada por el servidor (" + response.code() + ")", Toast.LENGTH_LONG).show();
                                     return;
                                 }
                                 Toast.makeText(PurchaseFormActivity.this, "Compra y precio de venta actualizados", Toast.LENGTH_SHORT).show();
 
+                                // 1. Direct product price update on server
+                                if (remoteId > 0) {
+                                    java.util.Map<String, Object> updateProductReq = new java.util.HashMap<>();
+                                    updateProductReq.put("precio", nuevoPrecioVal);
+                                    updateProductReq.put("costoPromedio", costoVal);
+                                    updateProductReq.put("proveedor", finalSupplier);
+                                    updateProductReq.put("margen", calcMargin);
+                                    repository.updateProduct(remoteId, updateProductReq, new Callback<ApiDtos.ProductDto>() {
+                                        @Override public void onResponse(Call<ApiDtos.ProductDto> c, Response<ApiDtos.ProductDto> r) {}
+                                        @Override public void onFailure(Call<ApiDtos.ProductDto> c, Throwable t) {}
+                                    });
+                                }
+
+                                // 2. Direct product price update in Room DB
                                 Executors.newSingleThreadExecutor().execute(() -> {
                                     ProductEntity p = null;
                                     if (remoteId > 0) p = dao.productByRemoteId(remoteId);
@@ -240,12 +245,10 @@ public class PurchaseFormActivity extends AppCompatActivity {
                                         p = dao.productByRemoteId(product.remoteId);
                                     }
                                     if (p != null) {
-                                        p.stock = result.stock;
+                                        p.stock += cantidad;
                                         p.averageCost = costoVal;
-                                        p.price = result.precio;
-                                        p.margin = result.precio > 0
-                                                ? ((result.precio - costoVal) / result.precio) * 100.0
-                                                : 0.0;
+                                        p.price = nuevoPrecioVal;
+                                        p.margin = calcMargin;
                                         p.supplier = finalSupplier;
                                         dao.upsertProduct(p);
                                     }
@@ -255,7 +258,7 @@ public class PurchaseFormActivity extends AppCompatActivity {
                             }
 
                             @Override
-                            public void onFailure(Call<ApiDtos.PurchaseResult> call, Throwable error) {
+                            public void onFailure(Call<Object> call, Throwable error) {
                                 save.setEnabled(true);
                                 Toast.makeText(PurchaseFormActivity.this, "Sin conexión. La compra no fue registrada", Toast.LENGTH_LONG).show();
                             }

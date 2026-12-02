@@ -23,7 +23,7 @@ public interface ApiService {
 
     @GET("api/inventory/movements") Call<List<ApiDtos.MovementDto>> movements();
     @POST("api/inventory/movements") Call<Object> movement(@Body Map<String, Object> request);
-    @POST("api/inventory/purchases") Call<ApiDtos.PurchaseResult> purchase(@Body Map<String, Object> request);
+    @POST("api/inventory/purchases") Call<Object> purchase(@Body Map<String, Object> request);
 
     @POST("api/inventory/products") Call<ApiDtos.ProductDto> createProduct(@Body Map<String, Object> request);
     @POST("api/inventory/products/{id}") Call<ApiDtos.ProductDto> updateProduct(@Path("id") int id, @Body Map<String, Object> request);

@@ -14,12 +14,13 @@ import retrofit2.http.Path;
 public interface ApiService {
     @POST("api/auth/mobile/login") Call<ApiDtos.LoginResponse> login(@Body ApiDtos.LoginRequest request);
     @GET("api/auth/mobile/session") Call<ApiDtos.SessionResponse> session();
-    @GET("api/data") Call<ApiDtos.SnapshotResponse> snapshot();
+    @GET("api/data") Call<com.google.gson.JsonElement> snapshot();
 
     @GET("api/inventory/movements") Call<List<ApiDtos.MovementDto>> movements();
     @POST("api/inventory/movements") Call<Object> movement(@Body Map<String, Object> request);
     @POST("api/inventory/purchases") Call<Object> purchase(@Body Map<String, Object> request);
 
+    @GET("api/inventory/products") Call<com.google.gson.JsonElement> getProducts();
     @POST("api/inventory/products") Call<ApiDtos.ProductDto> createProduct(@Body Map<String, Object> request);
     @POST("api/inventory/products/{id}") Call<ApiDtos.ProductDto> updateProduct(@Path("id") int id, @Body Map<String, Object> request);
     @POST("api/inventory/products/{id}/archive") Call<Object> archiveProduct(@Path("id") int id);

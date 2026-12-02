@@ -449,6 +449,117 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public LiveData<List<ProductEntity>> allProducts() {
+    final String _sql = "SELECT * FROM products ORDER BY name ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return __db.getInvalidationTracker().createLiveData(new String[] {"products"}, false, new Callable<List<ProductEntity>>() {
+      @Override
+      @Nullable
+      public List<ProductEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfRemoteId = CursorUtil.getColumnIndexOrThrow(_cursor, "remoteId");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfImage = CursorUtil.getColumnIndexOrThrow(_cursor, "image");
+          final int _cursorIndexOfCategory = CursorUtil.getColumnIndexOrThrow(_cursor, "category");
+          final int _cursorIndexOfSupplier = CursorUtil.getColumnIndexOrThrow(_cursor, "supplier");
+          final int _cursorIndexOfBarcode = CursorUtil.getColumnIndexOrThrow(_cursor, "barcode");
+          final int _cursorIndexOfPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "price");
+          final int _cursorIndexOfPromotionalPrice = CursorUtil.getColumnIndexOrThrow(_cursor, "promotionalPrice");
+          final int _cursorIndexOfAverageCost = CursorUtil.getColumnIndexOrThrow(_cursor, "averageCost");
+          final int _cursorIndexOfMargin = CursorUtil.getColumnIndexOrThrow(_cursor, "margin");
+          final int _cursorIndexOfStock = CursorUtil.getColumnIndexOrThrow(_cursor, "stock");
+          final int _cursorIndexOfMinimumStock = CursorUtil.getColumnIndexOrThrow(_cursor, "minimumStock");
+          final int _cursorIndexOfLot = CursorUtil.getColumnIndexOrThrow(_cursor, "lot");
+          final int _cursorIndexOfHasExpiration = CursorUtil.getColumnIndexOrThrow(_cursor, "hasExpiration");
+          final int _cursorIndexOfExpirationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "expirationDate");
+          final int _cursorIndexOfDaysToExpire = CursorUtil.getColumnIndexOrThrow(_cursor, "daysToExpire");
+          final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+          final int _cursorIndexOfArchived = CursorUtil.getColumnIndexOrThrow(_cursor, "archived");
+          final List<ProductEntity> _result = new ArrayList<ProductEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final ProductEntity _item;
+            _item = new ProductEntity();
+            _item.id = _cursor.getInt(_cursorIndexOfId);
+            if (_cursor.isNull(_cursorIndexOfRemoteId)) {
+              _item.remoteId = null;
+            } else {
+              _item.remoteId = _cursor.getInt(_cursorIndexOfRemoteId);
+            }
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _item.name = null;
+            } else {
+              _item.name = _cursor.getString(_cursorIndexOfName);
+            }
+            if (_cursor.isNull(_cursorIndexOfImage)) {
+              _item.image = null;
+            } else {
+              _item.image = _cursor.getString(_cursorIndexOfImage);
+            }
+            if (_cursor.isNull(_cursorIndexOfCategory)) {
+              _item.category = null;
+            } else {
+              _item.category = _cursor.getString(_cursorIndexOfCategory);
+            }
+            if (_cursor.isNull(_cursorIndexOfSupplier)) {
+              _item.supplier = null;
+            } else {
+              _item.supplier = _cursor.getString(_cursorIndexOfSupplier);
+            }
+            if (_cursor.isNull(_cursorIndexOfBarcode)) {
+              _item.barcode = null;
+            } else {
+              _item.barcode = _cursor.getString(_cursorIndexOfBarcode);
+            }
+            _item.price = _cursor.getDouble(_cursorIndexOfPrice);
+            _item.promotionalPrice = _cursor.getDouble(_cursorIndexOfPromotionalPrice);
+            _item.averageCost = _cursor.getDouble(_cursorIndexOfAverageCost);
+            _item.margin = _cursor.getDouble(_cursorIndexOfMargin);
+            _item.stock = _cursor.getInt(_cursorIndexOfStock);
+            _item.minimumStock = _cursor.getInt(_cursorIndexOfMinimumStock);
+            if (_cursor.isNull(_cursorIndexOfLot)) {
+              _item.lot = null;
+            } else {
+              _item.lot = _cursor.getString(_cursorIndexOfLot);
+            }
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfHasExpiration);
+            _item.hasExpiration = _tmp != 0;
+            if (_cursor.isNull(_cursorIndexOfExpirationDate)) {
+              _item.expirationDate = null;
+            } else {
+              _item.expirationDate = _cursor.getString(_cursorIndexOfExpirationDate);
+            }
+            if (_cursor.isNull(_cursorIndexOfDaysToExpire)) {
+              _item.daysToExpire = null;
+            } else {
+              _item.daysToExpire = _cursor.getInt(_cursorIndexOfDaysToExpire);
+            }
+            if (_cursor.isNull(_cursorIndexOfStatus)) {
+              _item.status = null;
+            } else {
+              _item.status = _cursor.getString(_cursorIndexOfStatus);
+            }
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfArchived);
+            _item.archived = _tmp_1 != 0;
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
+  }
+
+  @Override
   public LiveData<List<ProductEntity>> products() {
     final String _sql = "SELECT * FROM products WHERE archived = 0 ORDER BY name ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);

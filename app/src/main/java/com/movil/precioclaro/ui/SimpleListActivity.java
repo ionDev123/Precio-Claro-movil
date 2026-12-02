@@ -43,6 +43,10 @@ public abstract class SimpleListActivity extends AppCompatActivity {
     protected abstract String getTitleText();
     protected abstract void loadContent();
 
+    protected void clearItems() {
+        if (list != null) list.removeAllViews();
+    }
+
     protected void addView(android.view.View view) {
         if (list != null) list.addView(view);
     }

@@ -12,6 +12,7 @@ public class LabelsActivity extends SimpleListActivity {
             return;
         }
         new PriceClaroRepository(getApplication()).products().observe(this, products -> {
+            clearItems();
             if (products == null || products.isEmpty()) {
                 addItem("Sin productos", "Sincroniza el catálogo antes de generar etiquetas.");
                 return;

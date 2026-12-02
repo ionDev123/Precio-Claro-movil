@@ -7,6 +7,7 @@ import com.movil.precioclaro.config.ApiConfig;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
@@ -16,18 +17,24 @@ public final class ApiClient {
 
     private ApiClient(Context context) {
         SessionStore session = new SessionStore(context);
+        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
+        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+
         OkHttpClient client = new OkHttpClient.Builder()
+                .addInterceptor(logging)
                 .addInterceptor(chain -> {
                     Request.Builder builder = chain.request().newBuilder()
                             .header("Accept", "application/json")
                             .header("Content-Type", "application/json");
                     String token = session.token();
-                    if (token != null) builder.header("Authorization", "Bearer " + token);
+                    if (token != null && !token.isEmpty()) {
+                        builder.header("Authorization", "Bearer " + token);
+                    }
                     return chain.proceed(builder.build());
                 })
                 .build();
         Retrofit retrofit = new Retrofit.Builder()
-                .baseUrl(ApiConfig.BASE_URL + "/")
+                .baseUrl(ApiConfig.BASE_URL.endsWith("/") ? ApiConfig.BASE_URL : ApiConfig.BASE_URL + "/")
                 .client(client)
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();

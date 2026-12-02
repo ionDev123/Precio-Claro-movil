@@ -12,6 +12,7 @@ import java.util.List;
 
 @Dao
 public interface AppDao {
+    @Query("SELECT * FROM products ORDER BY name ASC") LiveData<List<ProductEntity>> allProducts();
     @Query("SELECT * FROM products WHERE archived = 0 ORDER BY name ASC") LiveData<List<ProductEntity>> products();
     @Query("SELECT * FROM products WHERE archived = 1 ORDER BY name ASC") LiveData<List<ProductEntity>> archived();
     @Query("SELECT * FROM products WHERE remoteId = :remoteId LIMIT 1") ProductEntity productByRemoteId(int remoteId);

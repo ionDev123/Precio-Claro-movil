@@ -1,6 +1,8 @@
 package com.movil.precioclaro.data.repository;
 
 import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.lifecycle.LiveData;
 
@@ -28,12 +30,14 @@ public class PriceClaroRepository {
 
     private final Application application;
     private final AppDao dao;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     public PriceClaroRepository(Application application) {
         this.application = application;
         dao = AppDatabase.get(application).dao();
     }
 
+    public LiveData<List<ProductEntity>> allProducts() { return dao.allProducts(); }
     public LiveData<List<ProductEntity>> products() { return dao.products(); }
     public LiveData<List<ProductEntity>> archived() { return dao.archived(); }
     public LiveData<List<SupplierEntity>> suppliers() { return dao.suppliers(); }
@@ -43,29 +47,174 @@ public class PriceClaroRepository {
     public LiveData<List<PriceHistoryEntity>> history(int remoteId) { return dao.history(remoteId); }
 
     public void synchronize(SyncCallback callback) {
-        ApiClient.get(application).service().snapshot().enqueue(new Callback<ApiDtos.SnapshotResponse>() {
+        ApiClient.get(application).service().snapshot().enqueue(new retrofit2.Callback<com.google.gson.JsonElement>() {
             @Override
-            public void onResponse(Call<ApiDtos.SnapshotResponse> call, Response<ApiDtos.SnapshotResponse> response) {
+            public void onResponse(retrofit2.Call<com.google.gson.JsonElement> call, retrofit2.Response<com.google.gson.JsonElement> response) {
                 if (!response.isSuccessful()) {
-                    callback.onHttpError(response.code());
+                    fetchProductsDirectly(callback, response.code());
                     return;
                 }
-                ApiDtos.SnapshotResponse snapshot = response.body();
-                if (snapshot == null || snapshot.data == null) {
-                    callback.onFailure("El servidor devolvió un snapshot vacío.");
+                com.google.gson.JsonElement json = response.body();
+                com.google.gson.Gson gson = new com.google.gson.Gson();
+                ApiDtos.SnapshotData data = parseSnapshot(json, gson);
+                if (data == null || data.productos == null || data.productos.isEmpty()) {
+                    fetchProductsDirectly(callback, 200, data);
                     return;
                 }
                 Executors.newSingleThreadExecutor().execute(() -> {
-                    reconcile(snapshot.data);
-                    callback.onSuccess(snapshot.data.productos.size(), snapshot.data.proveedores.size(), snapshot.data.categorias.size());
+                    reconcile(data);
+                    int prodCount = data.productos != null ? data.productos.size() : 0;
+                    int suppCount = data.proveedores != null ? data.proveedores.size() : 0;
+                    int catCount = data.categorias != null ? data.categorias.size() : 0;
+                    mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
                 });
             }
 
             @Override
-            public void onFailure(Call<ApiDtos.SnapshotResponse> call, Throwable error) {
-                callback.onFailure(error.getMessage() == null ? "No se pudo conectar con la API." : error.getMessage());
+            public void onFailure(retrofit2.Call<com.google.gson.JsonElement> call, Throwable error) {
+                fetchProductsDirectly(callback, 0);
             }
         });
+    }
+
+    private void fetchProductsDirectly(SyncCallback callback, int lastErrorCode) {
+        fetchProductsDirectly(callback, lastErrorCode, null);
+    }
+
+    private void fetchProductsDirectly(SyncCallback callback, int lastErrorCode, ApiDtos.SnapshotData partialData) {
+        ApiClient.get(application).service().getProducts().enqueue(new retrofit2.Callback<com.google.gson.JsonElement>() {
+            @Override
+            public void onResponse(retrofit2.Call<com.google.gson.JsonElement> call, retrofit2.Response<com.google.gson.JsonElement> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    if (partialData != null && ((partialData.productos != null && !partialData.productos.isEmpty()) || (partialData.proveedores != null && !partialData.proveedores.isEmpty()))) {
+                        Executors.newSingleThreadExecutor().execute(() -> {
+                            reconcile(partialData);
+                            int prodCount = partialData.productos != null ? partialData.productos.size() : 0;
+                            int suppCount = partialData.proveedores != null ? partialData.proveedores.size() : 0;
+                            int catCount = partialData.categorias != null ? partialData.categorias.size() : 0;
+                            mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
+                        });
+                        return;
+                    }
+                    mainHandler.post(() -> callback.onHttpError(response.code() != 200 ? response.code() : lastErrorCode));
+                    return;
+                }
+                com.google.gson.JsonElement json = response.body();
+                com.google.gson.Gson gson = new com.google.gson.Gson();
+                ApiDtos.SnapshotData data = parseSnapshot(json, gson);
+                if (partialData != null) {
+                    if (data.proveedores == null || data.proveedores.isEmpty()) data.proveedores = partialData.proveedores;
+                    if (data.categorias == null || data.categorias.isEmpty()) data.categorias = partialData.categorias;
+                }
+                Executors.newSingleThreadExecutor().execute(() -> {
+                    reconcile(data);
+                    int prodCount = data.productos != null ? data.productos.size() : 0;
+                    int suppCount = data.proveedores != null ? data.proveedores.size() : 0;
+                    int catCount = data.categorias != null ? data.categorias.size() : 0;
+                    mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
+                });
+            }
+
+            @Override
+            public void onFailure(retrofit2.Call<com.google.gson.JsonElement> call, Throwable t) {
+                if (partialData != null) {
+                    Executors.newSingleThreadExecutor().execute(() -> {
+                        reconcile(partialData);
+                        int prodCount = partialData.productos != null ? partialData.productos.size() : 0;
+                        int suppCount = partialData.proveedores != null ? partialData.proveedores.size() : 0;
+                        int catCount = partialData.categorias != null ? partialData.categorias.size() : 0;
+                        mainHandler.post(() -> callback.onSuccess(prodCount, suppCount, catCount));
+                    });
+                    return;
+                }
+                mainHandler.post(() -> callback.onFailure(t.getMessage() != null ? t.getMessage() : "No se pudo conectar con la API."));
+            }
+        });
+    }
+
+    private ApiDtos.SnapshotData parseSnapshot(com.google.gson.JsonElement json, com.google.gson.Gson gson) {
+        ApiDtos.SnapshotData snapshot = new ApiDtos.SnapshotData();
+        if (json == null || json.isJsonNull()) return snapshot;
+
+        try {
+            if (json.isJsonArray()) {
+                java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.ProductDto>>(){}.getType();
+                List<ApiDtos.ProductDto> prods = gson.fromJson(json, listType);
+                if (prods != null) snapshot.productos.addAll(prods);
+                return snapshot;
+            }
+
+            if (json.isJsonObject()) {
+                com.google.gson.JsonObject obj = json.getAsJsonObject();
+
+                if (obj.has("data") && !obj.get("data").isJsonNull()) {
+                    com.google.gson.JsonElement dataElem = obj.get("data");
+                    if (dataElem.isJsonObject()) {
+                        return parseSnapshot(dataElem, gson);
+                    } else if (dataElem.isJsonArray()) {
+                        java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.ProductDto>>(){}.getType();
+                        List<ApiDtos.ProductDto> prods = gson.fromJson(dataElem, listType);
+                        if (prods != null) snapshot.productos.addAll(prods);
+                        return snapshot;
+                    }
+                }
+
+                com.google.gson.JsonElement prodsElem = obj.has("productos") ? obj.get("productos")
+                        : (obj.has("products") ? obj.get("products") : obj.get("items"));
+                if (prodsElem != null && prodsElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.ProductDto>>(){}.getType();
+                    List<ApiDtos.ProductDto> prods = gson.fromJson(prodsElem, listType);
+                    if (prods != null) snapshot.productos.addAll(prods);
+                }
+
+                com.google.gson.JsonElement suppElem = obj.has("proveedores") ? obj.get("proveedores") : obj.get("suppliers");
+                if (suppElem != null && suppElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.SupplierDto>>(){}.getType();
+                    List<ApiDtos.SupplierDto> supps = gson.fromJson(suppElem, listType);
+                    if (supps != null) snapshot.proveedores.addAll(supps);
+                }
+
+                com.google.gson.JsonElement catElem = obj.has("categorias") ? obj.get("categorias") : obj.get("categories");
+                if (catElem != null && catElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.CategoryDto>>(){}.getType();
+                    List<ApiDtos.CategoryDto> cats = gson.fromJson(catElem, listType);
+                    if (cats != null) snapshot.categorias.addAll(cats);
+                }
+
+                com.google.gson.JsonElement compElem = obj.has("compras") ? obj.get("compras") : obj.get("purchases");
+                if (compElem != null && compElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.PurchaseDto>>(){}.getType();
+                    List<ApiDtos.PurchaseDto> comps = gson.fromJson(compElem, listType);
+                    if (comps != null) snapshot.compras.addAll(comps);
+                }
+
+                com.google.gson.JsonElement histElem = obj.has("historialPrecios") ? obj.get("historialPrecios")
+                        : (obj.has("priceHistory") ? obj.get("priceHistory") : obj.get("historial_precios"));
+                if (histElem != null && histElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.PriceHistoryDto>>(){}.getType();
+                    List<ApiDtos.PriceHistoryDto> hists = gson.fromJson(histElem, listType);
+                    if (hists != null) snapshot.historialPrecios.addAll(hists);
+                }
+
+                com.google.gson.JsonElement movElem = obj.has("movimientosStock") ? obj.get("movimientosStock")
+                        : (obj.has("stockMovements") ? obj.get("stockMovements") : obj.get("movimientos_stock"));
+                if (movElem != null && movElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<ApiDtos.MovementDto>>(){}.getType();
+                    List<ApiDtos.MovementDto> movs = gson.fromJson(movElem, listType);
+                    if (movs != null) snapshot.movimientosStock.addAll(movs);
+                }
+
+                com.google.gson.JsonElement archElem = obj.has("productosArchivados") ? obj.get("productosArchivados")
+                        : (obj.has("archivedProducts") ? obj.get("archivedProducts") : obj.get("productos_archivados"));
+                if (archElem != null && archElem.isJsonArray()) {
+                    java.lang.reflect.Type listType = new com.google.gson.reflect.TypeToken<List<Integer>>(){}.getType();
+                    List<Integer> archs = gson.fromJson(archElem, listType);
+                    if (archs != null) snapshot.productosArchivados.addAll(archs);
+                }
+            }
+        } catch (Exception ignored) { }
+
+        return snapshot;
     }
 
     private void reconcile(ApiDtos.SnapshotData snapshot) {
@@ -93,13 +242,14 @@ public class PriceClaroRepository {
 
         if (snapshot.productos != null) {
             for (ApiDtos.ProductDto remote : snapshot.productos) {
-                ProductEntity entity = dao.productByRemoteId(remote.id);
+                if (remote == null) continue;
+                ProductEntity entity = remote.id > 0 ? dao.productByRemoteId(remote.id) : null;
                 if (entity == null && remote.codigoBarras != null && !remote.codigoBarras.trim().isEmpty()) {
                     entity = dao.productByBarcode(remote.codigoBarras);
                 }
                 if (entity == null) entity = new ProductEntity();
                 entity.remoteId = remote.id;
-                entity.name = remote.nombre;
+                entity.name = remote.nombre != null ? remote.nombre : "Producto #" + remote.id;
                 entity.image = remote.imagen;
                 entity.category = remote.categoria;
                 entity.supplier = remote.proveedor;

@@ -7,6 +7,7 @@ public class ReportsActivity extends SimpleListActivity {
 
     @Override protected void loadContent() {
         new PriceClaroRepository(getApplication()).products().observe(this, products -> {
+            clearItems();
             if (products == null) return;
             int stockBajo = 0;
             double valor = 0;

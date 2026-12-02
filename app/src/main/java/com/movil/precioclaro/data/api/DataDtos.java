@@ -37,6 +37,9 @@ public final class DataDtos {
         @SerializedName("margen") public double margen;
         @SerializedName("stock") public int stock;
         @SerializedName("stockMinimo") public int stockMinimo;
+        @SerializedName("fechaVencimiento") public String fechaVencimiento;
+        @SerializedName("tieneVencimiento") public boolean tieneVencimiento;
+        @SerializedName("diasParaVencer") public Integer diasParaVencer;
         @SerializedName("lote") public String lote;
         @SerializedName("proveedor") public String proveedor;
         @SerializedName("codigoBarras") public String codigoBarras;

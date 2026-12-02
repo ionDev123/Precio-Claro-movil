@@ -9,6 +9,7 @@ public class Categoria {
     private int id;
     private String nombre;
     private String descripcion;
+    private Integer remoteId;
 
     public Categoria(String nombre, String descripcion) {
         this.nombre = nombre;
@@ -21,4 +22,6 @@ public class Categoria {
     public void setNombre(String nombre) { this.nombre = nombre; }
     public String getDescripcion() { return descripcion; }
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+    public Integer getRemoteId() { return remoteId; }
+    public void setRemoteId(Integer remoteId) { this.remoteId = remoteId; }
 }

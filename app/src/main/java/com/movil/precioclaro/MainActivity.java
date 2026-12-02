@@ -15,10 +15,9 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.movil.precioclaro.data.api.ApiClient;
-import com.movil.precioclaro.data.api.DataDtos;
 import com.movil.precioclaro.data.auth.SessionStore;
 import com.movil.precioclaro.data.entity.Producto;
+import com.movil.precioclaro.data.repository.ProductoRepository.SyncCallback;
 import com.movil.precioclaro.databinding.ActivityMainBinding;
 import com.movil.precioclaro.ui.AsistenteVozActivity;
 import com.movil.precioclaro.ui.CategoriaListActivity;
@@ -38,15 +37,12 @@ import com.movil.precioclaro.viewmodel.ProductoViewModel;
 import java.util.List;
 import java.util.Locale;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
     private ProductoViewModel viewModel;
     private ProductoAdapter adapter;
+    private boolean sincronizacionEnCurso;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(ProductoViewModel.class);
 
         viewModel.getAllProductos().observe(this, this::actualizarListaYDashboard);
-        sincronizarProductosIniciales();
+        binding.btnSync.setOnClickListener(v -> sincronizarDatosRemotos());
 
         binding.etSearch.addTextChangedListener(new TextWatcher() {
             @Override
@@ -164,6 +160,12 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) sincronizarDatosRemotos();
+    }
+
     private void actualizarListaYDashboard(List<Producto> productos) {
         adapter.setProductos(productos);
 
@@ -184,45 +186,41 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void sincronizarProductosIniciales() {
-        ApiClient.getInstance(this).data().readSnapshot().enqueue(new Callback<DataDtos.SnapshotResponse>() {
+    private void sincronizarDatosRemotos() {
+        if (sincronizacionEnCurso) return;
+        sincronizacionEnCurso = true;
+        binding.tvSyncStatus.setText("Sincronizando con Precio Claro...");
+        viewModel.synchronizeRemote(new SyncCallback() {
             @Override
-            public void onResponse(Call<DataDtos.SnapshotResponse> call, Response<DataDtos.SnapshotResponse> response) {
-                if (response.code() == 401) {
+            public void onSuccess(boolean initialized, int productos, int categorias, int proveedores) {
+                sincronizacionEnCurso = false;
+                if (!initialized) {
+                    binding.tvSyncStatus.setText("Servidor sin inicializar. Se conservaron los datos locales.");
+                    return;
+                }
+                binding.tvSyncStatus.setText(String.format(Locale.getDefault(),
+                        "Sincronizado · %d productos · %d categorías · %d proveedores",
+                        productos, categorias, proveedores));
+            }
+
+            @Override
+            public void onHttpError(int statusCode) {
+                sincronizacionEnCurso = false;
+                if (statusCode == 401) {
                     new SessionStore(MainActivity.this).clear();
                     startActivity(new Intent(MainActivity.this, LoginActivity.class));
                     finish();
                     return;
                 }
-                if (!response.isSuccessful() || response.body() == null || response.body().data == null) return;
-                for (DataDtos.ProductoDto remoto : response.body().data.productos) {
-                    int estadoAlerta = "rojo".equalsIgnoreCase(remoto.estado) ? 2
-                            : "amarillo".equalsIgnoreCase(remoto.estado) ? 1 : 0;
-                    Producto local = new Producto(
-                            remoto.nombre,
-                            1,
-                            remoto.codigoBarras != null ? remoto.codigoBarras : "",
-                            remoto.margen <= 100 ? (int) Math.round(remoto.margen) : 30,
-                            remoto.precio,
-                            remoto.costoPromedio,
-                            "Sin vencimiento",
-                            estadoAlerta,
-                            remoto.imagen != null ? remoto.imagen : "",
-                            false
-                    );
-                    local.setRemoteId(remoto.id);
-                    local.setStock(remoto.stock);
-                    local.setStockMinimo(remoto.stockMinimo);
-                    local.setPrecioPromocional(remoto.precioPromocional);
-                    local.setFechaInicioPromocion(remoto.fechaInicioPromocion);
-                    local.setFechaFinPromocion(remoto.fechaFinPromocion);
-                    viewModel.upsertRemote(local, remoto.id);
-                }
+                binding.tvSyncStatus.setText(statusCode == 403
+                        ? "La cuenta no tiene permiso para leer estos datos."
+                        : "La API respondió con error " + statusCode + ". Se mantienen los datos guardados.");
             }
 
             @Override
-            public void onFailure(Call<DataDtos.SnapshotResponse> call, Throwable t) {
-                // Mantiene Room y no elimina ni reemplaza datos locales ante pérdida de red.
+            public void onFailure(Throwable error) {
+                sincronizacionEnCurso = false;
+                binding.tvSyncStatus.setText("Sin conexión con la API. Se muestran los datos guardados en este dispositivo.");
             }
         });
     }

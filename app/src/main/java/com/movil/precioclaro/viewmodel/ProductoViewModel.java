@@ -14,6 +14,7 @@ import com.movil.precioclaro.data.entity.HistorialPrecio;
 import com.movil.precioclaro.data.entity.Producto;
 import com.movil.precioclaro.data.entity.Proveedor;
 import com.movil.precioclaro.data.repository.ProductoRepository;
+import com.movil.precioclaro.data.repository.ProductoRepository.SyncCallback;
 
 import java.util.List;
 
@@ -125,5 +126,9 @@ public class ProductoViewModel extends AndroidViewModel {
 
     public void upsertRemote(Producto producto, int remoteId) {
         repository.upsertRemote(producto, remoteId);
+    }
+
+    public void synchronizeRemote(SyncCallback callback) {
+        repository.synchronizeSnapshot(callback);
     }
 }

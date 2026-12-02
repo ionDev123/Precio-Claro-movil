@@ -37,6 +37,15 @@
                 android:textStyle="bold" />
 
             <ImageButton
+                android:id="@+id/btnSync"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Sincronizar con Precio Claro"
+                android:src="@android:drawable/ic_popup_sync"
+                app:tint="@color/morado_claro" />
+
+            <ImageButton
                 android:id="@+id/btnAsistenteVoz"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -55,6 +64,18 @@
                 android:src="@android:drawable/ic_menu_more"
                 app:tint="@color/morado_claro" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSyncStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="4dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="Datos locales listos"
+            android:textColor="@color/texto_secundario"
+            android:textSize="12sp" />
 
         <!-- Dashboard Summary Card -->
         <com.google.android.material.card.MaterialCardView

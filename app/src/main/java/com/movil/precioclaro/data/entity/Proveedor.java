@@ -12,6 +12,7 @@ public class Proveedor {
     private String direccion;
     private String email;
     private String notas;
+    private Integer remoteId;
 
     public Proveedor(String nombre, String telefono, String direccion, String email, String notas) {
         this.nombre = nombre;
@@ -33,4 +34,6 @@ public class Proveedor {
     public void setEmail(String email) { this.email = email; }
     public String getNotas() { return notas; }
     public void setNotas(String notas) { this.notas = notas; }
+    public Integer getRemoteId() { return remoteId; }
+    public void setRemoteId(Integer remoteId) { this.remoteId = remoteId; }
 }

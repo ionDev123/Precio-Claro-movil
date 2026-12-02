@@ -39,6 +39,12 @@ public interface ProductoDao {
     @Query("SELECT * FROM categorias")
     LiveData<List<Categoria>> getAllCategorias();
 
+    @Query("SELECT * FROM categorias WHERE remoteId = :remoteId LIMIT 1")
+    Categoria findCategoriaByRemoteId(int remoteId);
+
+    @Query("SELECT * FROM categorias WHERE nombre = :nombre LIMIT 1")
+    Categoria findCategoriaByNombre(String nombre);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertCategoria(Categoria categoria);
 
@@ -53,6 +59,15 @@ public interface ProductoDao {
 
     @Query("SELECT * FROM proveedores")
     LiveData<List<Proveedor>> getAllProveedores();
+
+    @Query("SELECT * FROM proveedores WHERE remoteId = :remoteId LIMIT 1")
+    Proveedor findProveedorByRemoteId(int remoteId);
+
+    @Query("SELECT * FROM proveedores WHERE email = :email LIMIT 1")
+    Proveedor findProveedorByEmail(String email);
+
+    @Query("SELECT * FROM proveedores WHERE nombre = :nombre LIMIT 1")
+    Proveedor findProveedorByNombre(String nombre);
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertProveedor(Proveedor proveedor);
@@ -92,4 +107,7 @@ public interface ProductoDao {
 
     @Query("SELECT * FROM productos WHERE remoteId = :remoteId LIMIT 1")
     Producto findByRemoteId(int remoteId);
+
+    @Query("SELECT * FROM productos WHERE codigoBarras = :codigoBarras AND codigoBarras != '' LIMIT 1")
+    Producto findByCodigoBarras(String codigoBarras);
 }

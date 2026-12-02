@@ -21,7 +21,7 @@ import com.movil.precioclaro.data.entity.Proveedor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {Producto.class, Categoria.class, Compra.class, Proveedor.class, HistorialPrecio.class, Fiado.class, Faltante.class}, version = 6, exportSchema = false)
+@Database(entities = {Producto.class, Categoria.class, Compra.class, Proveedor.class, HistorialPrecio.class, Fiado.class, Faltante.class}, version = 7, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract ProductoDao productoDao();
@@ -37,7 +37,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                                     AppDatabase.class, "precio_claro_db")
-                            .addMigrations(MIGRATION_5_6)
+                            .addMigrations(MIGRATION_5_6, MIGRATION_6_7)
                             .addCallback(sRoomDatabaseCallback)
                             .build();
                 }
@@ -97,6 +97,14 @@ public abstract class AppDatabase extends RoomDatabase {
             database.execSQL("ALTER TABLE productos ADD COLUMN precioPromocional REAL");
             database.execSQL("ALTER TABLE productos ADD COLUMN fechaInicioPromocion TEXT");
             database.execSQL("ALTER TABLE productos ADD COLUMN fechaFinPromocion TEXT");
+        }
+    };
+
+    static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE categorias ADD COLUMN remoteId INTEGER");
+            database.execSQL("ALTER TABLE proveedores ADD COLUMN remoteId INTEGER");
         }
     };
 }
